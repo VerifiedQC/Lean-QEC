@@ -1,3 +1,4 @@
+import LeanQEC.ComputerAlgebra.MatrixCertificate
 import LeanQEC.ComputerAlgebra.BitVecSAT
 import Lean.Elab.Tactic.BVDecide
 import Std.Tactic.BVDecide
@@ -39,37 +40,58 @@ set_option exponentiation.threshold 100000 in
 lemma BB144_X_correct : BB144_X = flatten_matrix BB144_X_mat := by decide
 set_option exponentiation.threshold 100000 in
 lemma BB144_Z_correct : BB144_Z = flatten_matrix BB144_Z_mat := by decide
-set_option maxHeartbeats 0 in
-lemma BB144_X_rank : 66 ≤ BB144_X_mat.rank := by
-  apply Matrix.rank_le_of_submatrix_independent _ BB144indrowsx BB144StrictMono_indrowsx
-  rw [linear_indep_SAT_correct,  ←BB144_X_submat_correct, BB144_X_submat]
-  simp (maxSteps := 9999999) only [linear_indep_SAT, nonzero, nonzero_aux, Nat.add_one_sub_one, Nat.lt_add_one,
-      getElem!_pos, Nat.one_lt_ofNat, Nat.ofNat_pos, Bool.decide_or, Bool.decide_eq_true,
-      Bool.or_eq_true, all_dot_zero, all_dot_zero_aux, dot_col_zero, dot_col_aux, Nat.reduceMul,
-      BitVec.ofNat_eq_ofNat, Nat.reduceAdd, BitVec.reduceGetElem, Bool.and_true, one_mul,
-      Nat.reduceLT, zero_mul, zero_add, Bool.and_false, Bool.false_bne, Bool.bne_false,
-      bne_self_eq_false, add_zero, Bool.not_and, Bool.not_or, Bool.not_not, Bool.and_eq_true,
-      Bool.not_eq_eq_eq_not, Bool.not_true, bne_iff_ne, ne_eq, Nat.reduceSucc]
+def BB144_X_right_inverse : Matrix (Fin 144) (Fin 66) (ZMod 2) :=
+  BitVecMatrix (0x2a703c4402a703c44f5008b900f5008b90000000000000000000000000000000003ca022f003ca022f0aa00f3300aa00f3303900050003900050a6c0f1b00a6c0f1b000000000000000000000000000000000000000000000000000000000000000000000a8003f000000000015000fc000000000000000000000000000000000000000000000000000000000000000000000000000002a000fc000000000054003f000000000000000000000000000000000000000000000000000000000000000000000000000000a8003f000000000015000fc0000000f0002a000fc0000034000a8003f000000c0002a000fc000001800054003f00000030002a000fc000002c000a8003f000173022a00bf3021a05cc0aa802fcc086817302ea00bf3021a05cc01a8010cc0868173012a00bf3021a05cc0ca802fcc08682b303c50029903c5cacc0f1c00a640f172b303c60029903c5cacc0f3000a980f172b303c90029903c5cacc0f0400a640f17fd1aa29ff3d18229ff45a8a774f45f8a7fd10a29cc3d18229ff44e8a790f45f8a7fd18a29cf3d18229ff45e8a714f45f8a72620163c0d6201c3cc440e27012440f6726203e3c01a201c3cc440b2702b440f6726201e3c016201c3cc440f2700a440f672ab03c64029703c4c06000010001800042ab03cc402a403c4c0600015000fc00042ab03c4402a703c4c0600005000780004a9ec3c16229e3fc1553f27a2b853e77a2a9ef3c14a29ef3c1553de7a21453de7a2a9e03c14029e03c1553ea7a2fc53c07a236d012b40b6d02db4b6c039b0246c06db1ca022f003ca022f0ea00f3300aa00f330b900050003900050b6c059b0356c0f1b020000fc0000000000400015000fc000000800000000000000010000000000000000200000000000000004002a000fc0000 : BitVec (144 * 66))
 
-  bv_decide (timeout := 999999) (maxSteps := 99999999)
 set_option maxHeartbeats 0 in
+lemma BB144_X_right_inverse_correct :
+    BitVecMatrix BB144_X_submat * BB144_X_right_inverse = (1 : Matrix (Fin 66) (Fin 66) (ZMod 2)) := by
+  native_decide
+
+lemma BB144_X_rank : 66 ≤ BB144_X_mat.rank := by
+  have h := Matrix.rank_ge_of_right_inverse (BitVecMatrix BB144_X_submat)
+    BB144_X_right_inverse BB144_X_right_inverse_correct
+  rw [BB144_X_submat_correct, BitVecMatrix_flatten_matrix] at h
+  exact le_trans h (Matrix.rank_submatrix_le BB144_X_mat BB144indrowsx id)
+
+def BB144_Z_right_inverse : Matrix (Fin 144) (Fin 66) (ZMod 2) :=
+  BitVecMatrix (0x52896984112896986844b4c308844b4c3000000000000000000000000000000000120920800120920812613651042613651ac940b6c22c940b6c8049041008049041000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a85e67ce2285e67cd58bccf94458bccf99799f388a1799f389f47353c14f47353c8000000000000000100000000000000009e8e4a7a29e8e4a79ee7ca2245ee7ca22b799f388a1799f389b47353c14f47353c880000000000000011000000000000000e1929e8a7a3929e8bea7ca2245ee7ca22f719f388a1799f38b140accf9c550accfde0f33e51162f33e74e27ce2285e67ce28c864a7a29e8e4a79ca6ca2245ee7ca22b31bf388a1799f3896e37e51162f33e51a5909b6c06db01b6d90410000000000004984d94458bccf946b2502db01b6c06db60920800000000002e87d8f388a1799f35f0fb1e51162f33e64c26ca2285e67ce212092080000000000241241000000000004824820000000000da64a6902db40b6d2d94996406db01b6c8049041000000000a816434c2285e67cd582c8690458bccf9978bfaa821799f389fc77c3804f47353c8100920820000000102012410400000009e8f6ae821e8e4a79ee7ee3004ee7ca22b799bbac23799f389b45341804b47353cda8d6bcc31a896987944348a0c944b4c3e1929a08321929e8bea7cab20cea7ca22e510d22832510d30a321929a083219a9e2012410402012510d4a25a61044a258608c864a6820c864a7880490410080490430000000000000000448248200048248005b8df9c411b8df987944348a0c9443482 : BitVec (144 * 66))
+
+set_option maxHeartbeats 0 in
+lemma BB144_Z_right_inverse_correct :
+    BitVecMatrix BB144_Z_submat * BB144_Z_right_inverse = (1 : Matrix (Fin 66) (Fin 66) (ZMod 2)) := by
+  native_decide
+
 lemma BB144_Z_rank : 66 ≤ BB144_Z_mat.rank := by
-  apply Matrix.rank_le_of_submatrix_independent _ BB144indrowsz BB144StrictMono_indrowsz
-  rw [linear_indep_SAT_correct,  ←BB144_Z_submat_correct, BB144_Z_submat]
-  simp (maxSteps := 9999999) only [linear_indep_SAT, nonzero, nonzero_aux, Nat.add_one_sub_one, Nat.lt_add_one,
-      getElem!_pos, Nat.one_lt_ofNat, Nat.ofNat_pos, Bool.decide_or, Bool.decide_eq_true,
-      Bool.or_eq_true, all_dot_zero, all_dot_zero_aux, dot_col_zero, dot_col_aux, Nat.reduceMul,
-      BitVec.ofNat_eq_ofNat, Nat.reduceAdd, BitVec.reduceGetElem, Bool.and_true, one_mul,
-      Nat.reduceLT, zero_mul, zero_add, Bool.and_false, Bool.false_bne, Bool.bne_false,
-      bne_self_eq_false, add_zero, Bool.not_and, Bool.not_or, Bool.not_not, Bool.and_eq_true,
-      Bool.not_eq_eq_eq_not, Bool.not_true, bne_iff_ne, ne_eq, Nat.reduceSucc]
-  bv_decide (timeout := 999999) (maxSteps := 99999999)
+  have h := Matrix.rank_ge_of_right_inverse (BitVecMatrix BB144_Z_submat)
+    BB144_Z_right_inverse BB144_Z_right_inverse_correct
+  rw [BB144_Z_submat_correct, BitVecMatrix_flatten_matrix] at h
+  exact le_trans h (Matrix.rank_submatrix_le BB144_Z_mat BB144indrowsz id)
+
+/-- Pivot columns give an explicit identity minor of the kernel basis. -/
+def BB144_X_ker_pivots : Fin 78 → Fin 144 := ![56, 57, 58, 59, 62, 63, 64, 65, 68, 69, 70, 71, 76, 77, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+
 set_option maxHeartbeats 0 in
+lemma BB144_X_ker_minor :
+    BB144_X_ker_mat.submatrix id BB144_X_ker_pivots = (1 : Matrix (Fin 78) (Fin 78) (ZMod 2)) := by
+  native_decide
+
 lemma BB144_X_ker_rank : 78 ≤ BB144_X_ker_mat.rank := by
-  sorry
+  have h := Matrix.rank_submatrix_le BB144_X_ker_mat id BB144_X_ker_pivots
+  simpa only [BB144_X_ker_minor, Matrix.rank_one, Fintype.card_fin] using h
+
+/-- Pivot columns give an explicit identity minor of the kernel basis. -/
+def BB144_Z_ker_pivots : Fin 78 → Fin 144 := ![60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 76, 77, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143]
+
 set_option maxHeartbeats 0 in
+lemma BB144_Z_ker_minor :
+    BB144_Z_ker_mat.submatrix id BB144_Z_ker_pivots = (1 : Matrix (Fin 78) (Fin 78) (ZMod 2)) := by
+  native_decide
+
 lemma BB144_Z_ker_rank : 78 ≤ BB144_Z_ker_mat.rank := by
-  sorry
+  have h := Matrix.rank_submatrix_le BB144_Z_ker_mat id BB144_Z_ker_pivots
+  simpa only [BB144_Z_ker_minor, Matrix.rank_one, Fintype.card_fin] using h
+
 set_option exponentiation.threshold 10000
 set_option maxHeartbeats 0
 lemma BB144_XZ_orth : BB144_X_mat.mutually_orth_rows BB144_Z_mat := by
@@ -98,7 +120,7 @@ lemma BB144_dist_z : lt_dist_sat BB144_X BB144_Z_ker 11 8 := by
   parity_constraints_aux, BitVec.dot_product, dot_product_aux, BitVec.row,
   Bool.not_eq_eq_eq_not, Bool.not_true, bne_eq_false_iff_eq, decide_eq_true_eq, rowspace_constraints,
   rowspace_constraints_aux, not_and, and_imp]
-  bv_decide (timeout := 999999) (maxSteps := 99999999)
+  bv_check (trimProofs := false) (timeout := 999999) (maxSteps := 99999999) "BB144_z_distance.lrat"
 set_option maxHeartbeats 0 in
 lemma BB144_dist_x : lt_dist_sat BB144_Z BB144_X_ker 11 8 := by
   rw [BB144_Z, BB144_X_ker]
@@ -109,7 +131,7 @@ lemma BB144_dist_x : lt_dist_sat BB144_Z BB144_X_ker 11 8 := by
   parity_constraints_aux, BitVec.dot_product, dot_product_aux, BitVec.row,
   Bool.not_eq_eq_eq_not, Bool.not_true, bne_eq_false_iff_eq, decide_eq_true_eq, rowspace_constraints,
   rowspace_constraints_aux, not_and, and_imp]
-  bv_decide (timeout := 999999) (maxSteps := 99999999)
+  bv_check (trimProofs := false) (timeout := 999999) (maxSteps := 99999999) "BB144_x_distance.lrat"
 lemma BB144_X_ker_is_ker : BB144_X_ker_mat.is_ker_for BB144_X_mat := by
   apply Matrix.is_ker_for_of_rank_sum_mutually_orth _ _ BB144_X_rank BB144_X_ker_rank (by norm_num) BB144_X_ker_orth
 lemma BB144_Z_ker_is_ker : BB144_Z_ker_mat.is_ker_for BB144_Z_mat := by

@@ -32,3 +32,18 @@ jobs:
       # Invoke Lean directly so a cached example artifact cannot skip LRAT replay.
       - name: Replay distance certificates
         run: lake env lean LeanQEC/Stabilizer/Examples/BB/${{ matrix.example }}.lean
+
+  exact-bb-distance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: leanprover/lean-action@v1
+      - name: Build exact-distance theorems
+        run: >-
+          lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
+          LeanQEC.Stabilizer.Examples.BB.BB144Distance
+      - name: Audit exact-distance theorem assumptions
+        run: lake env lean scripts/CheckDistanceAxioms.lean
