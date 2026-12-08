@@ -37,19 +37,28 @@ jobs:
 
   exact-bb-distance:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: false
+      - name: Reserve swap for large certificate replay
+        run: |
+          free -h
+          df -h .
+          sudo fallocate -l 8G /swapfile-bb-distance
+          sudo chmod 600 /swapfile-bb-distance
+          sudo mkswap /swapfile-bb-distance
+          sudo swapon /swapfile-bb-distance
+          free -h
       - name: Fetch BB72 and BB144 certificates
         run: git lfs pull --include="LeanQEC/Stabilizer/Examples/BB/BB72.lean-*.lrat,LeanQEC/Stabilizer/Examples/BB/BB144_*_distance.lrat"
       - uses: leanprover/lean-action@v1
       - name: Build exact-distance theorems
         run: |
           ulimit -s 65520
-          lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
-          lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance
+          /usr/bin/time -v lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
+          /usr/bin/time -v lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance
       - name: Audit exact-distance theorem assumptions
         run: |
           ulimit -s 65520

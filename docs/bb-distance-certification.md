@@ -106,4 +106,6 @@ The checked BB144 module is large (about 3.4 GiB of `.olean` output). On the
 pinned macOS toolchain, importing BB72 before it produced a “failed to read file” import error;
 importing BB144 first succeeded. The audit preserves that working import order.
 The LRAT files and generated build artifacts therefore require substantial
-disk and memory; this is not yet a compact certificate backend.
+disk and memory; this is not yet a compact certificate backend. The dedicated
+Linux CI job reserves 8 GiB of swap in addition to runner memory and records
+peak memory via `/usr/bin/time -v`; the proof obligations are unchanged.
