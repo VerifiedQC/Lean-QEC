@@ -50,6 +50,9 @@ A CNF solver result alone is not accepted as the distance theorem.
 
 Use the repository's pinned `lean-toolchain` and `lake-manifest.json`. Fetch Git
 LFS objects before running the proof build; the BB144 LRAT files are large.
+The Lake configuration reserves a 256 MiB thread stack for large reflected
+proof terms; BB144 elaborates sequentially to avoid concurrent certificate
+replay. Direct `lake env lean` invocations should also pass `-s262144`.
 
 ```sh
 git lfs pull

@@ -5,6 +5,8 @@ import Std.Tactic.BVDecide
 import LeanQEC.ComputerAlgebra.BitVecCorrectness
 import LeanQEC.Stabilizer.BB
 import LeanQEC.Stabilizer.BitVecSATToDist
+-- Replay the two large certificates sequentially to bound peak memory.
+set_option Elab.async false
 set_option maxRecDepth 9999999
 --for SAT query logging:
 --set_option sat.solver "./logger.bat"
