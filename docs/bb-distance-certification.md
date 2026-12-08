@@ -62,7 +62,7 @@ ulimit -s 65520
 lake exe cache get
 lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
 lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance
-lake env lean scripts/CheckDistanceAxioms.lean
+lake env lean -s262144 scripts/CheckDistanceAxioms.lean
 ```
 
 For a replay independent of cached example `.olean` files, build dependencies,
@@ -93,3 +93,17 @@ reduction/compiler trust is part of this result. In this pinned Lean release,
 axioms; this is not a claim of standard-axioms-only verification. SAT solver code and witness
 search are outside the logical trust boundary because their outputs are checked.
 The precise assumptions and validation results are recorded with the PR.
+
+## Validation and artifact size
+
+Both exact-distance modules passed on the pinned toolchain: BB72 has distance
+6 and BB144 has distance 12, for both binary and quantum stabilizer definitions.
+The combined assumption audit passed with no `sorryAx`; its output is archived
+in `bb-distance-assumptions.txt`. A deliberately false BB72 witness pairing was
+rejected. These checks do not implement the paper’s structure-aware search.
+
+The checked BB144 module is large (about 3.4 GiB of `.olean` output). On the
+pinned macOS toolchain, importing BB72 before it produced a “failed to read file” import error;
+importing BB144 first succeeded. The audit preserves that working import order.
+The LRAT files and generated build artifacts therefore require substantial
+disk and memory; this is not yet a compact certificate backend.
