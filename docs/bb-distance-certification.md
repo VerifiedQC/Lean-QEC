@@ -52,10 +52,13 @@ Use the repository's pinned `lean-toolchain` and `lake-manifest.json`. Fetch Git
 LFS objects before running the proof build; the BB144 LRAT files are large.
 The Lake configuration reserves a 256 MiB thread stack for large reflected
 proof terms; BB144 elaborates sequentially to avoid concurrent certificate
-replay. Direct `lake env lean` invocations should also pass `-s262144`.
+replay. The main process stack also needs 64 MiB (65520 KiB on macOS);
+set it with `ulimit` before building, as CI does. Direct `lake env lean`
+invocations should also pass `-s262144`.
 
 ```sh
 git lfs pull
+ulimit -s 65520
 lake exe cache get
 lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
 lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance

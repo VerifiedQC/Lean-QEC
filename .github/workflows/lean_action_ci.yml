@@ -47,6 +47,7 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Build exact-distance theorems
         run: |
+          ulimit -s 65520
           lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
           lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance
       - name: Audit exact-distance theorem assumptions
