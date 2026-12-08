@@ -23,7 +23,8 @@ The witness check does not assume that an imported kernel basis is complete.
 
 ## Concrete inputs
 
-The existing BB matrices and their bit encodings are unchanged. Coordinates are
+The existing BB matrices, bit encodings, and selected row indices are unchanged.
+Long index tables use array lookup to avoid expensive function-vector evaluation. Coordinates are
 zero-based and bit `i` is coordinate `i` (`BitVec_to_vec`).
 
 | Instance | Logical support | Dual witness (hex) |
@@ -53,8 +54,8 @@ LFS objects before running the proof build; the BB144 LRAT files are large.
 ```sh
 git lfs pull
 lake exe cache get
-lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance \
-  LeanQEC.Stabilizer.Examples.BB.BB144Distance
+lake build LeanQEC.Stabilizer.Examples.BB.BB72Distance
+lake build LeanQEC.Stabilizer.Examples.BB.BB144Distance
 lake env lean scripts/CheckDistanceAxioms.lean
 ```
 
