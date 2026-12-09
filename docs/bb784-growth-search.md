@@ -193,9 +193,12 @@ that an accepted addition preserves those facts with incremental updates; siblin
 forbidding preserves them too. The negative test deliberately demonstrates why
 omitting the parent invariant would be unsound for a local check.
 
-This primitive is **not yet wired into a full sparse search**. Incremental syndrome,
-sparse row-choice/max-cover and their execution invariants still need integration
-before the planned BB144 node-count/throughput comparison. Its proof/test log is
+These primitives are **not yet wired into a full sparse search**. The cached syndrome
+now has a proved one-column-XOR update, and sparse max-cover is proved equivalent:
+it considers only bits touching an unsatisfied check, while omitted bits contribute
+zero; duplicates do not alter the maximum. Column coverage itself scans only that
+column's incident checks. Sparse row-choice and whole-recursion invariant integration
+remain before the planned BB144 node-count/throughput comparison. Its proof/test log is
 `verified-sparse-invariants.log`.
 
 Toolchain note: these source trees and the diagnostic receipts use the repository's

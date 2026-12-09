@@ -130,8 +130,165 @@ theorem add_valid_of_sparse (stabs : Fin t → BitVec n) (weights : Fin t → �
   apply add_valid stabs q s hs
   rwa [← eligible_refines stabs weights incident hw hi s hs q]
 
+lemma parity_increment (k : ℕ) (b : Bool) :
+    decide ((k + if b then 1 else 0) % 2 ≠ 0) =
+      Bool.xor (decide (k % 2 ≠ 0)) b := by
+  rcases Nat.mod_two_eq_zero_or_one k with hk | hk <;>
+    cases b <;> simp [Nat.add_mod, hk]
+
+lemma oddOverlap_addBit (row bits : BitVec n) (q : Fin n)
+    (hq : bits.getLsbD q.val = false) :
+    oddOverlap row (addBit q bits) = Bool.xor (oddOverlap row bits) (row.getLsbD q.val) := by
+  unfold oddOverlap
+  rw [BitVec.and_comm row (addBit q bits), BitVec.and_comm row bits,
+    overlap_addBit bits row q hq]
+  exact parity_increment _ _
+
+/-- Runtime syndrome cache, separated from the overlap state to keep both
+invariants and their static data dependencies explicit. -/
+structure RuntimeState (n r t : ℕ) where
+  overlap : State n t
+  syndrome : BitVec r
+
+def RuntimeValid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
+    (s : RuntimeState n r t) : Prop :=
+  Valid stabs s.overlap ∧ ∀ i,
+    s.syndrome.getLsbD i.val = oddOverlap (rows i) s.overlap.chosen
+
+def addRuntime {r : ℕ} (stabs : Fin t → BitVec n) (columns : Fin n → BitVec r)
+    (q : Fin n) (s : RuntimeState n r t) : RuntimeState n r t :=
+  ⟨add stabs q s.overlap, s.syndrome ^^^ columns q⟩
+
+def banRuntime {r : ℕ} (q : Fin n) (s : RuntimeState n r t) : RuntimeState n r t :=
+  { s with overlap := ban q s.overlap }
+
+theorem banRuntime_valid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
+    (q : Fin n) (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) :
+    RuntimeValid rows stabs (banRuntime q s) := hs
+
+/-- The cached syndrome changes by one column XOR. -/
+theorem addRuntime_valid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
+    (columns : Fin n → BitVec r)
+    (hcolumns : ∀ q i, (columns q).getLsbD i.val = (rows i).getLsbD q.val)
+    (weights : Fin t → ℕ) (incident : Fin n → List (Fin t))
+    (hw : ∀ i, weights i = count (stabs i))
+    (hi : ∀ q i, i ∈ incident q ↔ (stabs i).getLsbD q.val = true)
+    (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) (q : Fin n)
+    (he : eligible weights incident s.overlap q = true) :
+    RuntimeValid rows stabs (addRuntime stabs columns q s) := by
+  refine ⟨add_valid_of_sparse stabs weights incident hw hi s.overlap hs.1 q he, ?_⟩
+  intro i
+  have hq : s.overlap.chosen.getLsbD q.val = false := by
+    have hh : (s.overlap.chosen.getLsbD q.val = false ∧
+      s.overlap.forbidden.getLsbD q.val = false) ∧
+      (incident q).all (fun i => decide (2 * (s.overlap.overlaps i + 1) ≤ weights i)) = true := by
+      simpa only [eligible, Bool.and_eq_true, decide_eq_true_eq] using he
+    exact hh.1.1
+  change (s.syndrome ^^^ columns q).getLsbD i.val =
+    oddOverlap (rows i) (addBit q s.overlap.chosen)
+  rw [BitVec.getLsbD_xor, hs.2 i, hcolumns q i, oddOverlap_addBit (rows i) _ q hq]
+
+def unsatisfiedCached {r : ℕ} (s : RuntimeState n r t) : List (Fin r) :=
+  (List.finRange r).filter (fun i => s.syndrome.getLsbD i.val)
+
+lemma unsatisfiedCached_refines {r : ℕ} (rows : Fin r → BitVec n)
+    (stabs : Fin t → BitVec n) (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) :
+    unsatisfiedCached s = GrowthSearchPacked.unsatisfied rows s.overlap.toPacked := by
+  unfold unsatisfiedCached GrowthSearchPacked.unsatisfied
+  apply List.filter_congr
+  intro i _
+  exact hs.2 i
+
+def coverageCached {r : ℕ} (checkIncident : Fin n → List (Fin r))
+    (s : RuntimeState n r t) (q : Fin n) : ℕ :=
+  ((checkIncident q).filter (fun i => s.syndrome.getLsbD i.val)).length
+
+/-- Coverage counts inspect a column's sparse support, not all check rows. -/
+lemma coverageCached_refines {r : ℕ} (rows : Fin r → BitVec n)
+    (stabs : Fin t → BitVec n) (checkIncident : Fin n → List (Fin r))
+    (hcols : ∀ q, checkIncident q = (List.finRange r).filter (fun i => (rows i).getLsbD q.val))
+    (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) (q : Fin n) :
+    coverageCached checkIncident s q = GrowthSearchPacked.coverage rows s.overlap.toPacked q := by
+  unfold coverageCached GrowthSearchPacked.coverage
+  rw [hcols q, ← unsatisfiedCached_refines rows stabs s hs]
+  simp only [unsatisfiedCached, List.filter_filter]
+  congr 1
+  apply List.filter_congr
+  intro i _
+  exact Bool.and_comm _ _
+
+def candidatesCached {r : ℕ} (rowBits : Fin r → List (Fin n)) (s : RuntimeState n r t) : List (Fin n) :=
+  (unsatisfiedCached s).flatMap rowBits
+
+lemma noncandidate_coverage_zero {r : ℕ} (rows : Fin r → BitVec n)
+    (stabs : Fin t → BitVec n) (rowBits : Fin r → List (Fin n))
+    (hrows : ∀ i q, q ∈ rowBits i ↔ (rows i).getLsbD q.val = true)
+    (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) (q : Fin n)
+    (hq : q ∉ candidatesCached rowBits s) :
+    GrowthSearchPacked.coverage rows s.overlap.toPacked q = 0 := by
+  unfold GrowthSearchPacked.coverage
+  rw [← unsatisfiedCached_refines rows stabs s hs]
+  have hz : (unsatisfiedCached s).filter (fun i => (rows i).getLsbD q.val) = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro i hi hbit
+    exact hq (List.mem_flatMap.mpr ⟨i, hi, (hrows i q).mpr hbit⟩)
+  rw [hz]
+  rfl
+
+/-- Removing zero-valued candidates does not alter a maximum; duplicate
+candidates also do not alter it. -/
+lemma sparse_max_eq {α : Type*} [DecidableEq α] (all sparse : List α)
+    (f : α → ℕ) (allow : α → Bool)
+    (hsub : ∀ q ∈ sparse, q ∈ all)
+    (hzero : ∀ q ∈ all, q ∉ sparse → f q = 0) :
+    (sparse.filter allow).foldr (fun q k => max (f q) k) 0 =
+      (all.filter allow).foldr (fun q k => max (f q) k) 0 := by
+  rw [GrowthSearchPacked.foldr_max_eq_sup, GrowthSearchPacked.foldr_max_eq_sup]
+  apply Nat.le_antisymm
+  · apply Finset.sup_le
+    intro q hq
+    obtain ⟨hqs, ha⟩ := List.mem_filter.mp (List.mem_toFinset.mp hq)
+    exact Finset.le_sup (f := f) (List.mem_toFinset.mpr (List.mem_filter.mpr ⟨hsub q hqs, ha⟩))
+  · apply Finset.sup_le
+    intro q hq
+    obtain ⟨hqa, ha⟩ := List.mem_filter.mp (List.mem_toFinset.mp hq)
+    by_cases hqs : q ∈ sparse
+    · exact Finset.le_sup (f := f) (List.mem_toFinset.mpr (List.mem_filter.mpr ⟨hqs, ha⟩))
+    · rw [hzero q hqa hqs]
+      exact Nat.zero_le _
+
+def maxCoverCached {r : ℕ} (rowBits : Fin r → List (Fin n))
+    (checkIncident : Fin n → List (Fin r)) (weights : Fin t → ℕ)
+    (stabIncident : Fin n → List (Fin t)) (s : RuntimeState n r t) : ℕ :=
+  ((candidatesCached rowBits s).filter (eligible weights stabIncident s.overlap)).foldr
+    (fun q k => max (coverageCached checkIncident s q) k) 0
+
+theorem maxCoverCached_refines {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
+    (rowBits : Fin r → List (Fin n)) (checkIncident : Fin n → List (Fin r))
+    (weights : Fin t → ℕ) (stabIncident : Fin n → List (Fin t))
+    (hrows : ∀ i q, q ∈ rowBits i ↔ (rows i).getLsbD q.val = true)
+    (hcols : ∀ q, checkIncident q = (List.finRange r).filter (fun i => (rows i).getLsbD q.val))
+    (hw : ∀ i, weights i = count (stabs i))
+    (hi : ∀ q i, i ∈ stabIncident q ↔ (stabs i).getLsbD q.val = true)
+    (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) :
+    maxCoverCached rowBits checkIncident weights stabIncident s = GrowthSearchPacked.maxCover
+      rows ((List.finRange t).map stabs) s.overlap.toPacked := by
+  have he : eligible weights stabIncident s.overlap =
+      GrowthSearchMask.eligible ((List.finRange t).map stabs) s.overlap.toPacked :=
+    funext (eligible_refines stabs weights stabIncident hw hi s.overlap hs.1)
+  have hc : coverageCached checkIncident s = GrowthSearchPacked.coverage rows s.overlap.toPacked :=
+    funext (coverageCached_refines rows stabs checkIncident hcols s hs)
+  unfold maxCoverCached GrowthSearchPacked.maxCover GrowthSearchPacked.eligibleList
+  rw [he, hc]
+  exact sparse_max_eq (List.finRange n) (candidatesCached rowBits s) _ _
+    (by intros; simp) (fun q _ hq => noncandidate_coverage_zero rows stabs rowBits hrows s hs q hq)
+
 end GrowthSearchSparse
 #print axioms GrowthSearchSparse.eligible_refines
 #print axioms GrowthSearchSparse.add_valid
 
 #print axioms GrowthSearchSparse.add_valid_of_sparse
+
+#print axioms GrowthSearchSparse.addRuntime_valid
+
+#print axioms GrowthSearchSparse.maxCoverCached_refines
