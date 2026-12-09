@@ -8,7 +8,7 @@ The current C++ run exhausts all 736 short-cycle orbit representatives at cutoff
 
 The search checks translation and y-reflection symmetry on both input matrices. It uses minimum-logical-support growth through unsatisfied checks, syndrome-cover counting, stabilizer-generator overlap bounds, short chordless-cycle roots and rejection of earlier root orbits. It checks the column-weight-three and pairwise-row-overlap assumptions before using cycle roots. Near a leaf, a precomputed table exhaustively searches completions of at most three bits. Table hashing is only an index: all colliding entries remain present and an actual zero-syndrome/non-rowspace test is required to report a counterexample. Lexicographic tie-breaking among stabilizer cosets is not used.
 
-The X/Z correspondence is checked by explicit coordinate inversion and exchange of the two blocks, for both the check and stabilizer matrices. This is currently a Python finite check; its preservation theorem must also be integrated into Lean.
+The X/Z correspondence is checked by explicit coordinate inversion and exchange of the two blocks, for both the check and stabilizer matrices. It is now integrated into Lean in `BB784Symmetry.lean`, with a pure-kernel generic transport theorem and explicitly disclosed native evaluation of the concrete finite identities (details below).
 
 Validation includes complete vector enumeration on 80 small random CSS inputs for the basic/counting/stabilizer search, BB72 and BB144 exclusion tests, and matching-distance counterexamples. These tests are not a soundness proof. BB144's original staged implementation visited approximately 29 million / 4 million / 186 thousand / 156 thousand nodes with the four successive options; later parity and orbit improvements change these counts.
 
@@ -58,9 +58,10 @@ their axiom closure; none uses `native_decide`.
 
 This is a reference checker, **not a verified translation of the whole C++ search**.
 It uses Finsets, singleton roots and the first unsatisfied check, and conservatively
-halts at any zero-syndrome node. The C++ cycle-orbit roots, earlier-cycle exclusion,
-symmetry transport, trivial-leaf pruning, minimum-degree heuristic and efficient
-representation have not yet been connected to it. No BB784 certificate has been
+halts at any zero-syndrome node. The C++ cycle-orbit roots, earlier-cycle exclusion, within-sector orbit symmetry,
+minimum-degree heuristic and efficient representation have not yet been connected
+to it. The base `prunedExcludes` conservatively halts at zero-syndrome nodes; the
+new `minimalExcludes` additionally performs certified stabilizer pruning (below). No BB784 certificate has been
 evaluated by this checker. In particular, the untrusted 736-root receipt cannot be
 passed to the singleton certificate theorem.
 
@@ -72,3 +73,43 @@ lake build LeanQEC.Stabilizer.GrowthSearchCheckerTests
 
 The successful module checks and printed axiom closures are recorded in
 `evidence/growth-bb784/verified-reference-checker.log`.
+
+
+### Certified stabilizer pruning and nonempty-stabilizer control
+
+`GrowthSearchTriviality.lean` implements reduction by supplied pivot/vector pairs.
+The proof requires only that each supplied row belongs to the stabilizer row space.
+If reduction reaches zero, membership is proved; otherwise the result is inconclusive.
+Neither echelon completeness nor trust in an external Gaussian-elimination program
+is assumed. A wrong pivot/order can lose pruning power but cannot yield a false
+membership certificate. `trivialPrune_sound` proves that a nonempty support certified
+this way cannot be contained in a minimum logical support.
+
+`minimalExcludes` combines that rule with size/max-cover and overlap eligibility.
+`rootsCertificate_sound` connects it to `SectorLowerBound` with an explicit root
+coverage premise. A supplied list of cycle roots does not satisfy that premise by
+itself. The regression suite now also proves a Steane-sector lower bound of three
+with nonempty stabilizers, retains the weight-three positive control, tests a sum
+of stabilizer generators, and checks that an unhelpful reducer pivot and the empty
+support do not cause false pruning. These proofs still use only the three standard
+axioms and kernel evaluation.
+
+### Concrete BB784 reductions and their trust boundary
+
+`SectorPermutation.lean` proves weight, kernel and row-space transport algebraically,
+with only the standard axioms. `Examples/BB/BB784Symmetry.lean` instantiates it with
+coordinate inversion plus block exchange. The concrete involutions, matrix identity,
+and odd-column premise use **native_decide**, hence trust Lean's compiled evaluator.
+Their complete axiom closure is recorded in `verified-bb784-reductions.log`; it is
+not described as pure kernel checking. Existing witness/CSS native dependencies
+remain visible in the conditional exact-distance theorem as well.
+
+`BB784_sector_lower_bound_iff` transports either sector's lower bound to the other.
+`BB784_lower24_of_lower23` uses even kernel-vector weight to lift a bound of 23 to 24.
+`BB784_distance_eq_24_of_sector_lower23` then combines both sectors and the existing
+weight-24 witness. **It still takes `SectorLowerBound BB784_X BB784_Z 23` as an
+unproved input; no unconditional BB784 lower/exact-distance theorem has been added.**
+
+Before attempting a full certified run, the efficient representation and evaluation
+cost must be established on a fixed smaller search. No throughput or BB784 runtime
+extrapolation is inferred from the three- or seven-bit regression examples.

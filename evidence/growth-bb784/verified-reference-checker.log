@@ -9,8 +9,14 @@
 'GrowthSearchChecker.overlapEligible_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrowthSearchChecker.coverPrune_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrowthSearchChecker.prunedExcludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchTriviality.lean ===
+'GrowthSearchTriviality.reducesToZero_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchTriviality.trivialPrune_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 === GrowthSearchCertificate.lean ===
 'GrowthSearchCertificate.singletonCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchCertificate.minimalExcludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchCertificate.rootsCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 === GrowthSearchCheckerTests.lean ===
 'GrowthSearchChecker.Tests.triangle_closed_support_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GrowthSearchChecker.Tests.triangle_sector_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.Tests.steane_sector_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

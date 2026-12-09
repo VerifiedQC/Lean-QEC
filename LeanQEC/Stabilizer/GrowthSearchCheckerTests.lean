@@ -78,7 +78,70 @@ theorem triangle_sector_lower_bound : DistanceCertificate.SectorLowerBound
     exact Fin.elim0 i
   · decide
 
+/-- Steane parity-check rows, also the nonempty stabilizer generating set. -/
+def steaneMatrix : Matrix (Fin 3) (Fin 7) (ZMod 2) := fun i q =>
+  if Nat.testBit (q.val + 1) i.val then 1 else 0
+
+def steaneBasis : List (GrowthSearchTriviality.ReducerRow 7) :=
+  [(0, steaneMatrix 0), (1, steaneMatrix 1), (3, steaneMatrix 2)]
+
+def steaneRoots : List (Node (Fin 7)) :=
+  (List.finRange 7).map (fun q => ⟨{q}, ∅⟩)
+
+lemma steane_orth : steaneMatrix.rowSpace ≤ LinearMap.ker steaneMatrix.toLin' := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨i, rfl⟩
+  apply (mem_ker_iff_dotProd_rows_eq_zero steaneMatrix _).mpr
+  intro j
+  fin_cases i <;> fin_cases j <;> decide
+
+lemma steane_basis_mem : ∀ b ∈ steaneBasis, b.2 ∈ steaneMatrix.rowSpace := by
+  intro b hb
+  simp only [steaneBasis, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl <;> exact Matrix.row_mem_rowSpace
+
+theorem steane_excluded : GrowthSearchCertificate.rootsCertificate
+    steaneMatrix steaneMatrix steaneBasis 3 3 steaneRoots = true := by decide
+
+theorem steane_positive_control : GrowthSearchCertificate.rootsCertificate
+    steaneMatrix steaneMatrix steaneBasis 4 4 steaneRoots = false := by decide
+
+theorem steane_reducer_handles_sum : GrowthSearchTriviality.reducesToZero steaneBasis
+    (steaneMatrix 0 + steaneMatrix 1) = true := by decide
+
+/-- The new rule prunes a sum of generators, not just a listed generator. -/
+theorem steane_trivial_sum_pruned : GrowthSearchTriviality.trivialPrune steaneBasis
+    ⟨GrowthSearchBounds.support (steaneMatrix 0 + steaneMatrix 1), ∅⟩ = true := by decide
+
+/-- An unhelpful pivot cannot falsely certify a nonzero logical vector. -/
+theorem bad_pivot_stays_inconclusive : GrowthSearchTriviality.reducesToZero
+    [(0, steaneMatrix 1)] (steaneMatrix 0) = false := by decide
+
+theorem empty_support_not_pruned : GrowthSearchTriviality.trivialPrune steaneBasis
+    ⟨∅, ∅⟩ = false := by decide
+
+/-- End-to-end lower bound with nonempty stabilizers and certified membership
+pruning. Every computation here is checked by the Lean kernel. -/
+theorem steane_sector_lower_bound :
+    DistanceCertificate.SectorLowerBound steaneMatrix steaneMatrix 3 := by
+  apply GrowthSearchCertificate.rootsCertificate_sound steaneMatrix steaneMatrix
+    steaneBasis steane_orth steane_basis_mem 3 3 steaneRoots ?_ steane_excluded
+  intro x hx _
+  have hne : (GrowthSearchBounds.support x).Nonempty := by
+    by_contra h
+    have he := Finset.not_nonempty_iff_eq_empty.mp h
+    have hw : hammingNorm x = 0 := by
+      change (GrowthSearchBounds.support x).card = 0
+      simp [he]
+    have hz := hammingNorm_eq_zero.mp hw
+    exact hx.2.1 (hz ▸ steaneMatrix.rowSpace.zero_mem)
+  obtain ⟨q, hq⟩ := hne
+  refine ⟨⟨{q}, ∅⟩, ?_, Finset.singleton_subset_iff.mpr hq, by simp⟩
+  exact List.mem_map.mpr ⟨q, by simp, rfl⟩
+
 end GrowthSearchChecker.Tests
 #print axioms GrowthSearchChecker.Tests.triangle_closed_support_ge_three
 
 #print axioms GrowthSearchChecker.Tests.triangle_sector_lower_bound
+
+#print axioms GrowthSearchChecker.Tests.steane_sector_lower_bound
