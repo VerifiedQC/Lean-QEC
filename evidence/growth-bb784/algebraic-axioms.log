@@ -1,0 +1,9 @@
+/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchBounds.lean:58:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'GrowthSearchBounds.kernel_weight_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchBounds.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchBounds.add_stabilizer_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchBounds.exists_minimal_logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchBounds.minimal_logical_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchBounds.minimal_logical_no_proper_kernel_support' depends on axioms: [propext, Classical.choice, Quot.sound]
