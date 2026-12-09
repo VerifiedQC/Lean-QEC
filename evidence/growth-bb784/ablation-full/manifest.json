@@ -10,5 +10,10 @@
   ],
   "pending_variants": [
     "bb_no_maxcover"
-  ]
+  ],
+  "pending": [],
+  "incomplete": [
+    "bb_no_maxcover"
+  ],
+  "note": "No-maxcover partition 0 hit 5000000001 nodes; 9/10 completed. Not a complete exclusion. Keep maxcover in verified-checker design."
 }
