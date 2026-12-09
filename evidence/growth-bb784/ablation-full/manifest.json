@@ -1,0 +1,14 @@
+{
+  "source_sha256": "65b414587b1eed9ea5453e411e997b212fa00eaa5b7e64d6828b036313dd527f",
+  "parts": 10,
+  "node_limit_per_part": 5000000000,
+  "timeout_per_part": 3600,
+  "lean_lower_bound": false,
+  "driver_commit": "5fed629",
+  "completed_variants": [
+    "bb_no_pairs"
+  ],
+  "pending_variants": [
+    "bb_no_maxcover"
+  ]
+}
