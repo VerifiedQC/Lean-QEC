@@ -201,6 +201,23 @@ column's incident checks. Sparse row-choice and whole-recursion invariant integr
 remain before the planned BB144 node-count/throughput comparison. Its proof/test log is
 `verified-sparse-invariants.log`.
 
+`GrowthSearchSparseInput.lean` adds a checked input boundary. `Tables.check`
+validates the row supports (including ordering), check/stabilizer incidence,
+stabilizer weights, and column transpose. `prepare` returns no state if either
+that check or the root overlap/syndrome check fails; rejection is not exclusion.
+`prepare_sound` proves that every returned state has both static correctness and
+`RuntimeValid`. This is a generic validation mechanism, not yet an instantiated
+BB784 certificate.
+
+`materialize_eq` proves that storing overlap counters in `Array.ofFn` preserves
+the state. `extend_valid` composes the XOR update with materialization. Subsequent
+counter reads index one array, although constructing that array visits all
+stabilizers at each extension; no performance improvement is claimed without
+measurement. Updating only incident array entries remains a possible refinement.
+Positive and malformed-input tests cover the root syndrome, root overlap bound,
+missing row support, duplicate check entries, wrong weights and wrong columns.
+The standard-three-axiom audit is `verified-sparse-input.log`.
+
 Toolchain note: these source trees and the diagnostic receipts use the repository's
 pinned Lean **v4.30.0**. `--lake-dir` is an optional local dependency-cache location;
 the absolute path in the receipts is specific to this machine. On a clean checkout,
