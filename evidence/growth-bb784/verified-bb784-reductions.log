@@ -4,9 +4,7 @@
 'BB784_sector_lower_bound_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- BB784_X_to_Z_rows._native.native_decide.ax_1_1,
- BB784_invertRow_involutive._native.native_decide.ax_1_1,
- BB784_swapInvert_involutive._native.native_decide.ax_1_1]
+ BB784_X_to_Z_rows._native.native_decide.ax_1_1]
 'BB784_lower24_of_lower23' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -16,9 +14,7 @@
  Quot.sound,
  BB784_X_columns_odd._native.native_decide.ax_1_1,
  BB784_X_to_Z_rows._native.native_decide.ax_1_1,
- BB784_invertRow_involutive._native.native_decide.ax_1_1,
  BB784_orth._native.native_decide.ax_1_1,
- BB784_swapInvert_involutive._native.native_decide.ax_1_1,
  BB784_upper_witness._native.native_decide.ax_1,
  BB784_upper_witness._native.native_decide.ax_2,
  BB784_upper_witness._native.native_decide.ax_3,

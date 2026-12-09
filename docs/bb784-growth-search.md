@@ -59,8 +59,8 @@ their axiom closure; none uses `native_decide`.
 This is a reference checker, **not a verified translation of the whole C++ search**.
 It uses Finsets, singleton roots and the first unsatisfied check, and conservatively
 halts at any zero-syndrome node. The C++ cycle-orbit roots, earlier-cycle exclusion, within-sector orbit symmetry,
-minimum-degree heuristic and efficient representation have not yet been connected
-to it. The base `prunedExcludes` conservatively halts at zero-syndrome nodes; the
+minimum-degree heuristic and concrete BB784 evaluation have not yet been connected
+to it; the packed representation now has a proved refinement (below). The base `prunedExcludes` conservatively halts at zero-syndrome nodes; the
 new `minimalExcludes` additionally performs certified stabilizer pruning (below). No BB784 certificate has been
 evaluated by this checker. In particular, the untrusted 736-root receipt cannot be
 passed to the singleton certificate theorem.
@@ -98,8 +98,9 @@ axioms and kernel evaluation.
 
 `SectorPermutation.lean` proves weight, kernel and row-space transport algebraically,
 with only the standard axioms. `Examples/BB/BB784Symmetry.lean` instantiates it with
-coordinate inversion plus block exchange. The concrete involutions, matrix identity,
-and odd-column premise use **native_decide**, hence trust Lean's compiled evaluator.
+coordinate inversion plus block exchange. The two involutions are now proved algebraically, without native evaluation. The
+concrete matrix identity and odd-column premise use **native_decide**, hence trust
+Lean's compiled evaluator. Evaluation options are scoped to those two proofs.
 Their complete axiom closure is recorded in `verified-bb784-reductions.log`; it is
 not described as pure kernel checking. Existing witness/CSS native dependencies
 remain visible in the conditional exact-distance theorem as well.
@@ -113,3 +114,65 @@ unproved input; no unconditional BB784 lower/exact-distance theorem has been add
 Before attempting a full certified run, the efficient representation and evaluation
 cost must be established on a fixed smaller search. No throughput or BB784 runtime
 extrapolation is inferred from the three- or seven-bit regression examples.
+
+
+### Bounded reference-evaluation diagnostics
+
+The first diagnostic used the same singleton/first-unsatisfied/size/overlap/max-cover
+configuration in each case, without a reducer basis. Full command time includes
+imports and, for native evaluation, compilation. A 45-second wall limit kills the
+process group; timeout never counts as a certificate.
+
+| Case | Evaluation | Result | Whole-command seconds |
+|---|---|---|---:|
+| BB72, exclude ≤0 (setup control) | kernel | checked | 5.34 |
+| BB72, exclude ≤0 (setup control) | native | checked | 7.35 |
+| BB72, exclude ≤2 | kernel | inconclusive timeout | 45.14 |
+| BB72, exclude ≤2 | native | checked | 11.46 |
+| BB72, exclude ≤4 | native | inconclusive timeout | 45.12 |
+| BB144, exclude ≤10 | native | inconclusive timeout | 45.12 |
+
+These runs do not count search nodes and do not use the C++ short-cycle root family.
+They therefore yield **no nodes/second estimate and no BB784 time extrapolation**.
+The small setup controls establish that total command time is not pure search time;
+subtracting one noisy control from a timeout would not fix the missing node counts.
+The next evaluation must use a proved packed representation, instrument node counts,
+and reconcile the exact C++ rule/root configuration before extrapolating. The older
+~156,000-node BB144 figure came from an earlier search version and is not a guaranteed
+count for the current switches/parity reduction.
+
+Raw generated Lean sources, logs, settings and fingerprints are in
+`evidence/growth-bb784/reference-feasibility/`. Reproduce after building imports:
+
+```sh
+python3 scripts/growth/evaluate_reference.py --output /tmp/reference-check-new \
+  --timeout 45 --case 72:3:kernel --case 72:3:native
+```
+
+
+### Packed representation and counted execution
+
+`GrowthSearchMask.lean` proves union/intersection/XOR, insertion, natural-valued
+population count, row parity and eligibility against the Finset semantics. Its
+short-circuiting recursion returns `(excluded, visitedNodes)`; every entered node,
+including a prune or recursion-budget stop, counts once. Later siblings are not
+visited after the first inconclusive child.
+
+`GrowthSearchPacked.lean` supplies the actual packed size/max-cover, row-choice and
+row-space-reduction callbacks. `minimalSearch_refines` proves that the returned
+Boolean equals `minimalExcludes` on decoded inputs, including stabilizer pruning.
+This is an executable packed reference search with a proved refinement, not only
+a collection of Boolean-operation lemmas. All its proofs use the three standard
+axioms. The small packed Steane control excludes below three in 25 visited entries
+and retains a weight-three support after 3 entries; kernel-checked controls and
+node-count short-circuit tests accompany the refinement proof.
+
+This implementation still selects the **first unsatisfied row**, while the C++
+implementation selects one with the fewest eligible bits. It has no cycle-root or
+earlier-cycle optimization. Concrete matrix/reducer data and root-family coverage
+must be verified before its computed Boolean becomes a sector certificate. The
+next diagnostic must reconcile these choices and record visited nodes, setup and
+search time separately. No packed BB144 or BB784 runtime result is claimed yet.
+
+Build `LeanQEC.Stabilizer.GrowthSearchPackedTests`; axiom/test output is preserved
+in `evidence/growth-bb784/verified-packed-checker.log`.

@@ -3,11 +3,9 @@ import LeanQEC.Stabilizer.SectorPermutation
 import LeanQEC.Stabilizer.GrowthSearchBounds
 
 /-! Verified X/Z sector transport for BB784. This does not prove either sector's
-lower bound. Concrete permutation/matrix equalities use native evaluation, as do
+lower bound. Concrete matrix/column-parity equalities use native evaluation, as do
 the existing BB784 upper-bound certificates; the transport theorem is algebraic.
 -/
-set_option maxHeartbeats 0
-set_option maxRecDepth 100000
 
 /-- Inversion in Z/28 × Z/14, with the existing matrix coordinate order. -/
 def BB784_invertRow (i : Fin 392) : Fin 392 :=
@@ -16,20 +14,29 @@ def BB784_invertRow (i : Fin 392) : Fin 392 :=
 
 /-- Exchange the two blocks and invert both cyclic coordinates. -/
 def BB784_swapInvert (q : Fin 784) : Fin 784 :=
-  q.addCases (fun i => (BB784_invertRow i).natAdd 392)
-    (fun i => (BB784_invertRow i).castAdd 392)
+  q.addCases (fun i => Fin.natAdd 392 (BB784_invertRow i))
+    (fun i => Fin.castAdd 392 (BB784_invertRow i))
 
 theorem BB784_invertRow_involutive : Function.Involutive BB784_invertRow := by
-  unfold Function.Involutive
-  native_decide
+  intro i
+  simp [BB784_invertRow]
 
 theorem BB784_swapInvert_involutive : Function.Involutive BB784_swapInvert := by
-  unfold Function.Involutive
-  native_decide
+  intro q
+  refine Fin.addCases (m := 392) (n := 392) ?_ ?_ q
+  · intro i
+    simp only [BB784_swapInvert, Fin.addCases_left, Fin.addCases_right,
+      show ∀ i, BB784_invertRow (BB784_invertRow i) = i from BB784_invertRow_involutive]
+  · intro i
+    simp only [BB784_swapInvert, Fin.addCases_left, Fin.addCases_right,
+      show ∀ i, BB784_invertRow (BB784_invertRow i) = i from BB784_invertRow_involutive]
+
 
 theorem BB784_X_to_Z_rows : ∀ i q,
     BB784_X i (BB784_swapInvert q) = BB784_Z (BB784_invertRow i) q := by
-  native_decide
+  set_option maxHeartbeats 0 in
+    set_option maxRecDepth 100000 in
+      native_decide
 
 theorem BB784_Z_to_X_rows : ∀ i q,
     BB784_Z i (BB784_swapInvert q) = BB784_X (BB784_invertRow i) q := by
@@ -55,7 +62,9 @@ theorem BB784_sector_lower_bound_iff (d : ℕ) :
 /-- Every column has odd parity. This is the concrete premise for the general
 kernel-weight parity lemma, not an assumption about the C++ matrix generator. -/
 theorem BB784_X_columns_odd : ∀ q, ∑ i, BB784_X i q = 1 := by
-  native_decide
+  set_option maxHeartbeats 0 in
+    set_option maxRecDepth 100000 in
+      native_decide
 
 /-- Excluding weights at most 22 also excludes weight 23. -/
 theorem BB784_lower24_of_lower23
