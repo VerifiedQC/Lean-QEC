@@ -1,0 +1,24 @@
+# BB784 structured search: untrusted search complete, Lean checker pending
+
+This development implements the structural search described in arXiv:2612.06857, rather than scaling the prior SAT certificates. It is a new implementation, not the authors' released program.
+
+The current C++ run exhausts all 736 short-cycle orbit representatives at cutoff 23 (22 after the even-weight reduction). All ten partitions finish, totaling 689,801,171 visited nodes. The slowest partition reports 268.436 seconds, excluding setup and compilation; other proof work overlapped this run, so these figures are diagnostic rather than a performance comparison with the paper. The raw partition logs and receipt are in `evidence/growth-bb784/`.
+
+**This is not a Lean-certified lower bound.** The existing Lean result remains d ≤ 24. `GrowthSearchBounds.lean` proves only a reusable parity lemma: if the check rows sum to all ones, every kernel vector has even Hamming weight. Its axiom closure contains the three usual standard axioms. A verified executable search, completeness proof, pruning-rule proofs and the final `SectorLowerBound ... 24` theorem are still required.
+
+The search checks translation and y-reflection symmetry on both input matrices. It uses minimum-logical-support growth through unsatisfied checks, syndrome-cover counting, stabilizer-generator overlap bounds, short chordless-cycle roots and rejection of earlier root orbits. It checks the column-weight-three and pairwise-row-overlap assumptions before using cycle roots. Near a leaf, a precomputed table exhaustively searches completions of at most three bits. Table hashing is only an index: all colliding entries remain present and an actual zero-syndrome/non-rowspace test is required to report a counterexample. Lexicographic tie-breaking among stabilizer cosets is not used.
+
+The X/Z correspondence is checked by explicit coordinate inversion and exchange of the two blocks, for both the check and stabilizer matrices. This is currently a Python finite check; its preservation theorem must also be integrated into Lean.
+
+Validation includes complete vector enumeration on 80 small random CSS inputs for the basic/counting/stabilizer search, BB72 and BB144 exclusion tests, and matching-distance counterexamples. These tests are not a soundness proof. BB144's original staged implementation visited approximately 29 million / 4 million / 186 thousand / 156 thousand nodes with the four successive options; later parity and orbit improvements change these counts.
+
+Reproduce without CI:
+
+```sh
+python3 scripts/growth/replay.py --output /tmp/bb784-fresh-search --jobs 10
+c++ -O3 -std=c++17 scripts/growth/search.cpp -o /tmp/bb-growth
+python3 scripts/growth/test_small.py /tmp/bb-growth
+lake env lean LeanQEC/Stabilizer/GrowthSearchBounds.lean
+```
+
+The output directory must not exist, avoiding stale evidence. A node-budget stop is reported as incomplete and never as exclusion. CI remains disabled by user instruction.

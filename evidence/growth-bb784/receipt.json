@@ -1,0 +1,18 @@
+{
+  "status": "UNTRUSTED_SEARCH_COMPLETE",
+  "requested_cutoff": 23,
+  "searched_even_cutoff": 22,
+  "cycle_orbits": 736,
+  "parts": 10,
+  "nodes": 689801171,
+  "max_worker_seconds": 268.436,
+  "sector_permutation": "block swap plus (x,y) -> (-x,-y), checked both check and stabilizer matrices",
+  "source_sha256": "b814eb03218c7ee0ef79cfc78ce4f2e6a2bb94bb2e37b1dec87b245f8d8851e0",
+  "binary_sha256": "c80e9e2bb4bca8921f86881fe6e17c99b44da38e9d8bd4ae4b5cff6532c9cd99",
+  "lean_lower_bound": false,
+  "notes": [
+    "Elapsed time excludes binary build/pair-table setup and overlapped other proof checking; no performance comparison claimed.",
+    "All ten partitions exhausted, not merely timed out.",
+    "Native search is not a Lean certificate."
+  ]
+}
