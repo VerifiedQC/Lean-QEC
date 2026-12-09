@@ -22,3 +22,11 @@ lake env lean LeanQEC/Stabilizer/GrowthSearchBounds.lean
 ```
 
 The output directory must not exist, avoiding stale evidence. A node-budget stop is reported as incomplete and never as exclusion. CI remains disabled by user instruction.
+
+## Search review follow-up
+
+A second full run using the current source is preserved under `evidence/growth-bb784/replay-positive/`. It reproduces the same 689,801,171 nodes and all 736 roots, after first finding and independently checking a weight-24 logical vector. The positive check verifies uniqueness/range, zero syndrome, and a rank increase over the stabilizer rows. `replay.py` now requires this control before reporting a complete exclusion. The earlier receipt at this directory's parent is the original source snapshot, not the current-source replay.
+
+`ablate.py` can disable reflection, earlier-cycle exclusion, max-cover pruning, and the final pair lookup individually or together. The committed pilot capped partition 0 (of 10) at 10,000,000 nodes for each configuration. **Every configuration, including the baseline, was incomplete.** This pilot therefore does not decide which reduced rule set can finish BB784, and supplies no additional exclusion evidence. Process times are diagnostic only; other local proof work overlapped these experiments. No speedup claim follows from them.
+
+Example: `python3 scripts/growth/ablate.py --output /tmp/bb784-ablation-new --node-limit 10000000`. Each output must be interpreted with its partition and node limit. In particular, an `excluded` result for just one partition would not establish the whole search result.

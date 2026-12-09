@@ -14,7 +14,7 @@ using Bits=std::bitset<1024>;
 struct Search {
  int n,m,w,c=0,mode,requested; int l=0, gridm=0,maxcycle=8,rootcycle=0; std::set<std::vector<int>> cycles; uint64_t nodes=0,limit; bool stopped=false,found=false;
  std::vector<std::vector<int>> rows,cols,stabs,sc;
- std::vector<int> syndrome,overlap,support,witness; std::vector<bool> tieAllowed;
+ std::vector<int> syndrome,overlap,support,witness;
  std::array<Bits,1024> basis{}; Bits selected,forbidden;
  bool reflection=false;std::vector<int> rootCanonical;
  int unsat=0;
@@ -41,20 +41,6 @@ struct Search {
  void toggle(int q) {selected.flip(q);if(!colSig.empty())sig^=colSig[q]; for(int r:cols[q]){syndrome[r]^=1;unsat+=syndrome[r]?1:-1;}}
  bool trivial(){Bits x=selected;for(int q=n-1;q>=0;--q)if(x[q]){if(basis[q].none())return false;x^=basis[q];}return true;}
 
- bool shorter_cycle(int q){
-  if(rootcycle<=3)return false;
-  for(size_t k=0;k+1<cols[q].size();++k){
-   std::array<int,1024> dist;dist.fill(-1);int queue[1024],head=0,tail=0;
-   int start=cols[q][k];queue[tail++]=start;dist[start]=0;
-   while(head<tail){int r=queue[head++];if(dist[r]>=rootcycle-2)continue;
-    for(int v:rows[r])if(selected[v])for(int next:cols[v])if(dist[next]<0){
-     dist[next]=dist[r]+1;
-     for(size_t j=k+1;j<cols[q].size();++j)if(next==cols[q][j])return true;
-     queue[tail++]=next;
-    }
-   }
-  }return false;
- }
  bool eligible(int q){
   if(selected[q]||forbidden[q])return false;
   if(mode>=3)for(int r:sc[q]){
@@ -77,7 +63,7 @@ struct Search {
    for(int q:rows[best])if(!selected[q]&&!forbidden[q])if(finish_pair(sig^colSig[q],2,q))return;
    return;
   }
-  if(mode>=2 && unsat>remaining){
+  if(mode>=2 && unsat>remaining && !std::getenv("BB_NO_MAXCOVER")){
    int maxcover=1;
    for(int r=0;r<m && maxcover<c;++r)if(syndrome[r])for(int q:rows[r])if(eligible(q)){
     int count=0;for(int rr:cols[q])count+=syndrome[rr];maxcover=std::max(maxcover,count);if(maxcover==c)break;
@@ -88,7 +74,7 @@ struct Search {
   for(int q:rows[best])if(eligible(q)){
    bool valid=true;
    if(mode>=3)for(int r:sc[q])if(2*(overlap[r]+1)>int(stabs[r].size())){valid=false;break;}
-   if(valid && rootcycle && earlier_cycle(q))valid=false;
+   if(valid && rootcycle && !std::getenv("BB_NO_EARLIER") && earlier_cycle(q))valid=false;
    if(valid){for(int r:sc[q])++overlap[r];toggle(q);support.push_back(q);dfs();support.pop_back();toggle(q);for(int r:sc[q])--overlap[r];}
    forbidden.set(q);excluded.push_back(q);
    if(stopped||found)break;
@@ -156,7 +142,6 @@ struct Search {
   std::vector<std::vector<int>> ordered(cycles.begin(),cycles.end());
   std::sort(ordered.begin(),ordered.end(),[](const auto&a,const auto&b){return a.size()!=b.size()?a.size()<b.size():a<b;});
   for(auto &v:ordered){if(index++%parts!=part)continue;rootcycle=int(v.size());rootCanonical=v;
-   tieAllowed.assign(stabs.size(),true);for(int q:v)for(int r:sc[q])tieAllowed[r]=false;
    bool valid=true;
    for(int q:v){for(int r:sc[q])++overlap[r];toggle(q);support.push_back(q);}
    for(size_t r=0;r<stabs.size();++r)if(2*overlap[r]>int(stabs[r].size()))valid=false;
@@ -204,7 +189,8 @@ int main(int argc,char**argv){
   for(int i=0;i<s.m;++i)for(int j=i+1;j<s.m;++j){int common=0;for(int q:s.rows[i])common+=std::find(s.rows[j].begin(),s.rows[j].end(),q)!=s.rows[j].end();if(common>1)return 2;}
  }
  bool odd=true;for(auto &col:s.cols)odd &= col.size()%2==1;if(odd && s.w%2)--s.w;
- s.prepare_pairs();
+ if(std::getenv("BB_NO_REFLECTION"))s.reflection=false;
+ if(!std::getenv("BB_NO_PAIRS"))s.prepare_pairs();
  auto start=std::chrono::steady_clock::now();
  // mode>=1 assumes the input generator verified independent translations
  // of both halves act as automorphisms of the checks and stabilizers.
