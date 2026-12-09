@@ -1,7 +1,7 @@
 import LeanQEC.Stabilizer.GrowthSearchChecker
 
-/-! Verified bit-mask operations for a future packed implementation of the
-reference checker. These lemmas do not yet refine an entire search execution.
+/-! Verified bit-mask operations and counted transitions for the packed reference
+checker. Concrete callback refinement is in GrowthSearchPacked.lean.
 `BitVec n` is a bounded natural-number mask; no out-of-range bits are possible.
 -/
 namespace GrowthSearchMask

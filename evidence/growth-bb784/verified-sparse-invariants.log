@@ -1,0 +1,5 @@
+=== GrowthSearchSparse.lean ===
+'GrowthSearchSparse.eligible_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.add_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.add_valid_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchSparseTests.lean ===

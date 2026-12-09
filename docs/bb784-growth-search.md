@@ -176,3 +176,29 @@ search time separately. No packed BB144 or BB784 runtime result is claimed yet.
 
 Build `LeanQEC.Stabilizer.GrowthSearchPackedTests`; axiom/test output is preserved
 in `evidence/growth-bb784/verified-packed-checker.log`.
+
+
+### Incremental overlap invariant (not yet an optimized full search)
+
+Review of the packed implementation identified excessive per-node work: its
+reference population count scans the bit width, and candidate eligibility still
+visits all stabilizers. A bit-mask type alone is not an efficiency guarantee.
+No throughput claim is made for that implementation.
+
+`GrowthSearchSparse.lean` now proves a cheaper eligibility step. Given correct
+incidence lists, precomputed stabilizer weights, and a valid parent state, it checks
+only stabilizers containing the new bit. The parent invariant records exact cached
+size/overlap counts and all existing overlap bounds. `add_valid_of_sparse` proves
+that an accepted addition preserves those facts with incremental updates; sibling
+forbidding preserves them too. The negative test deliberately demonstrates why
+omitting the parent invariant would be unsound for a local check.
+
+This primitive is **not yet wired into a full sparse search**. Incremental syndrome,
+sparse row-choice/max-cover and their execution invariants still need integration
+before the planned BB144 node-count/throughput comparison. Its proof/test log is
+`verified-sparse-invariants.log`.
+
+Toolchain note: these source trees and the diagnostic receipts use the repository's
+pinned Lean **v4.30.0**. `--lake-dir` is an optional local dependency-cache location;
+the absolute path in the receipts is specific to this machine. On a clean checkout,
+build the imports in that checkout and omit `--lake-dir` (its default is the repo).
