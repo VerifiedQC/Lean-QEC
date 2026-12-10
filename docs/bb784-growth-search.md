@@ -218,6 +218,18 @@ Positive and malformed-input tests cover the root syndrome, root overlap bound,
 missing row support, duplicate check entries, wrong weights and wrong columns.
 The standard-three-axiom audit is `verified-sparse-input.log`.
 
+`GrowthSearchSparseBranches.lean` now supplies the cached-state recursive engine.
+Its branch projection is exactly the packed branch list, including sibling order
+and cumulative forbidden bits. Every generated child preserves `RuntimeValid`
+when the parent choices passed eligibility. `run_refines` proves Boolean equality
+to the packed engine by induction through those valid children, assuming correct
+prune, halt and choice callbacks on valid states. Those callback premises are
+still to be instantiated with the optimized sparse policy; this is not yet a
+complete sparse BB evaluator. Tests check sibling supports/forbidden masks,
+accepted children, counted stops and short-circuit behavior. The proof does not
+yet assert equality of the instrumentation counts. See
+`verified-sparse-branches.log` for the standard-three-axiom audit.
+
 Toolchain note: these source trees and the diagnostic receipts use the repository's
 pinned Lean **v4.30.0**. `--lake-dir` is an optional local dependency-cache location;
 the absolute path in the receipts is specific to this machine. On a clean checkout,
