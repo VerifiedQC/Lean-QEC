@@ -223,9 +223,8 @@ Its branch projection is exactly the packed branch list, including sibling order
 and cumulative forbidden bits. Every generated child preserves `RuntimeValid`
 when the parent choices passed eligibility. `run_refines` proves Boolean equality
 to the packed engine by induction through those valid children, assuming correct
-prune, halt and choice callbacks on valid states. Those callback premises are
-still to be instantiated with the optimized sparse policy; this is not yet a
-complete sparse BB evaluator. Tests check sibling supports/forbidden masks,
+prune, halt and choice callbacks on valid states. Those callback premises are instantiated by the sparse policy below;
+concrete BB inputs and cycle coverage remain separate obligations. Tests check sibling supports/forbidden masks,
 accepted children, counted stops and short-circuit behavior. The proof does not
 yet assert equality of the instrumentation counts. See
 `verified-sparse-branches.log` for the standard-three-axiom audit.
@@ -234,3 +233,25 @@ Toolchain note: these source trees and the diagnostic receipts use the repositor
 pinned Lean **v4.30.0**. `--lake-dir` is an optional local dependency-cache location;
 the absolute path in the receipts is specific to this machine. On a clean checkout,
 build the imports in that checkout and omit `--lake-dir` (its default is the repo).
+
+
+`GrowthSearchSparsePolicy.lean` instantiates the callbacks: it chooses the first
+unsatisfied row from the cached syndrome, filters that row's certified sparse
+support by eligibility, and combines cached-size/max-cover pruning with the
+packed row-space reducer. `choices_refines` preserves exact branch order as well
+as membership; `prune_refines` and `minimalSearch_refines` connect the complete
+policy to the packed search. `minimalSearch_certificate` then connects its Boolean
+result to the original mathematical `minimalExcludes` checker.
+
+`checkedSearch` rejects bad tables or root caches with `none`. Its acceptance
+theorem produces a prepared root accepted by `minimalExcludes`; it does not
+assert a code distance without the existing certificate conditions on generators,
+reducer rows, root coverage and the relation to the concrete CSS code. Toy tests
+compare every valid 3-bit support/forbidden/syndrome combination at budgets and
+fuel 0–3, and test malformed inputs and nontrivial zero-syndrome branches.
+
+This initial complete policy still recomputes the unsatisfied-row list in separate
+callbacks. Sharing one list per node, avoiding full-array counter updates, and
+concrete BB144/BB784 evaluation remain outstanding. No new code-distance bound or
+performance claim follows from this change. The generic proof audit is retained
+in `evidence/growth-bb784/verified-sparse-policy.log`.
