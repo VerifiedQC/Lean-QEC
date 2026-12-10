@@ -405,3 +405,17 @@ dependency C hashes matched the preceding capped native build exactly (excluding
 the changed generated diagnostic main). Receipts retain the C hashes used for
 each observation. The existing invalid-root and timeout controls are retained
 under `sparse-bb144`; neither is an acceptance result.
+
+### Receipt correction after review of a2d2101
+
+The original native receipts are retained as historical diagnostics. Their
+`source_commit` records the pre-checkpoint HEAD and they do not all identify the
+then-uncommitted builder. They must not be read as clean builds of that HEAD.
+The corrected builder asks the selected Lean compiler for initializer names,
+including package prefixes and escaped underscores, and regenerates every
+project module in the linked closure using its Lake setup when package-prefixed.
+It fails if any project C module escapes that regeneration check. Receipts record
+source/setup/import-artifact hashes and repository state at start and finish.
+`source_dirty` covers the listed code/configuration paths; `workspace_dirty`
+additionally includes reports and generated evidence. Committed-script reruns
+will be stored separately instead of overwriting the historical observations.

@@ -1,0 +1,50 @@
+"""Regression checks for compiler mangling and code/workspace receipt separation."""
+import argparse
+from pathlib import Path
+import subprocess
+import tempfile
+import build_native
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lake-dir', type=Path, required=True)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as directory:
+        index = build_native.project_initializers(args.lake_dir.resolve(), Path(directory))
+        plain = 'initialize_LeanQEC_Classical__EC_Basic'
+        packaged = 'initialize_LeanQEC_LeanQEC_Classical__EC_Basic'
+        assert index[plain]['module'] == index[packaged]['module'] == 'LeanQEC.Classical_EC.Basic'
+        assert index[plain]['setup'] is None
+        assert index[packaged]['setup'].is_file()
+        assert index[packaged]['package'] == 'LeanQEC'
+        print('PASS: compiler-derived package prefix and escaped underscore; setup retained')
+    saved_root = build_native.ROOT
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        def git(*args):
+            subprocess.run(['git', '-C', str(root), *args], check=True, capture_output=True)
+        git('init')
+        (root/'LeanQEC').mkdir()
+        (root/'LeanQEC/Example.lean').write_text('def value := 1\n')
+        git('add', '.')
+        git('-c', 'user.name=Receipt Test', '-c', 'user.email=test@example.invalid',
+            'commit', '-m', 'fixture')
+        try:
+            build_native.ROOT = root
+            assert not build_native.repository_state()['source_dirty']
+            (root/'reports').mkdir()
+            (root/'reports/run.log').write_text('diagnostic\n')
+            state = build_native.repository_state()
+            assert state['workspace_dirty'] and not state['source_dirty']
+            (root/'LeanQEC/New.lean').write_text('def another := 2\n')
+            assert build_native.repository_state()['source_dirty']
+            (root/'LeanQEC/New.lean').unlink()
+            (root/'LeanQEC/Example.lean').write_text('def value := 3\n')
+            assert build_native.repository_state()['source_dirty']
+        finally:
+            build_native.ROOT = saved_root
+        print('PASS: receipts distinguish generated reports, untracked source, and modified source')
+
+if __name__ == '__main__':
+    main()

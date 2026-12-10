@@ -119,6 +119,9 @@ def main():
     args = p.parse_args()
     if args.distance < 1 or args.timeout <= 0 or (args.node_limit is not None and args.node_limit < 0):
         p.error('distance and timeout must be positive; node limit must be nonnegative')
+    from build_native import repository_state
+    source_state = repository_state()
+    runner_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     args.output.mkdir(parents=True, exist_ok=False)
     source, root_count = generate(args.matrix, args.distance, args.cycle_roots, args.node_limit)
     src = args.output.resolve() / 'Run.lean'
@@ -162,10 +165,11 @@ def main():
                   root_kind='cycle input, coverage unproved' if args.cycle_roots else 'all cumulative-forbidden singletons',
                   root_count=root_count, distance=args.distance, fuel=args.distance,
                   source_sha256=hashlib.sha256(source.encode()).hexdigest(),
-                  runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  runner_sha256=runner_sha,
                   cycle_roots_sha256=hashlib.sha256(args.cycle_roots.read_bytes()).hexdigest() if args.cycle_roots else None,
                   matrix_sha256=hashlib.sha256(args.matrix.read_bytes()).hexdigest(),
-                  source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
+                  source_commit=source_state['commit'],
+                  repository_start=source_state, repository_end=repository_state(),
                   command=cmd, exit_code=proc.returncode, wall_seconds=time.monotonic()-start)
     (args.output / 'summary.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k != 'native_build'}), flush=True)

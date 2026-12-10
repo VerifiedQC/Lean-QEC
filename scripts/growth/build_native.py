@@ -19,32 +19,88 @@ CALL = re.compile(r'res = ((?:runtime_|meta_)?initialize_\w+)\(builtin\)')
 BUILTIN = re.compile(r'(?:(?:runtime|meta)_)?initialize_(?:Init|Lean|Std|Lake)(?:_|$)')
 
 
+SOURCE_SCOPE = ['LeanQEC', 'scripts/growth', 'lakefile.lean', 'lake-manifest.json', 'lean-toolchain']
+
+
+def repository_state():
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()
+    source_status = git('status', '--porcelain', '--untracked-files=all', '--', *SOURCE_SCOPE)
+    workspace_status = git('status', '--porcelain', '--untracked-files=normal')
+    return dict(commit=git('rev-parse', 'HEAD'), source_scope=SOURCE_SCOPE,
+                source_dirty=bool(source_status), source_status=source_status.splitlines(),
+                workspace_dirty=bool(workspace_status), workspace_status=workspace_status.splitlines())
+
+
+def project_initializers(lake_dir, cache):
+    """Ask this Lean compiler for exact names, including package/underscore mangling."""
+    entries = {}
+    for src in (ROOT/'LeanQEC').rglob('*.lean'):
+        module = '.'.join(src.relative_to(ROOT).with_suffix('').parts)
+        entries[module+'|'] = dict(module=module, source=src, setup=None, package=None)
+        setup = lake_dir/'.lake/build/ir'/src.relative_to(ROOT).with_suffix('.setup.json')
+        if setup.exists():
+            metadata = json.loads(setup.read_text())
+            if metadata['name'] != module:
+                raise RuntimeError('Setup module name mismatch: '+str(setup))
+            if metadata.get('package'):
+                package = metadata['package']
+                entries[module+'|'+package] = dict(module=module, source=src, setup=setup, package=package)
+    helper = cache/'InitializerNames.lean'
+    helper.write_text("""import Lean.Compiler.NameMangling
+open Lean
+def main (args : List String) : IO Unit := do
+  for arg in args do
+    match arg.splitOn \"|\" with
+    | [mod, pkg] =>
+      let name := mkModuleInitializationFunctionName mod.toName
+        (if pkg.isEmpty then none else some pkg)
+      IO.println (arg ++ \"|\" ++ name)
+    | _ => throw (IO.userError \"invalid module/package pair\")
+""")
+    result = subprocess.check_output(['lake', 'env', 'lean', '--run', str(helper), *sorted(entries)],
+                                     cwd=lake_dir, text=True)
+    index = {}
+    for line in result.splitlines():
+        module, package, name = line.split('|')
+        index[name] = entries[module+'|'+package]
+    if len(index) != len(entries):
+        raise RuntimeError('Initializer index is incomplete or ambiguous')
+    return index
+
+
 def build(source, lake_dir, cache, output, jobs=4):
     start = time.monotonic()
+    source_state = repository_state()
+    builder_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     source, lake_dir, cache, output = (Path(p).resolve() for p in (source, lake_dir, cache, output))
     cache.mkdir(parents=True, exist_ok=True)
     prefix = Path(subprocess.check_output(['lake', 'env', 'lean', '--print-prefix'], cwd=lake_dir, text=True).strip())
     lean, leanc = prefix/'bin/lean', prefix/'bin/leanc'
     version = subprocess.check_output([str(lean), '--version'], text=True).strip()
-    def generate(src, target, root):
+    def generate(src, target, root, setup=None):
         command = ['lake', 'env', 'lean', '--root='+str(root), '-c', str(target), str(src)]
+        if setup is not None:
+            command.extend(['--setup='+str(setup)])
         with target.with_suffix('.log').open('w') as log:
             subprocess.run(command, cwd=lake_dir, stdout=log, stderr=subprocess.STDOUT, check=True)
     root_c = cache/'Diagnostic.c'
     generate(source, root_c, source.parent)
-    texts, initializers = {}, {}
-    def register(path):
+    texts, initializers, module_names = {}, {}, {}
+    def register(path, overwrite=True):
         text = path.read_text()
         texts[path] = text
+        header = re.search(r'^// Module: (\S+)', text, re.M)
+        module_names[path] = header[1] if header else None
         for name in DEF.findall(text):
-            initializers[name] = path
+            if overwrite or name not in initializers:
+                initializers[name] = path
     # Keep package-prefixed and directly compiled copies as distinct C files.
     for directory in [lake_dir/'.lake', cache]:
         for path in directory.rglob('*.c'):
-            register(path)
+            register(path, overwrite=False)
     register(root_c)
-    local = {'initialize_'+'.'.join(p.relative_to(ROOT).with_suffix('').parts).replace('.', '_'): p
-             for p in (ROOT/'LeanQEC').rglob('*.lean')}
+    local = project_initializers(lake_dir, cache)
     needed, regenerated = set(), {}
     def visit(path):
         if path in needed:
@@ -56,15 +112,28 @@ def build(source, lake_dir, cache, output, jobs=4):
             plain = re.sub(r'^(runtime_|meta_)', '', name)
             if plain in local and plain not in regenerated:
                 # Never silently reuse C generated from an earlier project edit.
+                entry = local[plain]
                 target = cache/(plain+'.c')
-                generate(local[plain], target, ROOT)
+                generate(entry['source'], target, ROOT, entry['setup'])
                 register(target)
-                regenerated[plain] = dict(source=str(local[plain]),
-                    source_sha256=hashlib.sha256(local[plain].read_bytes()).hexdigest())
+                imported = lake_dir/'.lake/build/lib/lean'/Path(*entry['module'].split('.'))
+                artifacts = {str(artifact): hashlib.sha256(artifact.read_bytes()).hexdigest()
+                             for suffix in ['.olean', '.ir']
+                             if (artifact := imported.with_suffix(suffix)).exists()}
+                regenerated[plain] = dict(module=entry['module'], package=entry['package'], generated_c=str(target),
+                    source=str(entry['source']),
+                    source_sha256=hashlib.sha256(entry['source'].read_bytes()).hexdigest(),
+                    setup=str(entry['setup']) if entry['setup'] else None,
+                    setup_sha256=hashlib.sha256(entry['setup'].read_bytes()).hexdigest() if entry['setup'] else None,
+                    imported_artifacts=artifacts)
             if name not in initializers:
                 raise RuntimeError('Missing cached C initializer: '+name)
             visit(initializers[name])
     visit(root_c)
+    project_c = {p for p in needed if (module_names[p] or '').startswith('LeanQEC.')}
+    fresh_c = {Path(entry['generated_c']) for entry in regenerated.values()}
+    if project_c != fresh_c:
+        raise RuntimeError('Project C regeneration coverage mismatch: '+str(project_c ^ fresh_c))
     objects = cache/'objects'
     objects.mkdir(exist_ok=True)
     stamp = objects/'toolchain.json'
@@ -100,7 +169,7 @@ def build(source, lake_dir, cache, output, jobs=4):
     manifest = dict(lean=version, source=str(source), source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                     executable=str(output), executable_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
                     flags=['-O3'], modules=entries, local_sources=regenerated,
-                    builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), link_command=command,
+                    builder_sha256=builder_sha, repository_start=source_state, repository_end=repository_state(), link_command=command,
                     build_wall_seconds=time.monotonic()-start, executed=False)
     (cache/'native-build.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(f'BUILT {output}; not executed', flush=True)
