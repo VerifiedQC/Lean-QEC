@@ -250,8 +250,29 @@ reducer rows, root coverage and the relation to the concrete CSS code. Toy tests
 compare every valid 3-bit support/forbidden/syndrome combination at budgets and
 fuel 0–3, and test malformed inputs and nontrivial zero-syndrome branches.
 
-This initial complete policy still recomputes the unsatisfied-row list in separate
-callbacks. Sharing one list per node, avoiding full-array counter updates, and
-concrete BB144/BB784 evaluation remain outstanding. No new code-distance bound or
+The callback-based policy is retained as a reference; the shared path below
+computes one unsatisfied-row list per node. Avoiding full-array counter updates
+and concrete BB144/BB784 evaluation remain outstanding. No new code-distance bound or
 performance claim follows from this change. The generic proof audit is retained
 in `evidence/growth-bb784/verified-sparse-policy.log`.
+
+
+`GrowthSearchSparseRoots.lean` adds a root-list interface whose successful Boolean
+result implies `rootsCertificate` on the exact chosen/forbidden masks. It checks
+`Tables.Correct` once for the whole list and only `rootCheck` per root. Root checks
+validate overlap limits and supplied syndromes, **not forbidden-bit coverage**.
+Forbidden bits narrow the claimed search domain; proving that every target is
+compatible with some supplied root remains the explicit `coverage` obligation
+of `rootsCertificate_sound`. No unverified orbit list is treated as complete.
+
+`GrowthSearchSparseShared.lean` binds the unsatisfied-row list once in `analyze`
+and shares it among max-cover, halting and branching. `runShared_eq` proves equality
+of the full `(Bool, nodeCount)` result with the cached reference path, for all
+states and fuel values. `sharedRoots_certificate` composes that equality with the
+root-list bridge. This establishes semantic preservation, not a speed claim.
+
+Steane end-to-end tests use its three rows, row-space reducer and all seven
+singleton roots. Both root entry points exclude weight at most two and detect a
+weight-three logical operator; zero fuel, malformed weights and an incorrect
+syndrome are rejected. The shared path's full results, including counts, also
+match the reference at all seven roots. These tests use kernel `decide`.
