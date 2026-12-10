@@ -19,6 +19,16 @@ def main():
         assert index[packaged]['setup'].is_file()
         assert index[packaged]['package'] == 'LeanQEC'
         print('PASS: compiler-derived package prefix and escaped underscore; setup retained')
+    with tempfile.TemporaryDirectory() as directory:
+        fixture = Path(directory)/'HugeLiteral.c'
+        with fixture.open('w') as stream:
+            stream.write('// Module: LeanQEC.ScannerTest\n')
+            stream.write('x' * (2 * 1024 * 1024) + '\n')
+            stream.write('LEAN_EXPORT lean_object* initialize_Test(uint8_t builtin) {\n')
+            stream.write('res = initialize_Dependency(builtin);\n')
+        assert build_native.scan_c_initializers(fixture) == (
+            'LeanQEC.ScannerTest', ['initialize_Test'], ['initialize_Dependency'])
+        print('PASS: initializer index survives a multi-megabyte literal line')
     saved_root = build_native.ROOT
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)

@@ -32,6 +32,22 @@ def repository_state():
                 workspace_dirty=bool(workspace_status), workspace_status=workspace_status.splitlines())
 
 
+def scan_c_initializers(path):
+    """Read generated C in bounded line segments, including huge literal lines."""
+    module, definitions, calls = None, [], []
+    with path.open() as stream:
+        # Initializer declarations/calls occupy short lines in Lean-generated C.
+        # Literal-array lines can be gigabytes and must never be read wholesale.
+        for segment in iter(lambda: stream.readline(65536), ''):
+            if module is None:
+                header = re.match(r'// Module: (\S+)', segment)
+                if header:
+                    module = header[1]
+            definitions.extend(DEF.findall(segment))
+            calls.extend(CALL.findall(segment))
+    return module, definitions, calls
+
+
 def file_sha256(path):
     digest = hashlib.sha256()
     with Path(path).open('rb') as stream:
@@ -105,11 +121,10 @@ def build(source, lake_dir, cache, output, jobs=4):
     generate(source, root_c, source.parent)
     dependencies, initializers, module_names = {}, {}, {}
     def register(path, overwrite=True):
-        text = path.read_text()
-        dependencies[path] = CALL.findall(text)
-        header = re.search(r'^// Module: (\S+)', text, re.M)
-        module_names[path] = header[1] if header else None
-        for name in DEF.findall(text):
+        module, definitions, calls = scan_c_initializers(path)
+        dependencies[path] = calls
+        module_names[path] = module
+        for name in definitions:
             if overwrite or name not in initializers:
                 initializers[name] = path
     # Keep package-prefixed and directly compiled copies as distinct C files.

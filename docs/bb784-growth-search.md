@@ -428,3 +428,10 @@ the evaluator checkout, and records both source paths/hashes. This comparison is
 an additional provenance check; compatible current compiled imports remain a
 prerequisite. The missing new modules in the evaluator checkout were copied from
 the project without overwriting any existing source.
+
+The follow-up attempt exposed an additional transient allocation: one unrelated
+cached BB144 certificate C file is 2.7 GB by itself. Indexing now reads at most
+64 KiB per line segment, including giant literal-array lines. A full index of
+8,616 cached C files used 46,923,776 bytes peak RSS in a standalone macOS check;
+this is an index-memory check, not a claim about total Lean/C compiler memory.
+Both interrupted attempts are retained as build failures, with no search result.
