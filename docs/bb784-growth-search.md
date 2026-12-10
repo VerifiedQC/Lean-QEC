@@ -419,3 +419,12 @@ source/setup/import-artifact hashes and repository state at start and finish.
 `source_dirty` covers the listed code/configuration paths; `workspace_dirty`
 additionally includes reports and generated evidence. Committed-script reruns
 will be stored separately instead of overwriting the historical observations.
+
+The first managed rerun stopped during compilation at the job's 4 GB memory
+limit, before executing the diagnostic. The builder now retains only initializer
+and dependency indices, rather than all imported C text (~3.2 GB); object hashes
+are streamed. It also rejects absent or byte-different project source files in
+the evaluator checkout, and records both source paths/hashes. This comparison is
+an additional provenance check; compatible current compiled imports remain a
+prerequisite. The missing new modules in the evaluator checkout were copied from
+the project without overwriting any existing source.

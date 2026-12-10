@@ -1,2 +1,3 @@
 PASS: compiler-derived package prefix and escaped underscore; setup retained
+PASS: missing/mismatched source counterparts fail; exact counterpart passes
 PASS: receipts distinguish generated reports, untracked source, and modified source

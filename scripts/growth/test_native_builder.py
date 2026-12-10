@@ -32,6 +32,27 @@ def main():
             'commit', '-m', 'fixture')
         try:
             build_native.ROOT = root
+            lake = root/'lake-checkout'
+            lake.mkdir()
+            source = root/'LeanQEC/Example.lean'
+            try:
+                build_native.verify_project_source(source, lake)
+            except RuntimeError as exc:
+                assert 'Missing' in str(exc)
+            else:
+                raise AssertionError('missing source counterpart accepted')
+            (lake/'LeanQEC').mkdir()
+            counterpart = lake/'LeanQEC/Example.lean'
+            counterpart.write_text('def value := 2\n')
+            try:
+                build_native.verify_project_source(source, lake)
+            except RuntimeError as exc:
+                assert 'differs' in str(exc)
+            else:
+                raise AssertionError('different source counterpart accepted')
+            counterpart.write_bytes(source.read_bytes())
+            assert build_native.verify_project_source(source, lake) == counterpart
+            print('PASS: missing/mismatched source counterparts fail; exact counterpart passes')
             assert not build_native.repository_state()['source_dirty']
             (root/'reports').mkdir()
             (root/'reports/run.log').write_text('diagnostic\n')

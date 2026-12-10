@@ -32,6 +32,23 @@ def repository_state():
                 workspace_dirty=bool(workspace_status), workspace_status=workspace_status.splitlines())
 
 
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_project_source(source, lake_dir):
+    counterpart = lake_dir/source.relative_to(ROOT)
+    if not counterpart.is_file():
+        raise RuntimeError('Missing project source in Lake checkout: '+str(counterpart))
+    if source.read_bytes() != counterpart.read_bytes():
+        raise RuntimeError('Project source differs between checkouts: '+str(source))
+    return counterpart
+
+
 def project_initializers(lake_dir, cache):
     """Ask this Lean compiler for exact names, including package/underscore mangling."""
     entries = {}
@@ -86,10 +103,10 @@ def build(source, lake_dir, cache, output, jobs=4):
             subprocess.run(command, cwd=lake_dir, stdout=log, stderr=subprocess.STDOUT, check=True)
     root_c = cache/'Diagnostic.c'
     generate(source, root_c, source.parent)
-    texts, initializers, module_names = {}, {}, {}
+    dependencies, initializers, module_names = {}, {}, {}
     def register(path, overwrite=True):
         text = path.read_text()
-        texts[path] = text
+        dependencies[path] = CALL.findall(text)
         header = re.search(r'^// Module: (\S+)', text, re.M)
         module_names[path] = header[1] if header else None
         for name in DEF.findall(text):
@@ -106,13 +123,14 @@ def build(source, lake_dir, cache, output, jobs=4):
         if path in needed:
             return
         needed.add(path)
-        for name in CALL.findall(texts[path]):
+        for name in dependencies[path]:
             if BUILTIN.match(name):
                 continue
             plain = re.sub(r'^(runtime_|meta_)', '', name)
             if plain in local and plain not in regenerated:
                 # Never silently reuse C generated from an earlier project edit.
                 entry = local[plain]
+                counterpart = verify_project_source(entry['source'], lake_dir)
                 target = cache/(plain+'.c')
                 generate(entry['source'], target, ROOT, entry['setup'])
                 register(target)
@@ -121,7 +139,8 @@ def build(source, lake_dir, cache, output, jobs=4):
                              for suffix in ['.olean', '.ir']
                              if (artifact := imported.with_suffix(suffix)).exists()}
                 regenerated[plain] = dict(module=entry['module'], package=entry['package'], generated_c=str(target),
-                    source=str(entry['source']),
+                    source=str(entry['source']), lake_source=str(counterpart),
+                    lake_source_sha256=file_sha256(counterpart),
                     source_sha256=hashlib.sha256(entry['source'].read_bytes()).hexdigest(),
                     setup=str(entry['setup']) if entry['setup'] else None,
                     setup_sha256=hashlib.sha256(entry['setup'].read_bytes()).hexdigest() if entry['setup'] else None,
@@ -146,7 +165,7 @@ def build(source, lake_dir, cache, output, jobs=4):
     else:
         stamp.write_text(json.dumps(identity, indent=2)+'\n')
     def compile_one(path):
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = file_sha256(path)
         obj = objects/(digest+'.o')
         if not obj.exists():
             temp = obj.with_suffix('.tmp.o')
@@ -167,7 +186,7 @@ def build(source, lake_dir, cache, output, jobs=4):
     with (cache/'link.log').open('w') as log:
         subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
     manifest = dict(lean=version, source=str(source), source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                    executable=str(output), executable_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+                    executable=str(output), executable_sha256=file_sha256(output),
                     flags=['-O3'], modules=entries, local_sources=regenerated,
                     builder_sha256=builder_sha, repository_start=source_state, repository_end=repository_state(), link_command=command,
                     build_wall_seconds=time.monotonic()-start, executed=False)
