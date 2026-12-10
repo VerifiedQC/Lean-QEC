@@ -276,3 +276,49 @@ singleton roots. Both root entry points exclude weight at most two and detect a
 weight-three logical operator; zero fuel, malformed weights and an incorrect
 syndrome are rejected. The shared path's full results, including counts, also
 match the reference at all seven roots. These tests use kernel `decide`.
+
+### BB144 sparse-executor diagnostics (Dec 10)
+
+The generated input is BB144 X-sector, from `matrices.py 144 x`. These are
+**Lean `--run` bytecode measurements**, not native executable measurements or
+new distance theorems. The measured execution interval includes table validation,
+root checks and per-root logging, but excludes Lean startup/elaboration.
+
+| Input/rules | Root completion | Nodes | Execution interval |
+|---|---:|---:|---:|
+| Lean, all singleton roots, budget 11 | 144/144 excluded | 403,556 | 50.169 s |
+| Lean, overlap-valid cycle representatives, budget 11 | 134/134 excluded | 46,467 | 5.629 s |
+| Lean positive control, same cycles, budget 12 | rejected exclusion at first root | 512 | 0.122 s |
+| Current C++, cycle mode, requested cutoff 11 | complete | 4,623 | 0.0067 s |
+
+The Lean completed runs process about 8,000 nodes/s in this environment. This is
+not an apples-to-apples speed comparison: C++ lowers the cutoff to 10 by parity,
+uses earlier/shorter-cycle exclusion, different row selection and completion
+rules; Lean currently uses the verified first-unsatisfied-row policy and budget
+11. The earlier informal C++ estimate of 156,000 nodes is not this configuration.
+Native-executable throughput remains unmeasured.
+
+The exporter produced 143 cycle representatives; nine violate the half-overlap
+condition. The first Lean run rejected such a root, as intended. A separate,
+explicit overlap filter left 134 roots; both the rejected run and the filter
+counts are retained. The cycle-family completeness and symmetry transport are
+**not proved**, so its successful execution cannot establish a distance bound.
+The positive control records a false exclusion result, not an extracted witness.
+A 0.01-second timeout control records `TIMEOUT_INCONCLUSIVE`, never acceptance.
+
+Reproduction (each output directory must be new):
+
+```sh
+python3 scripts/growth/matrices.py 144 x /tmp/bb144.txt
+python3 scripts/growth/export_cycles.py --matrix /tmp/bb144.txt --cutoff 11 \
+  --l 12 --m 6 --output /tmp/bb144-roots
+python3 scripts/growth/evaluate_sparse.py --matrix /tmp/bb144.txt --distance 12 \
+  --output /tmp/bb144-singletons --timeout 60
+python3 scripts/growth/evaluate_sparse.py --matrix /tmp/bb144.txt --distance 12 \
+  --cycle-roots /tmp/bb144-roots/valid-cycles.json --output /tmp/bb144-cycles --timeout 60
+```
+
+Build the imported sparse modules first; an existing pinned dependency cache can
+be selected with `--lake-dir`. Generated Lean inputs, raw logs, rejected/timeout
+controls, C++ exporter source and hashes are in `evidence/growth-bb784/sparse-bb144`.
+The exporter exits immediately after writing roots and never reports exclusion.
