@@ -1,10 +1,11 @@
-"""Bounded Lean bytecode diagnostics for the verified sparse execution path.
+"""Bounded Lean execution diagnostics for the verified sparse execution path.
 
 This does not prove root coverage, matrix correspondence, or a code distance.
 A supplied cycle-root JSON is untrusted diagnostic input (list of bit-index lists).
 """
 import argparse
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 
-def generate(matrix, distance, cycles=None):
+def generate(matrix, distance, cycles=None, node_limit=None):
     lines = Path(matrix).read_text().splitlines()
     n, r, t = map(int, lines[0].split())
     entries = [list(map(int, line.split())) for line in lines[1:]]
@@ -51,7 +52,16 @@ def generate(matrix, distance, cycles=None):
         return '#[' + ','.join(map(str, xs)) + ']'
     def lists(xs):
         return array('[' + ','.join(map(str, a)) + ']' for a in xs)
-    source = f'''import LeanQEC.Stabilizer.GrowthSearchSparseShared
+    module = 'GrowthSearchSparseLimit' if node_limit is not None else 'GrowthSearchSparseShared'
+    call = f'''let result := runShared tables basis {distance-1} {distance} state'''
+    if node_limit is not None:
+        call = f'''let bounded := runLimited tables basis {distance-1} {distance} ({node_limit} - nodes) state
+  let some result := bounded | do
+   IO.println s!"LIMIT_EXHAUSTED root={{completed+1}} node_limit={node_limit} completed_nodes={{nodes}}"
+   excluded := false
+   capped := true
+   break'''
+    source = f'''import LeanQEC.Stabilizer.{module}
 open GrowthSearchSparse GrowthSearchMask
 namespace SparseDiagnostic
 def rows : Array (BitVec {n}) := {array(rows)}
@@ -71,14 +81,18 @@ open SparseDiagnostic
 def main : IO Unit := do
  let start ← IO.monoMsNow
  if !tables.check then throw (IO.userError "invalid static tables")
- let mut nodes := 0
- let mut completed := 0
- let mut excluded := true
+ let mut states := #[]
  for a in roots do
   if !rootCheck tables a.chosen a.forbidden a.syndrome then
    throw (IO.userError "invalid root")
-  let result := runShared tables basis {distance-1} {distance}
-    (rootState tables a.chosen a.forbidden a.syndrome)
+  states := states.push (rootState tables a.chosen a.forbidden a.syndrome)
+ let prepared ← IO.monoMsNow
+ let mut nodes := 0
+ let mut completed := 0
+ let mut excluded := true
+ let mut capped := false
+ for state in states do
+  {call}
   nodes := nodes + result.2
   completed := completed + 1
   IO.println s!"root={{completed}} excluded={{result.1}} nodes={{result.2}}"
@@ -86,7 +100,7 @@ def main : IO Unit := do
    excluded := false
    break
  let stop ← IO.monoMsNow
- IO.println s!"RESULT excluded={{excluded}} roots={{completed}} nodes={{nodes}} elapsed_ms={{stop-start}}"
+ IO.println s!"RESULT excluded={{excluded}} capped={{capped}} roots={{completed}} completed_nodes={{nodes}} setup_ms={{prepared-start}} search_ms={{stop-prepared}} elapsed_ms={{stop-start}}"
 '''
     return source, len(roots)
 
@@ -99,17 +113,28 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--lake-dir', type=Path, default=ROOT)
     p.add_argument('--timeout', type=float, default=60)
+    p.add_argument('--node-limit', type=int, help='global allowance across all supplied roots; exhaustion is inconclusive')
+    p.add_argument('--native', action='store_true', help='compile and execute a native binary')
+    p.add_argument('--native-cache', type=Path, help='persistent C/object cache (requires --native)')
     args = p.parse_args()
-    if args.distance < 1 or args.timeout <= 0:
-        p.error('distance and timeout must be positive')
+    if args.distance < 1 or args.timeout <= 0 or (args.node_limit is not None and args.node_limit < 0):
+        p.error('distance and timeout must be positive; node limit must be nonnegative')
     args.output.mkdir(parents=True, exist_ok=False)
-    source, root_count = generate(args.matrix, args.distance, args.cycle_roots)
+    source, root_count = generate(args.matrix, args.distance, args.cycle_roots, args.node_limit)
     src = args.output.resolve() / 'Run.lean'
     src.write_text(source)
-    cmd = ['lake', '--dir', str(args.lake_dir.resolve()), 'env', 'lean', '--run', str(src)]
+    build_manifest = None
+    if args.native:
+        from build_native import build
+        cache = args.native_cache or args.output/'native-cache'
+        binary = args.output.resolve()/'Run'
+        build_manifest = build(src, args.lake_dir, cache, binary)
+        cmd = [str(binary)]
+    else:
+        cmd = ['lake', 'env', 'lean', '--run', str(src)]
     start = time.monotonic()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            text=True, start_new_session=True)
+                            text=True, start_new_session=True, cwd=args.lake_dir.resolve())
     timed_out = False
     try:
         log, _ = proc.communicate(timeout=args.timeout)
@@ -122,9 +147,18 @@ def main():
             os.killpg(proc.pid, signal.SIGKILL)
             log, _ = proc.communicate()
     (args.output / 'run.log').write_text(log)
-    result = dict(method='Lean --run bytecode; not a native executable or theorem',
+    if build_manifest is not None:
+        packed = gzip.compress((json.dumps(build_manifest, indent=2)+'\n').encode(), mtime=0)
+        (args.output / 'native-build.json.gz').write_bytes(packed)
+        build_manifest = {k:v for k,v in build_manifest.items() if k != 'modules'} | dict(
+            module_count=len(build_manifest['modules']), manifest='native-build.json.gz',
+            manifest_sha256=hashlib.sha256(packed).hexdigest())
+    result = dict(method=('Lean-compiled native executable' if args.native else 'Lean --run bytecode')+'; diagnostic, not a theorem',
+                  node_limit=args.node_limit,
+                  native_build=build_manifest,
                   status='TIMEOUT_INCONCLUSIVE' if timed_out else
-                  ('EXECUTED' if proc.returncode == 0 and 'RESULT ' in log else 'FAILED_INCONCLUSIVE'),
+                  ('NODE_LIMIT_INCONCLUSIVE' if 'LIMIT_EXHAUSTED ' in log else
+                   ('EXECUTED' if proc.returncode == 0 and 'RESULT ' in log else 'FAILED_INCONCLUSIVE')),
                   root_kind='cycle input, coverage unproved' if args.cycle_roots else 'all cumulative-forbidden singletons',
                   root_count=root_count, distance=args.distance, fuel=args.distance,
                   source_sha256=hashlib.sha256(source.encode()).hexdigest(),
@@ -134,7 +168,7 @@ def main():
                   source_commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
                   command=cmd, exit_code=proc.returncode, wall_seconds=time.monotonic()-start)
     (args.output / 'summary.json').write_text(json.dumps(result, indent=2)+'\n')
-    print(json.dumps(result), flush=True)
+    print(json.dumps({k:v for k,v in result.items() if k != 'native_build'}), flush=True)
 
 if __name__ == '__main__':
     main()

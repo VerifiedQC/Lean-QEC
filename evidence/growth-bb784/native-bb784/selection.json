@@ -1,0 +1,41 @@
+{
+  "reason": "first three roots of slowest recorded BB_NO_PAIRS partition 0; original round-robin index modulo 10",
+  "reference": "../ablation-full/bb_no_pairs/0.log",
+  "roots": [
+    {
+      "index": 0,
+      "support": [
+        0,
+        119,
+        238
+      ],
+      "partition": 0,
+      "parts": 10
+    },
+    {
+      "index": 10,
+      "support": [
+        0,
+        2,
+        427,
+        429,
+        526
+      ],
+      "partition": 0,
+      "parts": 10
+    },
+    {
+      "index": 20,
+      "support": [
+        0,
+        85,
+        218,
+        393,
+        526
+      ],
+      "partition": 0,
+      "parts": 10
+    }
+  ],
+  "coverage_proved": false
+}

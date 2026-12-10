@@ -322,3 +322,86 @@ Build the imported sparse modules first; an existing pinned dependency cache can
 be selected with `--lake-dir`. Generated Lean inputs, raw logs, rejected/timeout
 controls, C++ exporter source and hashes are in `evidence/growth-bb784/sparse-bb144`.
 The exporter exits immediately after writing roots and never reports exclusion.
+
+## Global node allowance and native execution (December 10)
+
+`GrowthSearchSparseLimit.runLimited` adds a global node allowance, shared across
+sibling subtrees, independently of the existing depth fuel. It returns `none`
+on allowance exhaustion. A completed `some (excluded, nodes)` exactly equals
+`runShared` (both fields), never exceeds the allowance, and is guaranteed when
+the unbounded run's count fits. A fourth theorem characterizes exhaustion exactly as an uncapped count above
+the allowance. All four theorems use only standard axioms.
+Kernel tests cover 896 small cap/depth/budget/root combinations and explicit
+cross-sibling and short-circuit controls. Depth exhaustion remains a completed
+non-exclusion result; neither it nor `none` certifies a lower bound.
+
+`scripts/growth/build_native.py` compiles the generated diagnostic and the
+transitive C initializer closure from compatible Lake caches, preserving package
+symbol prefixes. Missing project C modules are generated with Lean; no C or Lean
+function is replaced or stubbed. An object cache records toolchain and `-O3`
+flags; a response file avoids the operating system argument-length limit.
+The build manifest records the Lean version, C hashes and executable hash.
+The caller must provide compiled imports matching the project sources. Native
+execution trusts the Lean compiler and C compiler and is diagnostic, not a new
+Lean theorem. Generated executables and object files are not committed.
+
+The evaluator now accepts `--native --native-cache <cache>` and optional
+`--node-limit N`. Limit exhaustion is `NODE_LIMIT_INCONCLUSIVE`; the log reports
+the allowance separately from node counts of completed roots. Static validation
+and root-state preparation are timed separately from search. Process startup
+and C compilation are outside the reported search interval. Invoke the script
+from the directory selecting the intended Lean toolchain; `lake --dir` alone
+does not select an elan toolchain.
+
+On the same BB144 inputs and policies as the bytecode diagnostics, native
+execution gives 46,467 nodes for 134 valid cycle roots (setup 119 ms, search
+935 ms), and 403,556 nodes for 144 cumulative-forbidden singleton roots
+(setup 114 ms, search 8,356 ms). Search throughput is approximately 49,700 and
+48,300 nodes/s respectively. These are one-run observations, not a benchmark
+distribution. The cycle list still has no coverage proof. The C++ comparison
+uses additional pruning and is not an equal-tree throughput comparison.
+
+For BB784, exported cycle indices 0, 10 and 20 are the first three roots of
+partition 0 in the recorded ten-part no-pair-lookup C++ run, the slowest partition.
+Their supports are recorded in `native-bb784/selection.json`; all pass the root
+checks. Each separate native run exhausted an allowance of 100,000 nodes:
+
+| Exported index | Setup (ms) | Search to cap (ms) | Result |
+|---|---:|---:|---|
+| 0 | 1504 | 11917 | inconclusive |
+| 10 | 1491 | 11798 | inconclusive |
+| 20 | 1509 | 11894 | inconclusive |
+
+This gives only capped-prefix throughput (about 8.4 thousand nodes/s), not total
+root sizes, a ratio of Lean/C++ tree sizes, or a BB784 lower bound. The root list
+uses no earlier-cycle prohibitions and the Lean policy still selects the first
+unsatisfied row. These trials do not justify extrapolating BB144 throughput to
+BB784. Cycle coverage and concrete correspondence to the BB784 Lean matrices
+remain unproved. The previously proved distance-24 result is still conditional
+on a sector lower bound that has not been discharged.
+
+Example reproduction from the compatible Lake/toolchain directory (adjust paths):
+
+```sh
+python3 ../Lean-QEC-growth/scripts/growth/evaluate_sparse.py \
+  --matrix ../Lean-QEC-growth/evidence/growth-bb784/native-bb784/matrix.txt \
+  --distance 23 \
+  --cycle-roots ../Lean-QEC-growth/evidence/growth-bb784/native-bb784/root-0.json \
+  --node-limit 100000 --native --native-cache ../reports/native-cache \
+  --lake-dir . --output ../reports/bb784-root0-replay --timeout 60
+```
+
+The cache must include compatible compiled imports and package C files. New
+project C modules are regenerated from current sources on each build; source and
+C fingerprints are recorded. A clean cache needs thousands of C compilations;
+the per-case build durations in receipts reused the first compiled object cache.
+Do not interpret those durations as clean-build measurements.
+
+The native one-node allowance control is inconclusive as required. The positive
+BB144 control (distance parameter 13, allowance 100,000) returns non-exclusion
+after 512 nodes, matching the prior bytecode control; no witness is extracted.
+After strengthening the build helper to regenerate local project C, all 8,549
+dependency C hashes matched the preceding capped native build exactly (excluding
+the changed generated diagnostic main). Receipts retain the C hashes used for
+each observation. The existing invalid-root and timeout controls are retained
+under `sparse-bb144`; neither is an acceptance result.

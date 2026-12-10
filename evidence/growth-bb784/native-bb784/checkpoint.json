@@ -1,0 +1,12 @@
+{
+  "platform": "macOS arm64 Mac16,11 Apple M4 Pro",
+  "observation": "single diagnostic runs; no statistical benchmark claim",
+  "final_limit_c_sha256": "bb5aa3d766e0b6b19ff87e48cc7c1d7e74ffbe701a1bbef2de87c403126380c2",
+  "final_proof_only_addition_preserves_measured_c": true,
+  "files": {
+    "LeanQEC/Stabilizer/GrowthSearchSparseLimit.lean": "ca115e6d53a8f795f968e777bd8ee5c3fcf353f7524dd86d657870e5df8265a7",
+    "LeanQEC/Stabilizer/GrowthSearchSparseLimitTests.lean": "9aa5ed050933b84b0e3523ceca1823da18cbd65a184e22e1c302de56f2235701",
+    "scripts/growth/build_native.py": "5ddc8b1cc182f6d9b8e6d60b59a4390a34d1801627620f9d7e16363228eec1d2",
+    "scripts/growth/evaluate_sparse.py": "2bf8c0b81d738b884514c4ca96ada352d98c3828a8ce9bc608bd5006edf7c19c"
+  }
+}

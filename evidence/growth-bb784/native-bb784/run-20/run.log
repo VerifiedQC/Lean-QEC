@@ -1,0 +1,2 @@
+LIMIT_EXHAUSTED root=1 node_limit=100000 completed_nodes=0
+RESULT excluded=false capped=true roots=0 completed_nodes=0 setup_ms=1509 search_ms=11894 elapsed_ms=13403
