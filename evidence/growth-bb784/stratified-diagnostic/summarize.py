@@ -13,6 +13,7 @@ def root(i):
   hp=O/(name+'-50m.log')
   more=[fields(s) for s in hp.read_text().splitlines() if s.startswith('ROOT ')] if hp.exists() else []
   if more:a=more[-1];name+='-50m'
+  elif hp.exists():return dict(root=i,status='RETRY_RUNNING',previous_observation=a,retry_cap=50000000)
  status=O/(name+'.json')
  if not status.exists() or json.loads(status.read_text())['exit_code']!=0:return dict(root=i,status='UNCONFIRMED',observation=a)
  if a['status']=='COMPLETE':assert a['accepted']=='true',a
