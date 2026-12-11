@@ -511,3 +511,14 @@ with a fixed per-job allowance, and rejects both `none` and `some (false, …)`.
 per worker. Kernel tests exercise Boolean-based two-worker assembly, zero
 allowance and a positive/rejecting frontier. These additions still require the
 concrete BB784 definition and driver to instantiate the interface.
+
+`prepare_split.py` now generates a fixed-root Lean module with `workerResult`,
+the conditional `assembled` theorem, and an index-only diagnostic command.
+Default execution only validates and enumerates the frontier. On BB784 root 0,
+depth 3 gives **119 jobs** over 8 workers (15 each, except 14 on worker 7).
+No BB784 worker search is claimed by this preparation. The per-job allowance
+is distinct from the global allowance in the original root diagnostic.
+`evidence/growth-bb784/split-root0-depth3` records the generated input, plan,
+and small exclusion/timeout/positive/out-of-range controls. Console acceptance
+still must be turned into Lean facts; concrete matrix correspondence and root
+coverage remain unproved.
