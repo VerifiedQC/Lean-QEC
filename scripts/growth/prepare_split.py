@@ -55,12 +55,27 @@ def main (args : List String) : IO Unit := do
      | some (accepted, nodes) =>
        IO.println s!"SUBTASK index={{i}} status=COMPLETE accepted={{accepted}} nodes={{nodes}}"
      (← IO.getStdout).flush
+ | ["sample", strideText, phaseText, countText] =>
+   let some stride := strideText.toNat? | throw (IO.userError "invalid stride")
+   let some phase := phaseText.toNat? | throw (IO.userError "invalid phase")
+   let some count := countText.toNat? | throw (IO.userError "invalid sample count")
+   if stride == 0 || phase >= stride || count == 0 then
+     throw (IO.userError "require stride > 0, phase < stride, count > 0")
+   let selected := (frontier.zipIdx.filter (fun ai => ai.2 % stride == phase)).take count
+   IO.println s!"SAMPLE stride={{stride}} phase={{phase}} requested={{count}} selected={{selected.length}}"
+   (← IO.getStdout).flush
+   for (a, i) in selected do
+     match runLimited tables basis {distance - 1} a.1 {cap} a.2 with
+     | none => IO.println s!"SUBTASK index={{i}} status=UNKNOWN node_limit={cap}"
+     | some (accepted, nodes) =>
+       IO.println s!"SUBTASK index={{i}} status=COMPLETE accepted={{accepted}} nodes={{nodes}}"
+     (← IO.getStdout).flush
  | ["worker", value] =>
    let some w := value.toNat? | throw (IO.userError "invalid worker index")
    if h : w < {workers} then
      IO.println s!"WORKER index={{w}} accepted={{workerResult ⟨w,h⟩}}"
    else throw (IO.userError "worker index out of range")
- | _ => throw (IO.userError "usage: no args for plan; scan for per-index diagnostics; worker INDEX for worker execution")
+ | _ => throw (IO.userError "usage: no args for plan; scan; sample STRIDE PHASE COUNT; worker INDEX")
 '''
 
 
