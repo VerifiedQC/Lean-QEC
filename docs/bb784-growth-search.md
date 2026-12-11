@@ -532,3 +532,12 @@ axioms. The root-0 scan input uses the same 119 jobs and a diagnostic one-millio
 allowance per job; this is for finding unfinished jobs, not a proposed sufficient
 allowance for proving the whole root. Scan completion and distributions are
 reported separately after execution.
+
+The deeper root-0 frontiers contain 566, 2,710, 12,791 and 60,290 jobs at depths
+4, 5, 6 and 7; depth 8 enumeration was stopped without a result. A predetermined
+depth-6 sample of 200 indices (`63*j`, j=0..199), with a million-node allowance
+each, **all completed and accepted**. Completed counts had mean 47,318.805,
+median 33,583, and maximum 501,372 (index 6,300). The four concurrent groups
+finished in roughly 4–6 minutes. Detailed receipts and checked statistics are in
+`split-root0-sample6`. This supports retaining depth 6 as a practical candidate;
+it does not bound unsampled jobs or establish full-root exclusion.
