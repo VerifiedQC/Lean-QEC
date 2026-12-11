@@ -1,0 +1,55 @@
+{
+  "method": "diagnostic: archived dependency-object reuse, fresh entry only",
+  "status": "EXECUTED",
+  "source_commit": "af63e8e1004938d78a5605dbfaf8993c38b59baf",
+  "repository_start": {
+    "commit": "af63e8e1004938d78a5605dbfaf8993c38b59baf",
+    "source_scope": [
+      "LeanQEC",
+      "scripts/growth",
+      "lakefile.lean",
+      "lake-manifest.json",
+      "lean-toolchain"
+    ],
+    "source_dirty": false,
+    "source_status": [],
+    "workspace_dirty": true,
+    "workspace_status": [
+      "?? evidence/growth-bb784/native-reuse-af63e8e/",
+      "?? reports/"
+    ]
+  },
+  "repository_end": {
+    "commit": "3edde97969b1f624bed074f2858c9dcf19f7e1b1",
+    "source_scope": [
+      "LeanQEC",
+      "scripts/growth",
+      "lakefile.lean",
+      "lake-manifest.json",
+      "lean-toolchain"
+    ],
+    "source_dirty": false,
+    "source_status": [],
+    "workspace_dirty": true,
+    "workspace_status": [
+      "M evidence/growth-bb784/split-root0-depths/8/plan.log",
+      "?? evidence/growth-bb784/native-reuse-af63e8e/root0-2b/",
+      "?? evidence/growth-bb784/stratified-diagnostic/Run",
+      "?? reports/"
+    ]
+  },
+  "driver_sha256": "975ac84795833cdb5d2038eafc2b36509b7e68d980fb2f90c4e5ba5d9e904e25",
+  "build_manifest": "build-reuse.json.gz",
+  "build_manifest_sha256": "51fa9c2e815a025b5c6b31291c54d88ace9211351682970d8cf900c8458cee69",
+  "source_sha256": "1da37c35a1b7aff1aad7a43c3b9dd4f1bb38d32742ca316e55c8231243ea443c",
+  "executable_sha256": "dbe1a84a65857bed6b0c2ed1ece27f6d48f95e93b4ee3ecc9054cd138762b96d",
+  "node_limit": 2000000000,
+  "root_export_index": 0,
+  "execution_context": "root10 and root0 may run concurrently; not isolated throughput",
+  "cpp_reference_nodes": 279934203,
+  "wall_seconds": 63884.212635958,
+  "exit_code": 0,
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-reuse-af63e8e/root0-2b/Run"
+  ]
+}

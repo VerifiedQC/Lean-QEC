@@ -8,7 +8,7 @@ they are not formal acceptance facts. All 730 retained roots are covered below.
 
 | Root length / original root | Population | Completed observations | Observed nodes | Estimated layer nodes | Estimated serial search hours | Ideal four-way share (hours) |
 | --- | ---: | --- | --- | ---: | ---: | ---: |
-| 3 / root 0 | 1 | 200 of 12,791 depth-6 jobs | mean 47,318.805/job; max 501,372 | 605,254,835 | 21.64 | 5.41 |
+| 3 / root 0 | 1 | 200 of 12,791 depth-6 jobs | mean 47,318.805/job; max 501,372; old-object whole root: 537,334,137 | 605,254,835 | 21.64 | 5.41 |
 | 3 / root 1 | 1 | 200 of 13,550 depth-6 jobs | mean 30,681.68/job; max 203,503 | 415,736,764 | 14.88 | 3.72 |
 | 5 | 21 | original roots 10,20 | 9,035,605 and 12,764,291 | 228,898,908 | 7.45 | 1.86 |
 | 6 | 114 | six predetermined whole roots | 1,984,456–9,130,078; mean 4,694,653.667 | 535,190,518 | 18.77 | 4.69 |
@@ -78,10 +78,15 @@ source/toolchain hashes, axiom lists, exit status, caps, setup and proof timings
 
 ## Existing unsplit root-0 diagnostic
 
-At about 14:20 UTC on December 11, PID 41530 remained active after 13h57m.
-Its 2e9-node cap and 72-hour timeout are unchanged. Its log remains empty because
-it prints only on termination: current visited nodes are unknown. This old
-run is not one of the proposed native facts. It continues as an existing diagnostic.
+The existing run has completed: original exported root 0 accepted without cap
+exhaustion at 537,334,137 nodes, search 17.7448 hours. Its console `root=1`
+is the completed-root counter. See ../native-reuse-af63e8e/root0-2b for receipts.
+Inputs and all 8,549 common dependency C/object hashes match the depth-6 sample;
+fuel 23 and budget 22 agree. Whole-root counts include expanded prefix nodes,
+which sampled frontier-job counts omit; no count-equivalence theorem is claimed.
+The sampled estimate is 12.64% above this observed whole-root count, but the
+split-plan estimates and 285-piece partition remain unchanged. This is an
+old-object diagnostic, not a new native fact or a full lower-bound proof.
 
 ## Evidence
 
