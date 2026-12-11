@@ -44,4 +44,18 @@ example : let s := rootState tables 1 0 1
       | some (true, _) => true
       | _ => false) = false := by decide
 
+/-- Reassemble a real frontier by its Lean indices, with a two-worker assignment. -/
+def sampleJob : SearchJob 7 3 3 := (3, rootState tables 1 0 1)
+def sampleJobs := splitJobs tables basis 2 1 sampleJob
+
+example : (runShared tables basis 2 sampleJob.1 sampleJob.2).1 = true := by
+  apply splitJobs_accepts_of_workers tables basis 2 1 sampleJob 2
+    (fun i => ⟨i.val % 2, Nat.mod_lt _ (by decide)⟩)
+  have hw : ∀ i : Fin sampleJobs.length,
+      runLimited tables basis 2 sampleJobs[i].1 100 sampleJobs[i].2 =
+        some (true, (runShared tables basis 2 sampleJobs[i].1 sampleJobs[i].2).2) := by
+    decide
+  intro w i _
+  exact ⟨100, _, hw i⟩
+
 end GrowthSearchSparse.SplitTests

@@ -57,6 +57,40 @@ theorem splitJobs_accepts_of_limited (d : Tables n r t)
   obtain ⟨cap, count, hc⟩ := h a ha
   exact congrArg Prod.fst (runLimited_refines d basis budget a.1 cap a.2 (true, count) hc)
 
+/-- Worker statements refer to indices in the Lean-computed frontier, never to
+an externally supplied copy of a state. Every valid index is required. -/
+theorem splitJobs_accepts_of_indexed (d : Tables n r t)
+    (basis : List (Fin n × BitVec n)) (budget depth : ℕ) (job : SearchJob n r t)
+    (h : ∀ i : Fin (splitJobs d basis budget depth job).length, ∃ cap count,
+      let a := (splitJobs d basis budget depth job)[i]
+      runLimited d basis budget a.1 cap a.2 = some (true, count)) :
+    (runShared d basis budget job.1 job.2).1 = true := by
+  apply splitJobs_accepts_of_limited d basis budget depth job
+  intro a ha
+  obtain ⟨i, hi, he⟩ := List.mem_iff_getElem.mp ha
+  have hx := h ⟨i, hi⟩
+  change ∃ cap count,
+    runLimited d basis budget ((splitJobs d basis budget depth job)[i]).1 cap
+      ((splitJobs d basis budget depth job)[i]).2 = some (true, count) at hx
+  simpa only [he] using hx
+
+/-- A total assignment of indices to workers permits any partitioning policy.
+Each worker must certify all indices assigned to it; together they cannot omit
+an index. Duplicate work is harmless. -/
+theorem splitJobs_accepts_of_workers (d : Tables n r t)
+    (basis : List (Fin n × BitVec n)) (budget depth : ℕ) (job : SearchJob n r t)
+    (workers : ℕ)
+    (owner : Fin (splitJobs d basis budget depth job).length → Fin workers)
+    (h : ∀ w : Fin workers, ∀ i : Fin (splitJobs d basis budget depth job).length,
+      owner i = w → ∃ cap count,
+        let a := (splitJobs d basis budget depth job)[i]
+        runLimited d basis budget a.1 cap a.2 = some (true, count)) :
+    (runShared d basis budget job.1 job.2).1 = true :=
+  splitJobs_accepts_of_indexed d basis budget depth job (fun i => h (owner i) i rfl)
+
 end GrowthSearchSparse
 #print axioms GrowthSearchSparse.splitJobs_refines
 #print axioms GrowthSearchSparse.splitJobs_accepts_of_limited
+
+#print axioms GrowthSearchSparse.splitJobs_accepts_of_indexed
+#print axioms GrowthSearchSparse.splitJobs_accepts_of_workers

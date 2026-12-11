@@ -493,3 +493,12 @@ kernel state, and zero-allowance worker rejection. This supplies the generic
 splitting theorem; exporting/reassembling concrete BB784 workers and connecting
 all 736 original roots to a coverage proof remain separate work. The already
 running root-0 diagnostic is unchanged.
+
+For worker assembly, `splitJobs_accepts_of_indexed` requires results at every
+`Fin (splitJobs …).length` index of the Lean-computed list. The further
+`splitJobs_accepts_of_workers` theorem accepts any total index-to-worker assignment
+and requires each worker to cover every index assigned to it. External scripts
+may select indices and allowances, but an exported state is not a theorem input.
+A kernel-checked Steane example assembles the frontier across two workers using
+index modulo 2. Concrete BB784 evaluation and serialization are not implemented
+by these generic assembly lemmas.
