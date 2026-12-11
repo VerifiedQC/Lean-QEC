@@ -1,4 +1,7 @@
-# Proposed BB784 full acceptance plan (not launched)
+# Provisional BB784 full acceptance plan — revision in progress
+
+The 247-piece layout is provisional and is being replaced after length-stratified
+diagnostics, especially for raw root 1. Do not launch this layout.
 
 Source: 78cb504. Owner decision about full compiled acceptance remains pending.
 Root coverage is now proved, and the final theorem still needs full acceptance.
