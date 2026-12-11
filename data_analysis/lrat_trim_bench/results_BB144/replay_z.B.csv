@@ -1,0 +1,2 @@
+label,status,normalize,reflect,bitblast,cnf,dimacs,solve,lrat_read,expr_def,cert_def,verify,assign,total,aig_nodes,cnf_clauses,lrat_file_bytes,lrat_steps,cert_bytes
+BB144_dist_z_replay,unsat,2619.092,22.752,64.725,4.062,3.387,289.458,2882.608,704.435,569.530,28466.176,7.937,42210.772,18791,31695,564746338,2393527,1222716568
