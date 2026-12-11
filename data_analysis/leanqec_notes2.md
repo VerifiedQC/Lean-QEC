@@ -310,22 +310,37 @@ The lever that helps 2 and 3 together is unsatisfiable-core size, per section 3.
   this would have produced a certificate that verifies and proves nothing. Any future change to
   `dot_product`'s definition needs every call site's simp set audited in the same pass.
 
-- **The distance certificates were stale after the encoding change — now regenerated.** Changing
+- **The old distance certificates were invalid for two reasons — now regenerated.** Changing
   `dot_product` and `loc_constraints` changes the CNF, so the committed certificates no longer
-  matched the formula. `BB72` failed at both distance lemmas with "The LRAT certificate could not be
-  verified"; all five codes were re-solved and their certificates replaced (table in section 2). The
-  tactic lines moved from `bv_check ...-120-2.lrat` / `-131-2.lrat` to `-121-2.lrat` / `-133-2.lrat`
-  because the inserted `hclog` line shifts the tactic down one line, and `bv_decide?` names
-  certificates by source position.
+  matched the formula. But they were already broken before that: commit `5a0f990` ("reconfigure
+  lrat file endings") had applied line-ending normalization to the ten binary distance payloads,
+  collapsing every run of `0x0D` bytes before an `0x0A` (issue #29, fixed on `main` by PR #35, which
+  restored the original LFS objects). So the "The LRAT certificate could not be verified" failure
+  `BB72` showed at both distance lemmas would have occurred even without the encoding change, and it
+  is not evidence about the encoding. All five codes were re-solved and their certificates replaced
+  (table in section 2), which fixed both problems at once. The tactic lines moved from
+  `bv_check ...-120-2.lrat` / `-131-2.lrat` to `-121-2.lrat` / `-133-2.lrat` because the inserted
+  `hclog` line shifts the tactic down one line, and `bv_decide?` names certificates by source
+  position. The "old cert" sizes in section 2 are those of the corrupted payloads, which differ from
+  the originals by at most a few hundred bytes.
+
+  The regenerated certificates are now checked in CI: after `sat-testing` was rebased onto `main`,
+  the `distance-certificates` job from PR #35 replayed all ten from a fresh LFS checkout, and all
+  five codes passed (2026-10-19). Rank certificates were never affected by `5a0f990`. Treat `.lrat`
+  files as opaque binary: `.gitattributes` already marked them `-text` when `5a0f990` happened, so
+  the attributes alone do not protect them from a tool that rewrites line endings outside git.
 
 - **The 22 CNF files have not been validated by solving the files themselves.** The regeneration
   above established that the ten distance queries of `BB54`, `GB54`, `BB70`, `BB72` and `BB90` are
   UNSAT *under optimization 4.1*, which is what those proofs use. It did not touch the files in
   `bv_decide_queries/`, which additionally carry 4.2 (see section 2). That is strong evidence for
   those ten files, since 4.2 is proved equivalent to the slow path, but it is not a check of them.
-  The twelve queries of `BB18`, `BB108`, `BB144`, `BB162`, `BB180` and `BB288` have not been solved
-  at all under the current encoding; `BB162`, `BB180` and `BB288` have never been solved at any
-  encoding. Running all 22 on a cluster is the outstanding task.
+  Of the twelve queries of `BB18`, `BB108`, `BB144`, `BB162`, `BB180` and `BB288`, three have since
+  been solved directly from these files with CaDiCaL 2.1.2 under `bv_decide`'s flags, all UNSAT:
+  `BB144` Z (90 s) and X (92 s), and `BB162` X (59 min, 18.8 GB proof; its Lean replay was killed
+  at 32.6 GB peak memory). Results are in `data_analysis/lrat_trim_bench/`. The other nine are
+  unsolved under the current encoding, and `BB180` and `BB288` have never been solved at any
+  encoding. Running them on a cluster is the outstanding task.
 - **`loc_constraints_iff_fast` needs `n ≤ 2 ^ nlog`.** It holds for every code here, but the rewrite
   would silently fail to apply for a code declared with too few index bits, falling back to the slow
   path rather than erroring.
