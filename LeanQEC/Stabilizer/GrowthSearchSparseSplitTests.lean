@@ -58,4 +58,18 @@ example : (runShared tables basis 2 sampleJob.1 sampleJob.2).1 = true := by
   intro w i _
   exact ⟨100, _, hw i⟩
 
+def sampleOwner (i : Fin sampleJobs.length) : Fin 2 :=
+  ⟨i.val % 2, Nat.mod_lt _ (by decide)⟩
+
+/-- Executable worker Booleans feed the final acceptance theorem. -/
+example : (runShared tables basis 2 sampleJob.1 sampleJob.2).1 = true := by
+  apply splitWorkers_accepts tables basis 2 1 sampleJob 2 sampleOwner (fun _ => 100)
+  decide
+
+example : splitWorker tables basis 2 1 sampleJob 2 sampleOwner 0 0 = false := by decide
+
+/-- Even a one-job positive frontier is rejected by the Boolean interface. -/
+example : splitWorker tables basis 3 4 (3, rootState tables 7 0 0)
+    1 (fun _ => 0) 0 100 = false := by decide
+
 end GrowthSearchSparse.SplitTests

@@ -502,3 +502,12 @@ may select indices and allowances, but an exported state is not a theorem input.
 A kernel-checked Steane example assembles the frontier across two workers using
 index modulo 2. Concrete BB784 evaluation and serialization are not implemented
 by these generic assembly lemmas.
+
+`splitWorker` is the executable Boolean interface for this assembly: it enumerates
+indices of the same Lean-computed frontier, checks those assigned to the worker
+with a fixed per-job allowance, and rejects both `none` and `some (false, …)`.
+`splitWorker_sound` converts acceptance to the worker's quantified premise;
+`splitWorkers_accepts` combines all worker Booleans, allowing different allowances
+per worker. Kernel tests exercise Boolean-based two-worker assembly, zero
+allowance and a positive/rejecting frontier. These additions still require the
+concrete BB784 definition and driver to instantiate the interface.

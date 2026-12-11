@@ -3,4 +3,6 @@ Lean 4.30.0; proof-only compilation and kernel decide tests
 'GrowthSearchSparse.splitJobs_accepts_of_limited' depends on axioms: [propext, Quot.sound]
 'GrowthSearchSparse.splitJobs_accepts_of_indexed' depends on axioms: [propext, Quot.sound]
 'GrowthSearchSparse.splitJobs_accepts_of_workers' depends on axioms: [propext, Quot.sound]
-GrowthSearchSparseSplitTests.lean including indexed two-worker assembly: PASS (exit 0)
+'GrowthSearchSparse.splitWorker_sound' depends on axioms: [propext, Quot.sound]
+'GrowthSearchSparse.splitWorkers_accepts' depends on axioms: [propext, Quot.sound]
+GrowthSearchSparseSplitTests.lean including executable worker assembly: PASS (exit 0)

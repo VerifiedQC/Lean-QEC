@@ -88,9 +88,60 @@ theorem splitJobs_accepts_of_workers (d : Tables n r t)
     (runShared d basis budget job.1 job.2).1 = true :=
   splitJobs_accepts_of_indexed d basis budget depth job (fun i => h (owner i) i rfl)
 
+/-- An executable worker check over the Lean-computed frontier. Each assigned
+job receives the fixed allowance `cap`; exhausted and rejecting jobs both fail. -/
+def splitWorker (d : Tables n r t) (basis : List (Fin n × BitVec n))
+    (budget depth : ℕ) (job : SearchJob n r t) (workers : ℕ)
+    (owner : Fin (splitJobs d basis budget depth job).length → Fin workers)
+    (w : Fin workers) (cap : ℕ) : Bool :=
+  (List.finRange (splitJobs d basis budget depth job).length).all (fun i =>
+    if owner i = w then
+      let a := (splitJobs d basis budget depth job)[i]
+      match runLimited d basis budget a.1 cap a.2 with
+      | some (true, _) => true
+      | _ => false
+    else true)
+
+/-- A worker's Boolean acceptance supplies exactly its indexed proof premise. -/
+theorem splitWorker_sound (d : Tables n r t) (basis : List (Fin n × BitVec n))
+    (budget depth : ℕ) (job : SearchJob n r t) (workers : ℕ)
+    (owner : Fin (splitJobs d basis budget depth job).length → Fin workers)
+    (w : Fin workers) (cap : ℕ)
+    (h : splitWorker d basis budget depth job workers owner w cap = true)
+    (i : Fin (splitJobs d basis budget depth job).length) (hi : owner i = w) :
+    ∃ count, let a := (splitJobs d basis budget depth job)[i]
+      runLimited d basis budget a.1 cap a.2 = some (true, count) := by
+  have hx := List.all_eq_true.mp h i (List.mem_finRange i)
+  simp only [hi, ↓reduceIte] at hx
+  cases he : runLimited d basis budget
+      ((splitJobs d basis budget depth job)[i.val]).1 cap
+      ((splitJobs d basis budget depth job)[i.val]).2 with
+  | none => simp [he] at hx
+  | some v =>
+    rcases v with ⟨b, count⟩
+    cases b with
+    | false => simp [he] at hx
+    | true => exact ⟨count, he⟩
+
+/-- Worker allowances may differ, but every worker Boolean must accept. -/
+theorem splitWorkers_accepts (d : Tables n r t) (basis : List (Fin n × BitVec n))
+    (budget depth : ℕ) (job : SearchJob n r t) (workers : ℕ)
+    (owner : Fin (splitJobs d basis budget depth job).length → Fin workers)
+    (caps : Fin workers → ℕ)
+    (h : ∀ w, splitWorker d basis budget depth job workers owner w (caps w) = true) :
+    (runShared d basis budget job.1 job.2).1 = true := by
+  apply splitJobs_accepts_of_workers d basis budget depth job workers owner
+  intro w i hi
+  obtain ⟨count, hc⟩ := splitWorker_sound d basis budget depth job workers owner
+    w (caps w) (h w) i hi
+  exact ⟨caps w, count, hc⟩
+
 end GrowthSearchSparse
 #print axioms GrowthSearchSparse.splitJobs_refines
 #print axioms GrowthSearchSparse.splitJobs_accepts_of_limited
 
 #print axioms GrowthSearchSparse.splitJobs_accepts_of_indexed
 #print axioms GrowthSearchSparse.splitJobs_accepts_of_workers
+
+#print axioms GrowthSearchSparse.splitWorker_sound
+#print axioms GrowthSearchSparse.splitWorkers_accepts
