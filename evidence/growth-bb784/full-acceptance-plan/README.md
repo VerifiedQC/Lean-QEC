@@ -44,11 +44,13 @@ worker ownership, cap, fuel and per-piece estimate. revise.py regenerates it.
 | Total | | 285 | | |
 
 At most four new proof processes run concurrently. Root 0/1 use a per-frontier-job
-cap of 1e6; other roots use a per-root cap of 5e7. Every root starts at fuel 23,
+cap of 1e7 (raised after review to reduce avoidable retries); other roots use a per-root cap of 5e7. Every root starts at fuel 23,
 distance 23, actual budget 22. Subjobs keep the exact remaining fuel returned
 by splitJobs; it must never be reset. Capped or rejecting pieces are inconclusive,
 with receipts retained. Further splitting or revised caps can increase the fact
-count. Estimates describe stratum means, not guarantees for individual roots.
+count. Estimates describe stratum means, not guarantees for individual roots. Individual
+piece duration can differ markedly from its mean; length-7 samples span almost
+a factor of ten. Raising a cap does not increase work for jobs already below it.
 
 ## Formal composition and trust
 

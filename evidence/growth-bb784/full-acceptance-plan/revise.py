@@ -10,7 +10,7 @@ for ri,workers in [(0,64),(1,44)]:
  row=next(r for r in summary['strata'] if r.get('roots')==[ri]);N=row['frontier']
  for w in range(workers):
   n=len(range(w,N,workers))
-  pieces.append(dict(name=f'root{ri}-worker-{w:02}',filtered_root_positions=[pos[ri]],original_root_indices=[ri],length=3,fuel=23,budget=22,depth=6,workers=workers,owner=f'index % {workers} == {w}',frontier_count=n,per_frontier_job_cap=1000000,native_facts=1,estimated_nodes=n*row['estimated_nodes']/N,estimated_search_seconds=n*row['estimated_serial_seconds']/N,estimate_basis='deterministic frontier sample mean; not a bound'))
+  pieces.append(dict(name=f'root{ri}-worker-{w:02}',filtered_root_positions=[pos[ri]],original_root_indices=[ri],length=3,fuel=23,budget=22,depth=6,workers=workers,owner=f'index % {workers} == {w}',frontier_count=n,per_frontier_job_cap=10000000,native_facts=1,estimated_nodes=n*row['estimated_nodes']/N,estimated_search_seconds=n*row['estimated_serial_seconds']/N,estimate_basis='deterministic frontier sample mean; not a bound'))
 for length,batchsize in [(5,1),(6,2),(7,6)]:
  roots=inp['strata'][str(length)];row=next(r for r in summary['strata'] if r['length']==length)
  for j in range(0,len(roots),batchsize):
