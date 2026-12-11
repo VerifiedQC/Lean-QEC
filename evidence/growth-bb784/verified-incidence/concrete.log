@@ -1,0 +1,18 @@
+'BB784Incidence.linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Incidence.sparse_geometry._native.native_decide.ax_1_1,
+ BB784SparseInput.rows_eq_Z._native.native_decide.ax_1_1,
+ BB784SparseInput.tables_checked._native.native_decide.ax_1_1]
+'BB784Incidence.column_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Incidence.sparse_geometry._native.native_decide.ax_1_1,
+ BB784SparseInput.rows_eq_Z._native.native_decide.ax_1_1,
+ BB784SparseInput.tables_checked._native.native_decide.ax_1_1]
+'BB784Incidence.supportGraph_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Incidence.sparse_geometry._native.native_decide.ax_1_1,
+ BB784SparseInput.rows_eq_Z._native.native_decide.ax_1_1,
+ BB784SparseInput.tables_checked._native.native_decide.ax_1_1]
