@@ -35,6 +35,7 @@ theorem assembled (h : ∀ w, workerResult w = true) :
     owner (fun _ => {cap}) h
 end SparseDiagnostic
 open SparseDiagnostic
+#print axioms SparseDiagnostic.assembled
 
 def main (args : List String) : IO Unit := do
  if !tables.check then throw (IO.userError "invalid static tables")
@@ -47,12 +48,19 @@ def main (args : List String) : IO Unit := do
    for w in List.finRange {workers} do
      let assigned := (List.finRange jobs.length).filter (fun i => owner i == w)
      IO.println s!"worker={{w.val}} jobs={{assigned.length}}"
+ | ["scan"] =>
+   for (a, i) in frontier.zipIdx do
+     match runLimited tables basis {distance - 1} a.1 {cap} a.2 with
+     | none => IO.println s!"SUBTASK index={{i}} status=UNKNOWN node_limit={cap}"
+     | some (accepted, nodes) =>
+       IO.println s!"SUBTASK index={{i}} status=COMPLETE accepted={{accepted}} nodes={{nodes}}"
+     (← IO.getStdout).flush
  | ["worker", value] =>
    let some w := value.toNat? | throw (IO.userError "invalid worker index")
    if h : w < {workers} then
      IO.println s!"WORKER index={{w}} accepted={{workerResult ⟨w,h⟩}}"
    else throw (IO.userError "worker index out of range")
- | _ => throw (IO.userError "usage: no args for plan; worker INDEX for diagnostic execution")
+ | _ => throw (IO.userError "usage: no args for plan; scan for per-index diagnostics; worker INDEX for worker execution")
 '''
 
 

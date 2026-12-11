@@ -522,3 +522,13 @@ is distinct from the global allowance in the original root diagnostic.
 and small exclusion/timeout/positive/out-of-range controls. Console acceptance
 still must be turned into Lean facts; concrete matrix correspondence and root
 coverage remain unproved.
+
+The generated `scan` mode now prints one record per Lean frontier index and
+flushes it immediately. Completed jobs report acceptance and visited count;
+allowance exhaustion reports `UNKNOWN` and its limit, without inventing a count
+that the Option-valued executor did not return. It continues to later indices,
+preserving earlier results. All generated files print the assembly theorem's
+axioms. The root-0 scan input uses the same 119 jobs and a diagnostic one-million
+allowance per job; this is for finding unfinished jobs, not a proposed sufficient
+allowance for proving the whole root. Scan completion and distributions are
+reported separately after execution.
