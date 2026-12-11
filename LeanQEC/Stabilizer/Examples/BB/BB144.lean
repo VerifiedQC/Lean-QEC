@@ -118,24 +118,30 @@ lemma BB144_Z_ker_orth : BB144_Z_mat.mutually_orth_rows BB144_Z_ker_mat := by
   native_decide
 set_option maxHeartbeats 0 in
 lemma BB144_dist_z : lt_dist_sat BB144_X BB144_Z_ker 11 8 := by
+  have hclog : Nat.clog 2 144 = 8 := by norm_num
+  have hloc : ∀ (locs : BitVec (11 * 8)) (errs : BitVec 144),
+      loc_constraints locs errs ↔ loc_constraints_fast locs errs :=
+    fun locs errs => loc_constraints_iff_fast (by norm_num) (by norm_num) (by norm_num) locs errs
   rw [BB144_X, BB144_Z_ker]
-  simp (maxSteps := 9999999) only [lt_dist_sat, Nat.reduceMul, loc_constraints, loc_constraints_aux, loc_constraints_ith,
-  symmetry_constraints, symmetry_constraints_aux,  Nat.add_one_sub_one, Nat.lt_add_one, getElem!_pos, loc_constraints_ith_jth_aux,
-  loc_constraints_ith_jth, one_mul, Nat.cast_ofNat, BitVec.ofNat_eq_ofNat, zero_mul, eq_iff_iff,
-  Nat.reduceLT, Nat.one_lt_ofNat, Nat.cast_one, Nat.ofNat_pos, Nat.cast_zero, parity_constraints,
-  parity_constraints_aux, BitVec.dot_product, dot_product_aux, BitVec.row,
-  Bool.not_eq_eq_eq_not, Bool.not_true, bne_eq_false_iff_eq, decide_eq_true_eq, rowspace_constraints,
+  simp (maxSteps := 99999999) only [lt_dist_sat, hloc, loc_constraints_fast, loc_union_aux, loc_slot, Nat.reduceMul,
+  symmetry_constraints, symmetry_constraints_aux, Nat.add_one_sub_one,
+  one_mul, BitVec.ofNat_eq_ofNat, zero_mul, parity_constraints,
+  parity_constraints_aux, BitVec.dot_product, hclog, BitVec.xorFold, BitVec.row,
+  Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq, rowspace_constraints,
   rowspace_constraints_aux, not_and, and_imp]
   bv_check (trimProofs := false) (timeout := 999999) (maxSteps := 99999999) "BB144_z_distance.lrat"
 set_option maxHeartbeats 0 in
 lemma BB144_dist_x : lt_dist_sat BB144_Z BB144_X_ker 11 8 := by
+  have hclog : Nat.clog 2 144 = 8 := by norm_num
+  have hloc : ∀ (locs : BitVec (11 * 8)) (errs : BitVec 144),
+      loc_constraints locs errs ↔ loc_constraints_fast locs errs :=
+    fun locs errs => loc_constraints_iff_fast (by norm_num) (by norm_num) (by norm_num) locs errs
   rw [BB144_Z, BB144_X_ker]
-  simp (maxSteps := 9999999) only [lt_dist_sat, Nat.reduceMul, loc_constraints, loc_constraints_aux, loc_constraints_ith,
-  symmetry_constraints, symmetry_constraints_aux,  Nat.add_one_sub_one, Nat.lt_add_one, getElem!_pos, loc_constraints_ith_jth_aux,
-  loc_constraints_ith_jth, one_mul, Nat.cast_ofNat, BitVec.ofNat_eq_ofNat, zero_mul, eq_iff_iff,
-  Nat.reduceLT, Nat.one_lt_ofNat, Nat.cast_one, Nat.ofNat_pos, Nat.cast_zero, parity_constraints,
-  parity_constraints_aux, BitVec.dot_product, dot_product_aux, BitVec.row,
-  Bool.not_eq_eq_eq_not, Bool.not_true, bne_eq_false_iff_eq, decide_eq_true_eq, rowspace_constraints,
+  simp (maxSteps := 99999999) only [lt_dist_sat, hloc, loc_constraints_fast, loc_union_aux, loc_slot, Nat.reduceMul,
+  symmetry_constraints, symmetry_constraints_aux, Nat.add_one_sub_one,
+  one_mul, BitVec.ofNat_eq_ofNat, zero_mul, parity_constraints,
+  parity_constraints_aux, BitVec.dot_product, hclog, BitVec.xorFold, BitVec.row,
+  Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq, rowspace_constraints,
   rowspace_constraints_aux, not_and, and_imp]
   bv_check (trimProofs := false) (timeout := 999999) (maxSteps := 99999999) "BB144_x_distance.lrat"
 lemma BB144_X_ker_is_ker : BB144_X_ker_mat.is_ker_for BB144_X_mat := by
