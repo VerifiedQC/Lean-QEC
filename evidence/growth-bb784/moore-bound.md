@@ -29,7 +29,13 @@ check touching two chosen bits.
 
 ## Reproduction
 
-Use the repository's Lean 4.30.0 toolchain and built dependencies. Compile in order:
+In an ordinary checkout, use the pinned toolchain and run:
+
+```sh
+lake build LeanQEC.Stabilizer.GrowthSearchMooreTests LeanQEC.Stabilizer.Examples.BB.BB784ShortCycle
+```
+
+With the shared dependency cache, compile in order:
 
 - GrowthSearchShortWalk.lean
 - GrowthSearchMooreTree.lean
