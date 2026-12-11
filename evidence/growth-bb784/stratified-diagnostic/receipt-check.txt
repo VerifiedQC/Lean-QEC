@@ -1,0 +1,1 @@
+All 16 jobs exit 0, no timeout. All retry receipts exit 0. Source and executable SHA-256 match build receipt; all jobs reference that receipt. Final 12 whole roots and 200 root1 samples accepted. No native acceptance fact claimed.

@@ -1,70 +1,91 @@
-# Provisional BB784 full acceptance plan — revision in progress
+# Proposed full acceptance plan, revision 2 — not launched
 
-The 247-piece layout is provisional and is being replaced after length-stratified
-diagnostics, especially for raw root 1. Do not launch this layout.
+This replaces the provisional 247-piece layout. Owner decisions on trust and
+full-run scale remain pending. Completed diagnostics now inform each stratum;
+they are not formal acceptance facts. All 730 retained roots are covered below.
 
-Source: 78cb504. Owner decision about full compiled acceptance remains pending.
-Root coverage is now proved, and the final theorem still needs full acceptance.
+## Measured samples and planning extrapolations
 
-## Existing root-0 diagnostic
+| Root length / original root | Population | Completed observations | Observed nodes | Estimated layer nodes | Estimated serial search hours | Ideal four-way share (hours) |
+| --- | ---: | --- | --- | ---: | ---: | ---: |
+| 3 / root 0 | 1 | 200 of 12,791 depth-6 jobs | mean 47,318.805/job; max 501,372 | 605,254,835 | 21.64 | 5.41 |
+| 3 / root 1 | 1 | 200 of 13,550 depth-6 jobs | mean 30,681.68/job; max 203,503 | 415,736,764 | 14.88 | 3.72 |
+| 5 | 21 | original roots 10,20 | 9,035,605 and 12,764,291 | 228,898,908 | 7.45 | 1.86 |
+| 6 | 114 | six predetermined whole roots | 1,984,456–9,130,078; mean 4,694,653.667 | 535,190,518 | 18.77 | 4.69 |
+| 7 | 593 | six predetermined whole roots | 342,185–3,316,624; mean 1,473,288.167 | 873,659,883 | 30.79 | 7.70 |
+| Total | 730 | samples only | not a measured full run | 2,658,740,908 | 93.54 | 23.38 |
 
-On 2026-12-11 about 13:32 UTC, PID 41530 remained active at 100% CPU, after
-13h09m of search. Its driver PID is 41434, its cap is 2,000,000,000 nodes and
-wall timeout is 259200 seconds. run.log is empty: the program prints only at
-termination. No live node count exists, so elapsed time is NOT converted into
-completed nodes. This old diagnostic is not an acceptance fact and will not
-silently be imported as one.
+Root 1's 200 samples all accepted, total 6,136,336 nodes. All twelve whole-root
+samples eventually accepted. Initial 1e6-node capped attempts are retained;
+those roots were retried at 5e7. No final sample is censored. This does NOT bound
+any unsampled job. Selection was deterministic, and the length-5 samples were
+convenience samples, so there is no confidence interval or unbiasedness claim.
 
-## Exact proposed pieces
+The time columns multiply each stratum's observed mean by its population, then
+optionally divide by four. Measurements ran concurrently with other diagnostics
+and the old root-0 run. Root-0's historical group elapsed times include setup;
+other rows use search-only timings. These are workload-planning scenarios,
+not a deadline or speedup guarantee. Formal compilation, native-fact declaration
+kernel checking, repeated frontier generation, capped retries and scheduling
+imbalance can add substantial time. The older 83-hour estimate is superseded.
 
-pieces.json gives each root's filtered position AND original export index.
-All roots use original fuel 23, distance 23, actual budget 22. Frontier jobs
-retain the exact remaining fuel computed by splitJobs; never reset it to 23.
+## Revised pieces and resource ceiling
 
-* Root 0: depth 6, 12,791 exact Lean-generated frontier jobs; 64 logical workers,
-  owner(i)=i mod 64. Each owns 199 or 200 jobs and allows 1,000,000 nodes PER JOB.
-  Each logical worker yields one native acceptance fact, for 64 total.
-* Positions 1..729: 183 batches, positions [1+4j, min(4+4j,729)], j=0..182.
-  Depth zero, one logical worker per root, per-root cap 100,000,000. One native
-  fact checks the conjunction for all one-to-four roots in each batch: 183 facts.
-* Initial proposal: 247 acceptance facts, plus small structural/table checks.
-  Four new proof processes at most. A failed/capped batch is inconclusive; preserve
-  logs, split that batch or raise its documented cap, and regenerate its obligation.
-  The final count can grow; no amount of partial success proves the missing pieces.
+pieces.json contains every exact original root index and filtered list position,
+worker ownership, cap, fuel and per-piece estimate. revise.py regenerates it.
 
-## Composition
+| Stratum | Partition | Native acceptance facts | Typical estimated nodes/fact | Typical search minutes/fact |
+| --- | --- | ---: | ---: | ---: |
+| root 0 | depth 6; frontier index modulo 64 | 64 | 9.42–9.46 million | 20.2–20.3 |
+| root 1 | depth 6; frontier index modulo 44 | 44 | 9.42–9.45 million | 20.2–20.3 |
+| length 5 | one root per batch | 21 | 10.90 million | 21.3 |
+| length 6 | two roots per batch | 57 | 9.39 million | 19.8 |
+| length 7 | six roots per batch; last has five | 99 | 8.84 million; last 7.37 million | 18.7; last 15.6 |
+| Total | | 285 | | |
 
-For each root, instantiate sharedRoots_singleton_of_splitWorkers with its actual
-rootCheck, table check, original fuel 23, depth, owner and individual caps.
-For root 0, all 64 worker equalities are required. For every other root, the
-single depth-zero worker equality is obtained from its batch conjunction.
-Then sharedRoots_flatten combines singleton roots at the SAME fuel 23. Prove
-that their flattened list equals BB784CycleRoots.roots in exactly the original
-filtered order. Apply BB784MatchedCertificate.distance_eq_24 23 to the result.
-No copied C/Python states, console output or operator-supplied true assertions
-may substitute for a Lean native_decide acceptance fact. A small batching bridge
-and concrete worker modules still need implementation and compilation before launch.
+At most four new proof processes run concurrently. Root 0/1 use a per-frontier-job
+cap of 1e6; other roots use a per-root cap of 5e7. Every root starts at fuel 23,
+distance 23, actual budget 22. Subjobs keep the exact remaining fuel returned
+by splitJobs; it must never be reset. Capped or rejecting pieces are inconclusive,
+with receipts retained. Further splitting or revised caps can increase the fact
+count. Estimates describe stratum means, not guarantees for individual roots.
 
-## Estimates and limits
+## Formal composition and trust
 
-The root-0 deterministic sample had mean 47,318.805 nodes over 200/12,791 jobs.
-Multiplication gives about 605.3 million nodes for root 0 and 9.42--9.46 million
-per worker (18.0--18.1 min at the old ~8,700 nodes/s). These are planning scenarios,
-not validated forecasts; no confidence interval or maximum unsampled size is known.
-Every exact worker's arithmetic is recorded in pieces.json. The total proof work
-also includes frontier setup, compilation and kernel checks, which these numbers
-omit. Counts from the split traversal need not equal the unsplit diagnostic.
+Each splitWorker recomputes the actual Lean frontier, including forbidden bits.
+For each root, sharedRoots_singleton_of_splitWorkers combines all its worker
+facts with rootCheck and the static table check. Ordinary roots use depth zero;
+a batch's conjunction supplies its per-root worker equalities. sharedRoots_flatten
+then combines singleton roots at the SAME original fuel 23. Check the assembled
+list equals BB784CycleRoots.roots in the original filtered order; length strata
+happen to follow that order, but the equality must still be proved. Finally apply
+BB784MatchedCertificate.distance_eq_24 23.
 
-The other 729 roots have no reliable per-piece forecasts. Original roots 10 and
-20 previously completed at 9,035,605 and 12,764,291 nodes (under the recorded older
-diagnostic configuration); do not extrapolate those two to every root. The prior
-reviewer's 2.6 billion / 83 single-core hours is an unmeasured whole-run scenario,
-not a bound. Four processes could imply roughly 21 hours only under ideal scaling;
-actual elapsed time may be longer. No resource/time guarantee is available.
+The proposed 285 facts use the same native_decide trust mechanism as existing
+matrix and finite-root-matching facts: correctness proofs are kernel checked,
+but actual Boolean evaluation trusts compilation. The difference is the number
+of facts and computation volume; each proposed fact is roughly ten million
+search nodes on average. This is not kernel replay of the search. The owner
+must decide whether to accept this trust scope and execution scale.
 
-Before acceptance runs, build and validate a current-source proof path. Existing
-archived-object diagnostic execution is not sufficient: the earlier full-CSS native
-rebuild resource failure must not be hidden by a stub or a copied Boolean. Preserve
-source/toolchain/executable hashes, per-piece exit status, acceptance, counts where
-instrumented, and timings separated from setup/compilation. Native fact axiom lists
-are part of the final report. Never present bare program acceptance as kernel replay.
+Concrete batch bridge/worker modules and current-source proof-driver validation
+remain to be completed before full execution. Archived-object diagnostic output
+cannot replace a native fact. The previous full-CSS C-regeneration resource issue
+must not be hidden by stub initializers or imported console Booleans. Record all
+source/toolchain hashes, axiom lists, exit status, caps, setup and proof timings.
+
+## Existing unsplit root-0 diagnostic
+
+At about 14:20 UTC on December 11, PID 41530 remained active after 13h57m.
+Its 2e9-node cap and 72-hour timeout are unchanged. Its log remains empty because
+it prints only on termination: current visited nodes are unknown. This old
+run is not one of the proposed native facts. It continues as an existing diagnostic.
+
+## Evidence
+
+../stratified-diagnostic contains the fixed input selection, compiled-entry
+source, build receipt, all initial/retry and root-1 group logs and exit receipts,
+results.json, sample-summary.json and summarize.py. All 16 top-level jobs exited
+0 without timeout; source/executable and receipt hashes were checked. The binary
+is ignored; reproduction uses the recorded build commands and pinned inputs.
+The old root-0 sample is in ../split-root0-sample6. No full lower bound is claimed.

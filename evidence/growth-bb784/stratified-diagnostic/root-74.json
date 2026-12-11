@@ -1,0 +1,26 @@
+{
+  "name": "root-74",
+  "args": [
+    "root",
+    "74",
+    "1000000"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 130.229394583,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+  "rerun": {
+    "name": "root-74-50m",
+    "args": [
+      "root",
+      "74",
+      "50000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 260.55809250000004,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  }
+}

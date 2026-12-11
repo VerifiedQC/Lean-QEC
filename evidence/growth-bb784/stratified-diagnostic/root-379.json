@@ -1,0 +1,13 @@
+{
+  "name": "root-379",
+  "args": [
+    "root",
+    "379",
+    "1000000"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 96.312812334,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+}

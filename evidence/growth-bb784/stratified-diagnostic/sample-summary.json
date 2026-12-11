@@ -1,0 +1,169 @@
+{
+  "diagnostic_only": true,
+  "strata": [
+    {
+      "length": 3,
+      "roots": [
+        0
+      ],
+      "population": 1,
+      "sample_jobs": 200,
+      "frontier": 12791,
+      "completed": 200,
+      "unknown": 0,
+      "estimated_nodes": 605254834.755,
+      "estimated_serial_seconds": 77909.4714544623,
+      "timing_basis": "old group elapsed includes setup, concurrent observations"
+    },
+    {
+      "length": 3,
+      "roots": [
+        1
+      ],
+      "population": 1,
+      "frontier": 13550,
+      "sample_jobs": 200,
+      "completed": 200,
+      "unknown": 0,
+      "finished": true,
+      "estimated_nodes": 415736764.0,
+      "estimated_serial_seconds": 53574.599749999994
+    },
+    {
+      "length": 5,
+      "population": 21,
+      "sample_roots": [
+        10,
+        20
+      ],
+      "completed": 2,
+      "unknown": 0,
+      "observed_nodes": [
+        9035605,
+        12764291
+      ],
+      "estimated_nodes": 228898908.0,
+      "estimated_serial_seconds": 26821.935,
+      "timing_basis": "previous complete-root diagnostic search_ms; two convenience samples"
+    },
+    {
+      "length": 6,
+      "population": 114,
+      "observations": [
+        {
+          "root": "29",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "4378118",
+          "setup_ms": "1703",
+          "search_ms": "567907"
+        },
+        {
+          "root": "51",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "3210823",
+          "setup_ms": "1698",
+          "search_ms": "409718"
+        },
+        {
+          "root": "74",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "2030081",
+          "setup_ms": "1789",
+          "search_ms": "258717"
+        },
+        {
+          "root": "96",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "7434366",
+          "setup_ms": "1704",
+          "search_ms": "942800"
+        },
+        {
+          "root": "119",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "1984456",
+          "setup_ms": "1705",
+          "search_ms": "252061"
+        },
+        {
+          "root": "142",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "9130078",
+          "setup_ms": "1700",
+          "search_ms": "1125224"
+        }
+      ],
+      "completed": 6,
+      "unknown": 0,
+      "estimated_nodes": 535190518.00000006,
+      "estimated_serial_seconds": 67572.113
+    },
+    {
+      "length": 7,
+      "population": 593,
+      "observations": [
+        {
+          "root": "143",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "1207257",
+          "setup_ms": "1708",
+          "search_ms": "155961"
+        },
+        {
+          "root": "261",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "633212",
+          "setup_ms": "1698",
+          "search_ms": "80781"
+        },
+        {
+          "root": "379",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "724230",
+          "setup_ms": "1702",
+          "search_ms": "94544"
+        },
+        {
+          "root": "498",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "2616221",
+          "setup_ms": "1727",
+          "search_ms": "323415"
+        },
+        {
+          "root": "616",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "342185",
+          "setup_ms": "1700",
+          "search_ms": "43163"
+        },
+        {
+          "root": "735",
+          "status": "COMPLETE",
+          "accepted": "true",
+          "nodes": "3316624",
+          "setup_ms": "1706",
+          "search_ms": "423757"
+        }
+      ],
+      "completed": 6,
+      "unknown": 0,
+      "estimated_nodes": 873659882.8333334,
+      "estimated_serial_seconds": 110853.54216666667
+    }
+  ],
+  "total_estimated_nodes": 2658740907.5883336,
+  "ideal_4way_wall_hours_scenario": 23.384143150772843,
+  "limitations": "Deterministic/convenience samples, not unbiased estimates or bounds. Timing under concurrency; excludes formal proof compilation and kernel checking except old root0 group setup. Censored or missing strata prevent a full estimate. No formal acceptance facts."
+}

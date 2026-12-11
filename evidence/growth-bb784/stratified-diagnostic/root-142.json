@@ -1,0 +1,26 @@
+{
+  "name": "root-142",
+  "args": [
+    "root",
+    "142",
+    "1000000"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 128.03714620800008,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+  "rerun": {
+    "name": "root-142-50m",
+    "args": [
+      "root",
+      "142",
+      "50000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 1127.0215815000001,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  }
+}
