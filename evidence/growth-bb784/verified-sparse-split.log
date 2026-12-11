@@ -1,0 +1,4 @@
+Lean 4.30.0; proof-only compilation and kernel decide tests
+'GrowthSearchSparse.splitJobs_refines' depends on axioms: [propext, Quot.sound]
+'GrowthSearchSparse.splitJobs_accepts_of_limited' depends on axioms: [propext, Quot.sound]
+GrowthSearchSparseSplitTests.lean: PASS (exit 0)

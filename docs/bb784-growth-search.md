@@ -471,3 +471,25 @@ the source-level indexing convention, but the historical log itself does not
 record individual root identities. The different search policies and missing
 coverage proof still prevent interpreting these diagnostics as a distance theorem
 or a bound on the remaining search. Root 0 remains a separate pending run.
+
+### Verified search-frontier splitting
+
+`GrowthSearchSparseSplit.lean` defines `splitJobs`, which unfolds a chosen number
+of levels into jobs containing both remaining depth fuel and the entire cached
+runtime state. Child states come from the existing `branches` function, retaining
+cumulative forbidden bits. Pruned, halted and zero-fuel states stay explicit;
+a rejecting halt cannot silently disappear as an empty frontier.
+
+`splitJobs_refines` proves equality of the original search Boolean and the
+conjunction of all job Booleans. `splitJobs_accepts_of_limited` allows a separate
+node allowance for each job: every job must return `some (true, count)` before
+the original root is accepted. An exhausted allowance (`none`) is insufficient.
+Both theorems use only `propext` and `Quot.sound`. They do not claim equality of
+parallel node counts or validate externally modified/omitted job lists.
+
+Kernel-evaluated Steane tests cover split depths 0–4, search fuel 0–3, exclusion
+and positive budgets, a genuine multi-job frontier, retention of a rejecting
+kernel state, and zero-allowance worker rejection. This supplies the generic
+splitting theorem; exporting/reassembling concrete BB784 workers and connecting
+all 736 original roots to a coverage proof remain separate work. The already
+running root-0 diagnostic is unchanged.
