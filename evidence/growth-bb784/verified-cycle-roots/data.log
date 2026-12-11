@@ -1,0 +1,4 @@
+'BB784CycleRoots.syndromes' depends on axioms: [propext,
+ Quot.sound,
+ BB784CycleRoots.checked_data._native.native_decide.ax_1_1]
+'BB784CycleRoots.roots_valid' depends on axioms: [propext, Quot.sound]
