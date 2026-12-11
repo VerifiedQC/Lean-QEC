@@ -1,0 +1,11 @@
+{
+  "method": "Lean native_decide static input facts; no search evaluation",
+  "lean": "v4.30.0",
+  "regeneration_identical": true,
+  "sha256": {
+    "LeanQEC/Stabilizer/Examples/BB/BB784SparseInput.lean": "b15e347af0dc155f4ebd68fa2addd0ed9f11bc19302863b843708ffbe91bda2e",
+    "LeanQEC/Stabilizer/Examples/BB/BB784SparseInputTests.lean": "fed68c73a517a487c57de1ab9acd36c417071d49560d7000242cd928a320a8bb",
+    "scripts/growth/prepare_bb784_input.py": "8f9741a7e743a094c85fef4c026f8e871097b59bedbef8e61c31b72c0d528a87",
+    "evidence/growth-bb784/native-bb784/matrix.txt": "1ff61cfbf9bb8ff31770c374c2547a60857003955992c8a9561c314756ccc176"
+  }
+}
