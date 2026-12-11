@@ -1,0 +1,3 @@
+label,status,normalize,reflect,bitblast,cnf,dimacs,solve,lrat_read,expr_def,cert_def,verify,assign,total,aig_nodes,cnf_clauses,lrat_file_bytes,lrat_steps,cert_bytes
+replay_trim,unsat,843.894,8.154,10.725,0.942,1.035,72.326,18.379,241.028,3.446,72.471,3.061,1294.194,4203,9530,1431055,21371,3149600
+replay_notrim,unsat,826.303,7.930,10.600,0.960,0.925,73.933,10.576,252.419,3.826,72.722,3.103,1282.253,4203,9530,1431055,21373,3161687

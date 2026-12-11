@@ -1,0 +1,8 @@
+replay_x.A.err:        60.42 real        54.38 user         4.68 sys
+replay_x.A.err:          16891461632  maximum resident set size
+replay_x.B.err:        54.65 real        49.20 user         4.43 sys
+replay_x.B.err:          13026574336  maximum resident set size
+replay_z.A.err:        56.82 real        50.85 user         4.98 sys
+replay_z.A.err:          16873259008  maximum resident set size
+replay_z.B.err:        56.82 real        50.76 user         4.35 sys
+replay_z.B.err:          12809404416  maximum resident set size

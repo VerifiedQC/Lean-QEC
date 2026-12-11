@@ -1,0 +1,21 @@
+config,flags,status,solve_s,trim_s,raw_bytes,trim_bytes
+default,--lrat --binary=true --quiet --shrink=0 --unsat,s UNSATISFIABLE,0.156,0.02,2501849,2052151
+bump0,--lrat --binary=true --quiet --shrink=0 --unsat --bump=false,s UNSATISFIABLE,1.247,0.059,21958583,16626984
+reduceint100,--lrat --binary=true --quiet --shrink=0 --unsat --reduceint=100,s UNSATISFIABLE,0.147,0.02,2302184,1740483
+reduceint1000,--lrat --binary=true --quiet --shrink=0 --unsat --reduceint=1000,s UNSATISFIABLE,0.158,0.02,2384132,1857095
+restartint1,--lrat --binary=true --quiet --shrink=0 --unsat --restartint=1,s UNSATISFIABLE,0.175,0.019,2580553,1904588
+restartint10,--lrat --binary=true --quiet --shrink=0 --unsat --restartint=10,s UNSATISFIABLE,0.156,0.02,2608176,1762701
+phase0,--lrat --binary=true --quiet --shrink=0 --unsat --phase=false,s UNSATISFIABLE,0.143,0.019,2230732,1431055
+lucky0,--lrat --binary=true --quiet --shrink=0 --unsat --lucky=false,s UNSATISFIABLE,0.172,0.021,2676075,1979726
+elim0,--lrat --binary=true --quiet --shrink=0 --unsat --elim=false,s UNSATISFIABLE,0.206,0.025,4261668,2878621
+chrono0,--lrat --binary=true --quiet --shrink=0 --unsat --chrono=0,s UNSATISFIABLE,0.161,0.021,2729047,2128119
+chrono2,--lrat --binary=true --quiet --shrink=0 --unsat --chrono=2,s UNSATISFIABLE,0.151,0.02,2422888,1784829
+shrink3,--lrat --binary=true --quiet --shrink=0 --unsat --shrink=3,s UNSATISFIABLE,0.154,0.018,2406029,1943110
+probe0,--lrat --binary=true --quiet --shrink=0 --unsat --probe=false,s UNSATISFIABLE,0.149,0.021,2406480,2014549
+vivify0,--lrat --binary=true --quiet --shrink=0 --unsat --vivify=false,s UNSATISFIABLE,0.146,0.021,2430553,2028190
+subsume0,--lrat --binary=true --quiet --shrink=0 --unsat --subsume=false,s UNSATISFIABLE,0.151,0.02,2595967,2164307
+inprocessing0,--lrat --binary=true --quiet --shrink=0 --unsat --inprocessing=false,s UNSATISFIABLE,0.198,0.023,3349006,2900178
+sat_preset,--sat --lrat --binary=true --quiet --shrink=0,s UNSATISFIABLE,0.215,0.02,3211630,1728817
+default_preset,--default --lrat --binary=true --quiet --shrink=0,s UNSATISFIABLE,0.169,0.019,2685846,2039179
+stabilize0,--lrat --binary=true --quiet --shrink=0 --unsat --stabilize=false,s UNSATISFIABLE,0.152,0.018,2501849,2052151
+minimize0,--lrat --binary=true --quiet --shrink=0 --unsat --minimize=false,s UNSATISFIABLE,0.175,0.02,2910973,1465801
