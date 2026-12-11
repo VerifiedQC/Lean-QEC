@@ -1,0 +1,57 @@
+{
+  "method": "diagnostic: archived dependency-object reuse, fresh entry only",
+  "status": "EXECUTED",
+  "source_commit": "f01b6be5b7dbf06f5937fd439f9b8878da6f6efe",
+  "repository_start": {
+    "commit": "f01b6be5b7dbf06f5937fd439f9b8878da6f6efe",
+    "source_scope": [
+      "LeanQEC",
+      "scripts/growth",
+      "lakefile.lean",
+      "lake-manifest.json",
+      "lean-toolchain"
+    ],
+    "source_dirty": false,
+    "source_status": [],
+    "workspace_dirty": true,
+    "workspace_status": [
+      "?? evidence/growth-bb784/native-review-10b70f7/",
+      "?? evidence/growth-bb784/native-review-ae2f641/",
+      "?? evidence/growth-bb784/native-review-f01b6be/",
+      "?? reports/"
+    ]
+  },
+  "repository_end": {
+    "commit": "f01b6be5b7dbf06f5937fd439f9b8878da6f6efe",
+    "source_scope": [
+      "LeanQEC",
+      "scripts/growth",
+      "lakefile.lean",
+      "lake-manifest.json",
+      "lean-toolchain"
+    ],
+    "source_dirty": false,
+    "source_status": [],
+    "workspace_dirty": true,
+    "workspace_status": [
+      "?? evidence/growth-bb784/native-reuse-f01b6be/",
+      "?? evidence/growth-bb784/native-review-10b70f7/",
+      "?? evidence/growth-bb784/native-review-ae2f641/",
+      "?? evidence/growth-bb784/native-review-f01b6be/",
+      "?? reports/"
+    ]
+  },
+  "driver_sha256": "131aae0606c7e1fbedfd926cd78bd6167924682f145f9c5cdd04143f3c695c83",
+  "build_manifest": "build-reuse.json.gz",
+  "build_manifest_sha256": "aea0b4a4f326b704df9b2b20d8097b2a8f8c70fc940eac8744a7b3b5ef58bc55",
+  "source_sha256": "2d0b50e4c8e3cf779cfaa5182e517ade1ac6ba7138000a2b21cd69207de83e56",
+  "executable_sha256": "39be2217f05bb298f408320ac40e2c164d414c6670c3443dcadc79ddc1a49b1f",
+  "node_limit": 50000000,
+  "root_export_index": 20,
+  "cpp_reference_nodes": 3384047,
+  "wall_seconds": 1465.434240666,
+  "exit_code": 0,
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-reuse-f01b6be/root20-50m/Run"
+  ]
+}

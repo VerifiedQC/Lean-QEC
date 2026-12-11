@@ -1,0 +1,8 @@
+{
+  "status": "BUILD_INTERRUPTED_MEMORY_LIMIT",
+  "job": "qec-native-review",
+  "memory_limit_gb": 4,
+  "source_commit": "ae2f641",
+  "executed": false,
+  "reason": "builder retained approximately 3.2 GB of imported C source text while launching Lean"
+}

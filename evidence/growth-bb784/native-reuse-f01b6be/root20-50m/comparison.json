@@ -1,0 +1,11 @@
+{
+  "lean_nodes": 12764291,
+  "cpp_nodes": 3384047,
+  "empirical_ratio": 3.771901217684033,
+  "search_ms": 1462603,
+  "setup_ms": 1489,
+  "search_nodes_per_second": 8727.105714947938,
+  "capped": false,
+  "coverage_proved": false,
+  "tree_policies_equal": false
+}

@@ -435,3 +435,23 @@ cached BB144 certificate C file is 2.7 GB by itself. Indexing now reads at most
 8,616 cached C files used 46,923,776 bytes peak RSS in a standalone macOS check;
 this is an index-memory check, not a claim about total Lean/C compiler memory.
 Both interrupted attempts are retained as build failures, with no search result.
+
+### Completed root-20 diagnostic using the archived object closure
+
+After three fresh-build attempts stopped before search, the reviewer requested
+that the larger diagnostic proceed using the previously working dependency
+objects. `native-reuse-f01b6be/root20-50m` records that route explicitly: 8,549
+archived dependency objects, checked against their recorded C hashes and with
+new object hashes recorded, plus a freshly compiled generated entry point. It
+does not claim fresh elaboration of every project module. The unmodified driver
+snapshot is archived; its original location was
+`reports/qec-native-review/reuse-root20.py` in the workspace layout.
+
+Exported root 20 completed below its 50,000,000-node allowance, returning true
+after **12,764,291 nodes**, with 1,489 ms setup and **1,462,603 ms search**
+(about 24.4 minutes, 8,727 nodes/s). The recorded C++ no-pair-lookup run used
+3,384,047 nodes for this root, computed from the second and third cumulative
+counts in `ablation-full/bb_no_pairs/0.log`. Their empirical ratio is **3.7719**.
+These are different policies (including earlier-cycle prohibitions and row
+selection), so this is not a formal upper bound or a prediction for other roots.
+It is neither full root coverage nor a BB784 distance theorem.
