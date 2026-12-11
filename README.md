@@ -96,13 +96,6 @@ file with `git lfs pull` before retrying. A verification failure with a fully
 downloaded certificate is a separate problem and is not necessarily fixed by
 fetching LFS again.
 
- ## Future Directions
- - Figure out how far the framework currently scales, and where the bottlenecks are.
-   Then, push further until we reach the $$[[144, 12, 12]]$$ BB code, or even $$[[288, 12, 18]]$$.
- - Formalization of codes with pen-and-paper-proof-based distance specifications like the Toric Code.
- - Including different error channels and proving the correctness of code distance under them.
- - Expansion to qudit codes.
-
  ## Citation
 
 If you use Lean-QEC in your research, please cite the accompanying paper, [End-to-End Formalization of Quantum Error Correction](https://arxiv.org/abs/2605.16523) ([`CITATION.bib`](CITATION.bib)):
