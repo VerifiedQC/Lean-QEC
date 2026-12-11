@@ -1,0 +1,9 @@
+{
+  "status": "STOPPED_PARTIAL_BY_OPERATOR",
+  "reason": "First 30+ jobs all exhausted; switch to deeper frontier enumeration per reviewer 63ebf8fd",
+  "finished_records": 30,
+  "unknown_records": 30,
+  "complete_records": 0,
+  "not_visited": "All indices after final logged record, plus the interrupted in-flight job",
+  "full_scan": false
+}

@@ -1,0 +1,1 @@
+'SparseDiagnostic.assembled' depends on axioms: [propext, Quot.sound]

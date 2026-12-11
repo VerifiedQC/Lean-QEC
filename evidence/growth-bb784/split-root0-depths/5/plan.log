@@ -1,0 +1,10 @@
+'SparseDiagnostic.assembled' depends on axioms: [propext, Quot.sound]
+PLAN jobs=2710 depth=5 workers=8 cap_per_job=1000000
+worker=0 jobs=339
+worker=1 jobs=339
+worker=2 jobs=339
+worker=3 jobs=339
+worker=4 jobs=339
+worker=5 jobs=339
+worker=6 jobs=338
+worker=7 jobs=338

@@ -1,0 +1,76 @@
+{
+  "source_sha256": "65b414587b1eed9ea5453e411e997b212fa00eaa5b7e64d6828b036313dd527f",
+  "part": 0,
+  "parts": 10,
+  "node_limit": 10000000,
+  "lean_lower_bound": false,
+  "results": {
+    "all_rules": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 9.77187,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": []
+    },
+    "bb_no_reflection": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 9.74909,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": [
+        "BB_NO_REFLECTION"
+      ]
+    },
+    "bb_no_earlier": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 8.26038,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": [
+        "BB_NO_EARLIER"
+      ]
+    },
+    "bb_no_maxcover": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 3.47581,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": [
+        "BB_NO_MAXCOVER"
+      ]
+    },
+    "bb_no_pairs": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 9.8199,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": [
+        "BB_NO_PAIRS"
+      ]
+    },
+    "paper_four_rules": {
+      "status": "incomplete",
+      "nodes": 10000001,
+      "seconds": 1.87134,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "disabled": [
+        "BB_NO_REFLECTION",
+        "BB_NO_EARLIER",
+        "BB_NO_MAXCOVER",
+        "BB_NO_PAIRS"
+      ]
+    }
+  }
+}

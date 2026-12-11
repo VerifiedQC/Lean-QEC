@@ -1,0 +1,13 @@
+{
+  "name": "root1-group-2",
+  "args": [
+    "sample",
+    "1",
+    "2"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 199.51371874999995,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+}

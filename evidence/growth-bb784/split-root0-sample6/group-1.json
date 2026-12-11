@@ -1,0 +1,15 @@
+{
+  "group": 1,
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/split-root0-sample6/Run",
+    "sample",
+    "252",
+    "63",
+    "50"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 312.229959958,
+  "build_sha256": "f1139063e34ec0002dc7f10adfc3c97efd11d7de426dc5c9d5b36a51ae686585",
+  "concurrent": "other sample groups and original root0; not isolated throughput"
+}

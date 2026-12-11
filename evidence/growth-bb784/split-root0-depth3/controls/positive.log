@@ -1,0 +1,2 @@
+'SparseDiagnostic.assembled' depends on axioms: [propext, Quot.sound]
+WORKER index=0 accepted=false

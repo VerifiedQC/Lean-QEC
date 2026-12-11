@@ -1,0 +1,3 @@
+'GrowthSearchSparse.sharedRoots_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.sharedRoots_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.sharedRoots_singleton_of_splitWorkers' depends on axioms: [propext, Classical.choice, Quot.sound]

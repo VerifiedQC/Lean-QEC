@@ -1,0 +1,2 @@
+root=1 excluded=true nodes=537334137
+RESULT excluded=true capped=false roots=1 completed_nodes=537334137 setup_ms=1585 search_ms=63881332 elapsed_ms=63882917

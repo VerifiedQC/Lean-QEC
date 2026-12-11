@@ -1,0 +1,7 @@
+{
+  "exported": 736,
+  "valid_overlap": 730,
+  "removed": 6,
+  "rule": "2*overlap <= stabilizer weight",
+  "coverage_proved": false
+}

@@ -1,0 +1,15 @@
+{
+  "depth": 4,
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 11.888684833000001,
+  "source_sha256": "f42f3b83f7e5dc68c603ff34e2f6d768665308e60231956a0e3bb5a45df945bb",
+  "mode": "bytecode plan only; no subtree searches",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/split-root0-depths/4/SplitRun.lean"
+  ]
+}

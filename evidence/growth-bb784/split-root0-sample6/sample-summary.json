@@ -1,0 +1,77 @@
+{
+  "sampling": "deterministic indices 63*j, j=0..199; not a random sample",
+  "frontier_size": 12791,
+  "sample_size": 200,
+  "cap_per_job": 1000000,
+  "completed": 200,
+  "unknown": 0,
+  "accepted": 200,
+  "completed_node_sum": 9463761,
+  "completed_mean": 47318.805,
+  "completed_median": 33583.0,
+  "completed_max": 501372,
+  "largest_completed": [
+    {
+      "index": 6300,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 501372
+    },
+    {
+      "index": 7938,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 262451
+    },
+    {
+      "index": 5355,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 243897
+    },
+    {
+      "index": 630,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 232881
+    },
+    {
+      "index": 4473,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 186506
+    },
+    {
+      "index": 3717,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 177580
+    },
+    {
+      "index": 2835,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 174869
+    },
+    {
+      "index": 1575,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 154046
+    },
+    {
+      "index": 2016,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 143900
+    },
+    {
+      "index": 2079,
+      "status": "COMPLETE",
+      "accepted": true,
+      "nodes": 138980
+    }
+  ],
+  "scope": "diagnostic sample only; no statement about the largest unobserved job or full exclusion",
+  "concurrent": true
+}

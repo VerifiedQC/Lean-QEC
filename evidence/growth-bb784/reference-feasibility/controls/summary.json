@@ -1,0 +1,83 @@
+{
+  "purpose": "bounded proof-evaluation feasibility; no BB784 extrapolation",
+  "roots": "all singleton roots",
+  "selector": "first unsatisfied check",
+  "rules": "size, overlap, maxcover; conservative zero-syndrome halt",
+  "node_count": null,
+  "timeout_seconds": 45.0,
+  "lean_version": "Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+  "source_commit": "d7ba1b3eb8603f4d5edf42bd577129860caa17df",
+  "source_hashes": {
+    "GrowthSearchBounds.lean": "a19f0bd6c16d029c589f7193dc1fff27cc529733078f4fb18050b1c3be14c380",
+    "GrowthSearchChecker.lean": "315965640da24f858666da4a33e977493e4d6a9ab903f9dfe02f1e6517f8030f",
+    "GrowthSearchCertificate.lean": "8b46a5391d34ba57c3a29cd9768ea5c52d25c6f33f09cd1b75051e70b1df2d49",
+    "GrowthSearchTriviality.lean": "587fc7f4a32df10bb9b7466bcc123b24b3739fba824fca4a556ec72f95852e60"
+  },
+  "compiled_module_hashes": {
+    "GrowthSearchBounds.lean": "161f941a53ba6b102471ab513b476ec81758aab9911445a2ea3333616129b75d",
+    "GrowthSearchChecker.lean": "c4d5273e6f9717f083c9a573623e6fad013b2e424b593f1a6dc1621acaf75519",
+    "GrowthSearchCertificate.lean": "dfc8684bb3e885ccd490ce86b709a460be3ed95673fde1a2710ac85d2346dd58",
+    "GrowthSearchTriviality.lean": "c8e63ff33d54c10076a27198f1f85f2a813d03f236faf552a05aa0200e4c2d54"
+  },
+  "runner_sha256": "9540dc9f0feaae92f25b191a71fdb7defac4d34fdee11d868f0cd711a74cd456",
+  "lake_dir": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+  "results": [
+    {
+      "n": 72,
+      "bound": 1,
+      "cutoff": 0,
+      "fuel": 1,
+      "method": "kernel",
+      "status": "PROOF_CHECKED",
+      "exit_code": 0,
+      "wall_seconds": 5.338315583,
+      "source_sha256": "9c5adfdc507bc19479841b70da3269c6f364e78f62615805ae4e4c97f9c319a2",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-controls/bb72-bound1-kernel.lean"
+      ]
+    },
+    {
+      "n": 72,
+      "bound": 1,
+      "cutoff": 0,
+      "fuel": 1,
+      "method": "native",
+      "status": "PROOF_CHECKED",
+      "exit_code": 0,
+      "wall_seconds": 7.354572333,
+      "source_sha256": "2461f462c6b5e6025c40c7e4311fb86aa95ca8e84e4d308503440c62a0bf56c1",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-controls/bb72-bound1-native.lean"
+      ]
+    },
+    {
+      "n": 72,
+      "bound": 3,
+      "cutoff": 2,
+      "fuel": 3,
+      "method": "native",
+      "status": "PROOF_CHECKED",
+      "exit_code": 0,
+      "wall_seconds": 11.463011208000001,
+      "source_sha256": "b746b3a49e240350c19d3afeabba49afce065de41cb8509add5a6feb582f55e1",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-controls/bb72-bound3-native.lean"
+      ]
+    }
+  ]
+}
