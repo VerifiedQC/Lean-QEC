@@ -455,3 +455,19 @@ counts in `ablation-full/bb_no_pairs/0.log`. Their empirical ratio is **3.7719**
 These are different policies (including earlier-cycle prohibitions and row
 selection), so this is not a formal upper bound or a prediction for other roots.
 It is neither full root coverage nor a BB784 distance theorem.
+
+### Completed root-10 follow-up
+
+`native-reuse-af63e8e/root10-50m` uses the same explicitly recorded archived-object
+route with a fresh entry point. It completed **9,035,605 nodes** below the
+50,000,000-node allowance: `excluded=true`, `capped=false`, setup 1,548 ms,
+search **1,091,867 ms** (about 18.2 minutes). Root 0 ran concurrently, so this
+is not an isolated throughput measurement.
+
+The C++ reference is 284,358,102 − 279,934,203 = **4,423,899 nodes**, giving an
+empirical ratio **2.04245**. The exported root JSON matches `ordered[10]`;
+`search.cpp` selects indices 0, 10, 20, … for partition 0 of 10. This establishes
+the source-level indexing convention, but the historical log itself does not
+record individual root identities. The different search policies and missing
+coverage proof still prevent interpreting these diagnostics as a distance theorem
+or a bound on the remaining search. Root 0 remains a separate pending run.
