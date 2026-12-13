@@ -1,4 +1,20 @@
-# BB784 structured search: untrusted search complete, Lean checker pending
+# BB784 exact distance and dimension
+
+[BB784_exact](../LeanQEC/Stabilizer/Examples/BB/BB784Distance.lean) proves
+that the 784-qubit stabilizer code has logical dimension 2^24 and distance
+24. The proof combines a rank calculation, a weight-24 witness and a
+Lean-checked lower bound. All 285 search theorems passed. They cover 730
+roots after six inadmissible roots are removed. This proof uses no C++
+search results or earlier-cycle pruning.
+
+See the [proof guide and replay instructions](../evidence/growth-bb784/leaf-checks/README.md)
+for the native compiler and shared-library trust assumptions, memory use,
+audit and logs.
+
+## Historical development notes
+
+The following entries describe earlier stages in chronological order.
+Open obligations and runtime estimates refer to those stages.
 
 This development implements the structural search described in arXiv:2612.06857, rather than scaling the prior SAT certificates. It is a new implementation, not the authors' released program.
 
