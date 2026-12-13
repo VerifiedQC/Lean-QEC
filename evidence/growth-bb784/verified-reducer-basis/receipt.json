@@ -1,0 +1,13 @@
+{
+  "lean": "v4.30.0",
+  "method": "XOR combination membership certificates; no search run",
+  "entries": 380,
+  "regeneration_identical": true,
+  "sha256": {
+    "LeanQEC/Stabilizer/GrowthSearchReducerCertificate.lean": "4bb7f983c83e94c2f0066652055491f5f564a0a5f8911f8fa2a48973da8b761b",
+    "LeanQEC/Stabilizer/GrowthSearchReducerCertificateTests.lean": "4a55f0a4bb03a955ae901ab6ab302ad68909ae37e2130939c78bedc860d16401",
+    "LeanQEC/Stabilizer/Examples/BB/BB784SparseBasis.lean": "e2603c71e98674aa41072bad19bc9b8b3b20d6a2de29e6aba7f73d23ad2accf3",
+    "LeanQEC/Stabilizer/Examples/BB/BB784SparseBasisTests.lean": "a89471f11924aab78ec6440603106d7ba8cab30a0d851f94975ac06847329689",
+    "scripts/growth/prepare_bb784_basis.py": "52bae027150c03f09e991b585e3050dcaaf20de2e9ffb2994ebf25838b31022b"
+  }
+}

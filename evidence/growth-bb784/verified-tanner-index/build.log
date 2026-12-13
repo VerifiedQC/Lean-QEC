@@ -1,0 +1,3 @@
+'GrowthSearchIncidence.index_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchIncidence.IndexedTannerCycle.three_le' depends on axioms: [propext, Quot.sound]
+'GrowthSearchIncidence.exists_incidenceCycle' depends on axioms: [propext, Classical.choice, Quot.sound]

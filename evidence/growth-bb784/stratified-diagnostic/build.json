@@ -1,0 +1,42 @@
+{
+  "method": "diagnostic archived objects plus hash-checked Split.o, fresh scan entry",
+  "repository_start": {
+    "commit": "c5aa822380c234f4b8383235c3bb79e7640fbb25",
+    "source_status": []
+  },
+  "dependency_receipt_sha256": "5fbb1f60afffc9876084f5fabfeb30afacf51672d639d22ee448f726d6b56571",
+  "source_sha256": "b518ca8bc7aa97a3f9872c631c7f515a80448acc0655349af3418eb15bb0da16",
+  "driver_sha256": "1e2abadf41bb74eaad199d5565df07a83432d726215364b10971d283ccf58884",
+  "entry_c_sha256": "47f48d0facf0394091e302b9d8820a9afc09a5af5783484cc717a53de18b007c",
+  "entry_object_sha256": "3e74f74141f2aeea73bf2c195a136fbc3427fb979e963670a5bbb425fe275e9c",
+  "split_object_sha256": "f27dc8462218e0273c05aaa4123571d65b9bdc1d774ca0b5b9b6ca96a0e4755d",
+  "executable_sha256": "8092a4423cd39d12af7a6889601103a1450d3a018f16cb2674479c9feabb3035",
+  "commands": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "--root=/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/stratified-diagnostic",
+      "-c",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Strata.c",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/stratified-diagnostic/SplitRun.lean"
+    ],
+    [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-c",
+      "-O3",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Strata.c",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Strata.o"
+    ],
+    [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-O3",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/stratified-diagnostic/Run",
+      "@/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/strata-link.rsp",
+      "-lLake"
+    ]
+  ],
+  "concurrent_root0_unsplit": true
+}

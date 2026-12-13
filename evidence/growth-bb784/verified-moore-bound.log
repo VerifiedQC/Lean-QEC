@@ -1,0 +1,32 @@
+
+=== /tmp/qec-shortwalk.log ===
+'GrowthSearchShortWalk.isPath_of_no_short_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchShortWalk.exists_cycle_of_closed_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchShortWalk.injective_of_short_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== /tmp/qec-moore-tree.log ===
+../Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchMooreTree.lean:987:44: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  simp [neighbors, treeMap, hn,̵ ̵h̵n̵', hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GrowthSearchMooreTree.short_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMooreTree.map_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMooreTree.map_neighbors_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== /tmp/qec-moore.log ===
+'GrowthSearchMoore.card_ge_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMoore.exists_short_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== /tmp/qec-moore-tests.log ===
+'GrowthSearchMooreTests.complete_four_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== /tmp/qec-shortcycle.log ===
+'BB784Incidence.exists_short_incidenceCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Incidence.sparse_geometry._native.native_decide.ax_1_1,
+ BB784SparseInput.rows_eq_Z._native.native_decide.ax_1_1,
+ BB784SparseInput.tables_checked._native.native_decide.ax_1_1]

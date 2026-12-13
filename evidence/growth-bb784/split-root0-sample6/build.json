@@ -1,0 +1,42 @@
+{
+  "method": "diagnostic archived objects plus hash-checked Split.o, fresh scan entry",
+  "repository_start": {
+    "commit": "af65668271e614e4f3ee76bdabfaf690c9b0408c",
+    "source_status": []
+  },
+  "dependency_receipt_sha256": "5fbb1f60afffc9876084f5fabfeb30afacf51672d639d22ee448f726d6b56571",
+  "source_sha256": "498def7e34aed06d2de8c7230e1bd5a52784770c98f5321296f2c32f601261e6",
+  "driver_sha256": "90a76d2948418c691227a3e042d19f510b80b23a9cf5c1af1cf6a9bb4007d4b1",
+  "entry_c_sha256": "2c9c432587ef47afd3dba476d85800429faaf3e20346f398bafe61e9c5ccfe19",
+  "entry_object_sha256": "4ada4e48226bbe9f4d0e307b893a00c560d8fabcd86753ba61cf3837bceed8f9",
+  "split_object_sha256": "f27dc8462218e0273c05aaa4123571d65b9bdc1d774ca0b5b9b6ca96a0e4755d",
+  "executable_sha256": "19d9d56383ea757a4df073090a8d6d0c9cc1f0caad77402f4451d409f45e3a9f",
+  "commands": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "--root=/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/split-root0-sample6",
+      "-c",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Sample6.c",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/split-root0-sample6/SplitRun.lean"
+    ],
+    [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-c",
+      "-O3",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Sample6.c",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/Sample6.o"
+    ],
+    [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-O3",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/split-root0-sample6/Run",
+      "@/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-worker-overhead/sample6-link.rsp",
+      "-lLake"
+    ]
+  ],
+  "concurrent_root0_unsplit": true
+}

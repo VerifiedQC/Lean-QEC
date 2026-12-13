@@ -1,0 +1,6 @@
+'BB784SparseBasis.basis_eq_entries' depends on axioms: [propext, Quot.sound]
+'BB784SparseBasis.basis_mem_rowSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784SparseBasis.entries_checked._native.native_decide.ax_1_1,
+ BB784SparseInput.stabs_eq_X._native.native_decide.ax_1_1]

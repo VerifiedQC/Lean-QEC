@@ -1,0 +1,13 @@
+{
+  "lean_nodes": 9035605,
+  "cpp_nodes": 4423899,
+  "empirical_ratio": 2.0424528227249312,
+  "search_ms": 1091867,
+  "setup_ms": 1548,
+  "capped": false,
+  "coverage_proved": false,
+  "tree_policies_equal": false,
+  "execution_context": "root10 and root0 may run concurrently; not isolated throughput",
+  "root_correspondence": "Exported ordered[10]; C++ partition 0 of 10 takes ordered[0], ordered[10], ordered[20]; logs have cumulative counts only, no explicit root IDs",
+  "checks": "manifest/source/executable/driver SHA256; source-clean start/end; root JSON matches exported ordered list"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "BUILD_INTERRUPTED_MEMORY_LIMIT",
+  "source_commit": "f01b6be",
+  "executed": false,
+  "stage": "fresh CSS Lean elaboration",
+  "note": "initializer indexing succeeded; separate -j1 -M2048 CSS trial also failed with memory_exception"
+}

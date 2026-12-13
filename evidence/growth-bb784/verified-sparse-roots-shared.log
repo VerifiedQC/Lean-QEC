@@ -1,0 +1,6 @@
+'GrowthSearchSparse.checkedRoots_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.runShared_eq' depends on axioms: [propext, Quot.sound]
+'GrowthSearchSparse.sharedRoots_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GrowthSearchSparseRootsTests.lean: PASS (exit 0)
+Steane: exclude budget2, detect budget3, zero-fuel and malformed-input rejection; shared/reference full-result equality at all seven roots. Kernel decide only.

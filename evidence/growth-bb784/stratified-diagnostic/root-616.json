@@ -1,0 +1,13 @@
+{
+  "name": "root-616",
+  "args": [
+    "root",
+    "616",
+    "1000000"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 44.917610375000095,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+}

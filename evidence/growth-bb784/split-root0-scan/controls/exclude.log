@@ -1,0 +1,4 @@
+'SparseDiagnostic.assembled' depends on axioms: [propext, Quot.sound]
+SUBTASK index=0 status=COMPLETE accepted=true nodes=1
+SUBTASK index=1 status=COMPLETE accepted=true nodes=1
+SUBTASK index=2 status=COMPLETE accepted=true nodes=1

@@ -1,0 +1,76 @@
+{
+  "purpose": "bounded proof-evaluation feasibility; no BB784 extrapolation",
+  "roots": "all singleton roots",
+  "selector": "first unsatisfied check",
+  "rules": "size, overlap, maxcover; conservative zero-syndrome halt",
+  "node_count": null,
+  "timeout_seconds": 45.0,
+  "lean_version": "Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+  "source_commit": "d7ba1b3eb8603f4d5edf42bd577129860caa17df",
+  "source_hashes": {
+    "GrowthSearchBounds.lean": "a19f0bd6c16d029c589f7193dc1fff27cc529733078f4fb18050b1c3be14c380",
+    "GrowthSearchChecker.lean": "315965640da24f858666da4a33e977493e4d6a9ab903f9dfe02f1e6517f8030f",
+    "GrowthSearchCertificate.lean": "8b46a5391d34ba57c3a29cd9768ea5c52d25c6f33f09cd1b75051e70b1df2d49",
+    "GrowthSearchTriviality.lean": "587fc7f4a32df10bb9b7466bcc123b24b3739fba824fca4a556ec72f95852e60"
+  },
+  "lake_dir": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+  "results": [
+    {
+      "n": 72,
+      "bound": 3,
+      "cutoff": 2,
+      "fuel": 3,
+      "method": "kernel",
+      "status": "TIMEOUT_INCONCLUSIVE",
+      "exit_code": -15,
+      "wall_seconds": 45.140259166,
+      "source_sha256": "6ee684c1b19db6fcc5b394e690790d1e57d561bde45a20dbd1961cae1fea2edf",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-feasibility/bb72-bound3-kernel.lean"
+      ]
+    },
+    {
+      "n": 72,
+      "bound": 5,
+      "cutoff": 4,
+      "fuel": 5,
+      "method": "native",
+      "status": "TIMEOUT_INCONCLUSIVE",
+      "exit_code": -15,
+      "wall_seconds": 45.117362083,
+      "source_sha256": "f660e3da694593e52b832ad169be42a72e11d87c4429f268eca65fc52ead7072",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-feasibility/bb72-bound5-native.lean"
+      ]
+    },
+    {
+      "n": 144,
+      "bound": 11,
+      "cutoff": 10,
+      "fuel": 11,
+      "method": "native",
+      "status": "TIMEOUT_INCONCLUSIVE",
+      "exit_code": -15,
+      "wall_seconds": 45.116550040999996,
+      "source_sha256": "8ebfb6000c4f6c3737d6123068e896eb454495eb33043a112e8e62899df25ce4",
+      "command": [
+        "lake",
+        "--dir",
+        "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+        "env",
+        "lean",
+        "/private/tmp/bb-reference-feasibility/bb144-bound11-native.lean"
+      ]
+    }
+  ]
+}

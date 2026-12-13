@@ -1,0 +1,42 @@
+{
+  "method": "Lean-compiled native executable; diagnostic, not a theorem",
+  "node_limit": 100000,
+  "native_build": {
+    "lean": "Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+    "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/run-10/Run.lean",
+    "source_sha256": "af9c293337cce457fd4f225a975da7177581503680d61b12ed23bbeb9c99aa69",
+    "executable": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/run-10/Run",
+    "executable_sha256": "427f961eac15f8bef6a22d134cafa3d627d4e713f74f34a58700c25a5684335b",
+    "flags": [
+      "-O3"
+    ],
+    "link_command": [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-O3",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/run-10/Run",
+      "@/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-native-build/link-objects.rsp",
+      "-lLake"
+    ],
+    "build_wall_seconds": 20.581735167,
+    "executed": false,
+    "module_count": 8550,
+    "manifest": "native-build.json.gz",
+    "manifest_sha256": "0447ac745d97d1c379a2f09e7673f3ff5bdb1074370fa443b17658b2a6c4aa75"
+  },
+  "status": "NODE_LIMIT_INCONCLUSIVE",
+  "root_kind": "cycle input, coverage unproved",
+  "root_count": 1,
+  "distance": 23,
+  "fuel": 23,
+  "source_sha256": "af9c293337cce457fd4f225a975da7177581503680d61b12ed23bbeb9c99aa69",
+  "runner_sha256": "c6a3b80d99d77d18791be5d400eab6511ede33aa5c43527a02a8e422a85106d5",
+  "cycle_roots_sha256": "7283bc540dd57215b01e3fd372710a6318e21dcbcd528174a0717463d8c10e9a",
+  "matrix_sha256": "1ff61cfbf9bb8ff31770c374c2547a60857003955992c8a9561c314756ccc176",
+  "source_commit": "986bf1d1441562131fc1a4a07c35a60f76bdd050",
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/run-10/Run"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 14.421256709000001
+}

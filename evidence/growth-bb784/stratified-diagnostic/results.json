@@ -1,0 +1,327 @@
+[
+  {
+    "name": "root-29",
+    "args": [
+      "root",
+      "29",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 133.165784333,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-29-50m",
+      "args": [
+        "root",
+        "29",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 569.7066922079999,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-51",
+    "args": [
+      "root",
+      "51",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 130.152212083,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-51-50m",
+      "args": [
+        "root",
+        "51",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 411.485048042,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-74",
+    "args": [
+      "root",
+      "74",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 130.229394583,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-74-50m",
+      "args": [
+        "root",
+        "74",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 260.55809250000004,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-96",
+    "args": [
+      "root",
+      "96",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 131.71497724999998,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-96-50m",
+      "args": [
+        "root",
+        "96",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 944.5611995,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-119",
+    "args": [
+      "root",
+      "119",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 128.20124654200004,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-119-50m",
+      "args": [
+        "root",
+        "119",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 253.84254991599994,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-142",
+    "args": [
+      "root",
+      "142",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 128.03714620800008,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-142-50m",
+      "args": [
+        "root",
+        "142",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 1127.0215815000001,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-143",
+    "args": [
+      "root",
+      "143",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 129.84302637500002,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-143-50m",
+      "args": [
+        "root",
+        "143",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 157.71348545799992,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-261",
+    "args": [
+      "root",
+      "261",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 82.52201941700002,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root-379",
+    "args": [
+      "root",
+      "379",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 96.312812334,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root-498",
+    "args": [
+      "root",
+      "498",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 123.68413570799999,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-498-50m",
+      "args": [
+        "root",
+        "498",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 325.238784292,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root-616",
+    "args": [
+      "root",
+      "616",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 44.917610375000095,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root-735",
+    "args": [
+      "root",
+      "735",
+      "1000000"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 129.2586369579999,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput",
+    "rerun": {
+      "name": "root-735-50m",
+      "args": [
+        "root",
+        "735",
+        "50000000"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "wall_seconds": 425.5467073330001,
+      "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+      "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+    }
+  },
+  {
+    "name": "root1-group-0",
+    "args": [
+      "sample",
+      "1",
+      "0"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 226.37136029099997,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root1-group-1",
+    "args": [
+      "sample",
+      "1",
+      "1"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 203.6928317500001,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root1-group-2",
+    "args": [
+      "sample",
+      "1",
+      "2"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 199.51371874999995,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  },
+  {
+    "name": "root1-group-3",
+    "args": [
+      "sample",
+      "1",
+      "3"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "wall_seconds": 172.73985349999998,
+    "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+    "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+  }
+]

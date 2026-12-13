@@ -1,0 +1,22 @@
+{
+  "method": "Lean --run bytecode; not a native executable or theorem",
+  "status": "EXECUTED",
+  "root_kind": "cycle input, coverage unproved",
+  "root_count": 134,
+  "distance": 13,
+  "fuel": 13,
+  "source_sha256": "34a4be270d30dfc9a27f142c59a16a343162d7c4d4957e634bc480feb0f3ca9a",
+  "matrix_sha256": "07b6a755404b014f0525972e38e8e354e6d870c7e571887a3378a2309b6295b8",
+  "source_commit": "77599c43fff4274584e7b0c3c0211193830349a5",
+  "command": [
+    "lake",
+    "--dir",
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+    "env",
+    "lean",
+    "--run",
+    "/private/tmp/sparse-bb144-positive/Run.lean"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 6.378308458
+}

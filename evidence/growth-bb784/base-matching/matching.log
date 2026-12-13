@@ -1,0 +1,30 @@
+indexed 545916 seconds 0.748372583
+{
+  "stats": {
+    "0": {
+      "count": 11046,
+      "lengths": {
+        "7": 9452,
+        "6": 1366,
+        "3": 6,
+        "5": 186,
+        "4": 36
+      },
+      "distinct_raw_roots": 733
+    },
+    "392": {
+      "count": 9626,
+      "lengths": {
+        "7": 8202,
+        "6": 1196,
+        "5": 186,
+        "4": 36,
+        "3": 6
+      },
+      "distinct_raw_roots": 727
+    }
+  },
+  "unmatched": [],
+  "matched": 20672,
+  "diagnostic_only": true
+}

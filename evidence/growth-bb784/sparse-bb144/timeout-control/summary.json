@@ -1,0 +1,24 @@
+{
+  "method": "Lean --run bytecode; not a native executable or theorem",
+  "status": "TIMEOUT_INCONCLUSIVE",
+  "root_kind": "all cumulative-forbidden singletons",
+  "root_count": 144,
+  "distance": 12,
+  "fuel": 12,
+  "source_sha256": "6d8294cf4ae3a2d4f58070fab14ad27908a703ea49e8c459dc97c5543d2c7f8c",
+  "runner_sha256": "078fa2ffc0d621984575efcfd3308621a33d204d5205109914a31821a00ca90d",
+  "cycle_roots_sha256": null,
+  "matrix_sha256": "07b6a755404b014f0525972e38e8e354e6d870c7e571887a3378a2309b6295b8",
+  "source_commit": "77599c43fff4274584e7b0c3c0211193830349a5",
+  "command": [
+    "lake",
+    "--dir",
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-distance",
+    "env",
+    "lean",
+    "--run",
+    "/private/tmp/sparse-bb144-timeout-test/Run.lean"
+  ],
+  "exit_code": -15,
+  "wall_seconds": 0.03402575000000001
+}

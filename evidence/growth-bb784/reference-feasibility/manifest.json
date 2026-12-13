@@ -1,0 +1,24 @@
+{
+  "purpose": "fixed reference proof-evaluation diagnostics; no throughput or extrapolation",
+  "timing_scope": "whole Lean command, including imports and native compilation where applicable",
+  "source_commit": "d7ba1b3",
+  "node_counts_measured": false,
+  "first_batch_runner": "before compiled-module fingerprint fields were added; generated Lean source preserved exactly",
+  "controls_runner": "current evaluate_reference.py; compiled-module hashes included",
+  "files": {
+    "controls/bb72-bound3-native.log": "13a9e553e6a5737a802f859c24ada8fdae969aa4b6a73eba07e2fa8f4fd89a73",
+    "controls/summary.json": "54eff2a8edce0072c9b7d312e7b84a68e5fe0d6b8898e058b9133e035244a8e8",
+    "controls/bb72-bound1-native.log": "13a9e553e6a5737a802f859c24ada8fdae969aa4b6a73eba07e2fa8f4fd89a73",
+    "controls/bb72-bound3-native.lean": "b746b3a49e240350c19d3afeabba49afce065de41cb8509add5a6feb582f55e1",
+    "controls/bb72-bound1-kernel.lean": "9c5adfdc507bc19479841b70da3269c6f364e78f62615805ae4e4c97f9c319a2",
+    "controls/bb72-bound1-native.lean": "2461f462c6b5e6025c40c7e4311fb86aa95ca8e84e4d308503440c62a0bf56c1",
+    "controls/bb72-bound1-kernel.log": "26ee51ec814d71f1d3c6d297db954211bd2f2c07c4c839e530f6db9323d3c547",
+    "bounded/summary.json": "e694357d40d5c4df1bbc36ba59a404ef9940498c6727a96934146e0e3c3562b3",
+    "bounded/bb72-bound5-native.lean": "f660e3da694593e52b832ad169be42a72e11d87c4429f268eca65fc52ead7072",
+    "bounded/bb72-bound3-kernel.lean": "6ee684c1b19db6fcc5b394e690790d1e57d561bde45a20dbd1961cae1fea2edf",
+    "bounded/bb72-bound3-kernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bounded/bb144-bound11-native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bounded/bb72-bound5-native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bounded/bb144-bound11-native.lean": "8ebfb6000c4f6c3737d6123068e896eb454495eb33043a112e8e62899df25ce4"
+  }
+}

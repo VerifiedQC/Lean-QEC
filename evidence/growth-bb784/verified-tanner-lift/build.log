@@ -1,0 +1,2 @@
+'GrowthSearchIncidence.liftWalk_isTrail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchIncidence.exists_tanner_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+{
+  "status": "ROOTS_EXPORTED_NO_EXCLUSION",
+  "source_sha256": "65b414587b1eed9ea5453e411e997b212fa00eaa5b7e64d6828b036313dd527f",
+  "instrumented_sha256": "c8789d9a301be8807ee85c09790306e966424c29276da30487664daab5a141cd",
+  "matrix_sha256": "1ff61cfbf9bb8ff31770c374c2547a60857003955992c8a9561c314756ccc176",
+  "count": 736,
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/cycle-export/export",
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb784/matrix.txt",
+    "23",
+    "4",
+    "1",
+    "28",
+    "14"
+  ],
+  "coverage_proved": false
+}

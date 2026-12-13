@@ -1,0 +1,11 @@
+'BB784Translation.move_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Translation.x_rows._native.native_decide.ax_1_1,
+ BB784Translation.y_rows._native.native_decide.ax_1_1]
+'BB784Translation.move_stabilizer_reflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Translation.x_rows._native.native_decide.ax_1_1,
+ BB784Translation.y_rows._native.native_decide.ax_1_1]
+'BB784Translation.move_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

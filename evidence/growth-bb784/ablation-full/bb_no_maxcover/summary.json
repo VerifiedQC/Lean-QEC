@@ -1,0 +1,128 @@
+{
+  "disabled": [
+    "BB_NO_MAXCOVER"
+  ],
+  "complete": false,
+  "workers": [
+    {
+      "status": "incomplete",
+      "nodes": 5000000001,
+      "seconds": 1710.67,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 0,
+      "cycles_done": 1,
+      "cycles_expected": 74,
+      "complete": false
+    },
+    {
+      "status": "excluded",
+      "nodes": 3894676119,
+      "seconds": 1459.06,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 1,
+      "cycles_done": 74,
+      "cycles_expected": 74,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 318524982,
+      "seconds": 234.047,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 2,
+      "cycles_done": 74,
+      "cycles_expected": 74,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 312847498,
+      "seconds": 230.608,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 3,
+      "cycles_done": 74,
+      "cycles_expected": 74,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 305189979,
+      "seconds": 224.155,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 4,
+      "cycles_done": 74,
+      "cycles_expected": 74,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 295049704,
+      "seconds": 219.776,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 5,
+      "cycles_done": 74,
+      "cycles_expected": 74,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 320850823,
+      "seconds": 235.451,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 6,
+      "cycles_done": 73,
+      "cycles_expected": 73,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 290426798,
+      "seconds": 216.372,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 7,
+      "cycles_done": 73,
+      "cycles_expected": 73,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 347265240,
+      "seconds": 246.219,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 8,
+      "cycles_done": 73,
+      "cycles_expected": 73,
+      "complete": true
+    },
+    {
+      "status": "excluded",
+      "nodes": 326543454,
+      "seconds": 238.639,
+      "cutoff": 22,
+      "mode": 4,
+      "support": [],
+      "part": 9,
+      "cycles_done": 73,
+      "cycles_expected": 73,
+      "complete": true
+    }
+  ]
+}

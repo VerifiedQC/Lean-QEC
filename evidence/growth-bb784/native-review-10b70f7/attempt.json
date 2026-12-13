@@ -1,0 +1,8 @@
+{
+  "status": "BUILD_INTERRUPTED_MEMORY_LIMIT",
+  "job": "qec-native-review",
+  "memory_limit_gb": 4,
+  "source_commit": "10b70f7",
+  "executed": false,
+  "reason": "whole-file indexing transiently read a 2.7 GB cached BB144 certificate C file"
+}

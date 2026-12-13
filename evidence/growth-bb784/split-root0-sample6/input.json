@@ -1,0 +1,11 @@
+{
+  "method": "generated diagnostic and conditional assembly; not a distance proof",
+  "distance": 23,
+  "depth": 6,
+  "workers": 8,
+  "cap_per_job": 1000000,
+  "source_sha256": "498def7e34aed06d2de8c7230e1bd5a52784770c98f5321296f2c32f601261e6",
+  "matrix_sha256": "1ff61cfbf9bb8ff31770c374c2547a60857003955992c8a9561c314756ccc176",
+  "root_sha256": "e5e944a920c2b3177379fe9a94c139bc279f914beaaaadfbbee02c0fdcd578bb",
+  "generator_sha256": "9717d3ac355bf2ded9602a74c63057aa677d04935c5f6367042fb3a85d0a6c88"
+}

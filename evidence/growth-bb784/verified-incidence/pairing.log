@@ -1,0 +1,3 @@
+'GrowthSearchIncidence.exists_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchIncidence.kernel_row_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchIncidence.kernel_row_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]

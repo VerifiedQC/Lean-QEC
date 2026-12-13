@@ -1,0 +1,97 @@
+{
+  "method": "Lean-compiled native executable; diagnostic, not a theorem",
+  "node_limit": 100000,
+  "native_build": {
+    "lean": "Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+    "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb144/positive/Run.lean",
+    "source_sha256": "43e37ec8598c5c1700857a2cc83acc8a84ca4f0f76f43001864c18b1dd3ac74b",
+    "executable": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb144/positive/Run",
+    "executable_sha256": "d5b481ab83992e34bc8de4a7871616285ea00d4211ed36dd51d1fc843775e67b",
+    "flags": [
+      "-O3"
+    ],
+    "local_sources": {
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparseLimit": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparseLimit.lean",
+        "source_sha256": "ffc5e7c0d2184271c0afc52a2ac77ddaab4bdf902f071201e88f6df8c80208fc"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparseShared": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparseShared.lean",
+        "source_sha256": "bf0e90bb8bf76e110d602641874d931fc2517c4f222bdb9f62b4df3607fc9222"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparseRoots": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparseRoots.lean",
+        "source_sha256": "6cb756b2fc18c98db89fe3af5e0afbab8107ac9fb8e27ec861f8006c5aed0b6e"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparsePolicy": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparsePolicy.lean",
+        "source_sha256": "859d5f3e252f26eb9de0647d64a1dcdc7d8328634e4fd3cc5b892d5032c23732"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparseBranches": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparseBranches.lean",
+        "source_sha256": "b495ae5e64fbef3d35c1b384b2f6d9a77e02c2c6c0f3f840fb17603d90cacfd9"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparseInput": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparseInput.lean",
+        "source_sha256": "ed977987cc71254a14763cd9058248d93e4f73d8347f16c6e6f96e42ee53ce37"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchSparse": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchSparse.lean",
+        "source_sha256": "c8e328e6c39ea882bc6c94b170e7cb09373134dd09b74d206c1648afebc6c009"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchPacked": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchPacked.lean",
+        "source_sha256": "62e855cb56fe45600f2d433b5f5d5aec74cde03c4eda04c1aaf6d8c6ee1862d3"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchMask": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchMask.lean",
+        "source_sha256": "3d486522f63672250d23f9a4de7f0b14f3c170673fea6c29658c3c286b363dd4"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchChecker": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchChecker.lean",
+        "source_sha256": "315965640da24f858666da4a33e977493e4d6a9ab903f9dfe02f1e6517f8030f"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchCertificate": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchCertificate.lean",
+        "source_sha256": "8b46a5391d34ba57c3a29cd9768ea5c52d25c6f33f09cd1b75051e70b1df2d49"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchBounds": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchBounds.lean",
+        "source_sha256": "a19f0bd6c16d029c589f7193dc1fff27cc529733078f4fb18050b1c3be14c380"
+      },
+      "initialize_LeanQEC_Stabilizer_GrowthSearchTriviality": {
+        "source": "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchTriviality.lean",
+        "source_sha256": "587fc7f4a32df10bb9b7466bcc123b24b3739fba824fca4a556ec72f95852e60"
+      }
+    },
+    "builder_sha256": "5ddc8b1cc182f6d9b8e6d60b59a4390a34d1801627620f9d7e16363228eec1d2",
+    "link_command": [
+      "/Users/agent/.elan/toolchains/leanprover--lean4---v4.30.0/bin/leanc",
+      "-O3",
+      "-o",
+      "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb144/positive/Run",
+      "@/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/reports/qec-native-build/link-objects.rsp",
+      "-lLake"
+    ],
+    "build_wall_seconds": 88.427278667,
+    "executed": false,
+    "module_count": 8550,
+    "manifest": "native-build.json.gz",
+    "manifest_sha256": "11aea9af684ba698922c3828ad2a0f73f8180f41e2e6a374c95050711baebf01"
+  },
+  "status": "EXECUTED",
+  "root_kind": "cycle input, coverage unproved",
+  "root_count": 134,
+  "distance": 13,
+  "fuel": 13,
+  "source_sha256": "43e37ec8598c5c1700857a2cc83acc8a84ca4f0f76f43001864c18b1dd3ac74b",
+  "runner_sha256": "c6a3b80d99d77d18791be5d400eab6511ede33aa5c43527a02a8e422a85106d5",
+  "cycle_roots_sha256": "40b136774191db9e4db905e10a076a25825b3719c928d88c2b40c0c1fdf2c6cd",
+  "matrix_sha256": "07b6a755404b014f0525972e38e8e354e6d870c7e571887a3378a2309b6295b8",
+  "source_commit": "986bf1d1441562131fc1a4a07c35a60f76bdd050",
+  "command": [
+    "/Users/agent/.slock/agents/ecbc5c93-5e9f-4217-95ae-26d084b10823/Lean-QEC-growth/evidence/growth-bb784/native-bb144/positive/Run"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 1.311609083999997
+}

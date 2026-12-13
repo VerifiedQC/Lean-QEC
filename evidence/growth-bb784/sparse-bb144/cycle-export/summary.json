@@ -1,0 +1,17 @@
+{
+  "status": "ROOTS_EXPORTED_NO_EXCLUSION",
+  "source_sha256": "65b414587b1eed9ea5453e411e997b212fa00eaa5b7e64d6828b036313dd527f",
+  "instrumented_sha256": "c8789d9a301be8807ee85c09790306e966424c29276da30487664daab5a141cd",
+  "matrix_sha256": "07b6a755404b014f0525972e38e8e354e6d870c7e571887a3378a2309b6295b8",
+  "count": 143,
+  "command": [
+    "/private/tmp/sparse-bb144-cycles-export/export",
+    "/private/tmp/sparse-bb144.txt",
+    "11",
+    "4",
+    "1",
+    "12",
+    "6"
+  ],
+  "coverage_proved": false
+}

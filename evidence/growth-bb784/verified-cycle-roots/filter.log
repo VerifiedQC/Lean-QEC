@@ -1,0 +1,2 @@
+'GrowthSearchSparse.rootCheck_of_minimal_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.compatible_mem_filter' depends on axioms: [propext, Classical.choice, Quot.sound]

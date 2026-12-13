@@ -1,0 +1,22 @@
+=== GrowthSearchChecker.lean ===
+'GrowthSearchChecker.branches_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.excludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.unsatisfied_row_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.overlap_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.maxcover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.growthExcludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.singleton_roots_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.overlapEligible_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.coverPrune_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.prunedExcludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchTriviality.lean ===
+'GrowthSearchTriviality.reducesToZero_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchTriviality.trivialPrune_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchCertificate.lean ===
+'GrowthSearchCertificate.singletonCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchCertificate.minimalExcludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchCertificate.rootsCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchCheckerTests.lean ===
+'GrowthSearchChecker.Tests.triangle_closed_support_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.Tests.triangle_sector_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchChecker.Tests.steane_sector_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,92 @@
+{
+  "status": "UNTRUSTED_SEARCH_COMPLETE",
+  "lean_lower_bound": false,
+  "wall_seconds": 280.220555333,
+  "nodes": 689801171,
+  "source_sha256": "65b414587b1eed9ea5453e411e997b212fa00eaa5b7e64d6828b036313dd527f",
+  "requested_cutoff": 23,
+  "sector_permutation_checked": true,
+  "positive_control_checked": true,
+  "workers": [
+    {
+      "status": "excluded",
+      "nodes": 301873378,
+      "seconds": 280.173,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 232089292,
+      "seconds": 217.223,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 18312464,
+      "seconds": 21.4389,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 19371858,
+      "seconds": 22.1528,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 19239120,
+      "seconds": 22.2165,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 18700559,
+      "seconds": 21.4444,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 19751222,
+      "seconds": 22.6443,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 18707639,
+      "seconds": 21.1647,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 21877334,
+      "seconds": 24.6809,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    },
+    {
+      "status": "excluded",
+      "nodes": 19878305,
+      "seconds": 23.0687,
+      "cutoff": 22,
+      "mode": 4,
+      "support": []
+    }
+  ]
+}

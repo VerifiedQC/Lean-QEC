@@ -1,0 +1,13 @@
+{
+  "name": "root-119-50m",
+  "args": [
+    "root",
+    "119",
+    "50000000"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "wall_seconds": 253.84254991599994,
+  "build_sha256": "b15fc188a63e656e0f49f60d2fcc4f8dbcc9fccc8d22669102608f5050079c99",
+  "concurrency": "up to four diagnostics plus existing root0; not isolated throughput"
+}

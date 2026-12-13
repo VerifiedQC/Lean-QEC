@@ -1,0 +1,7 @@
+Lean v4.30.0; GrowthSearchSparseInput.lean compiled successfully.
+'GrowthSearchSparse.Tables.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.rootCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.materialize_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.prepare_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.extend_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrowthSearchSparseInputTests.lean: PASS (kernel decide; no native_decide).

@@ -1,0 +1,12 @@
+n=128 jobs=127
+method=indexed repetitions=100 accepted=100 elapsed_ms=23
+method=sequential repetitions=100 accepted=100 elapsed_ms=22
+n=256 jobs=255
+method=indexed repetitions=100 accepted=100 elapsed_ms=83
+method=sequential repetitions=100 accepted=100 elapsed_ms=80
+n=512 jobs=511
+method=indexed repetitions=100 accepted=100 elapsed_ms=314
+method=sequential repetitions=100 accepted=100 elapsed_ms=308
+n=1024 jobs=1023
+method=indexed repetitions=100 accepted=100 elapsed_ms=1262
+method=sequential repetitions=100 accepted=100 elapsed_ms=1221

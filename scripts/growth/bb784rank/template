@@ -1,0 +1,85 @@
+import LeanQEC.Stabilizer.Examples.BB.BB784Symmetry
+import LeanQEC.Stabilizer.Examples.BB.BB784SparseInput
+import LeanQEC.ComputerAlgebra.MatrixCertificate
+
+/-! BB784 encodes 24 logical qubits. Both bounds on the check rank are
+certified by small explicit matrices. There is no dependence on distance. -/
+
+namespace BB784Rank
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+**DATA**
+def selected (i : Fin 380) : Fin 392 := independentRows[i.val]!
+def dependent (i : Fin 12) : Fin 392 := dependentRows[i.val]!
+
+def Z : Matrix (Fin 392) (Fin 784) (ZMod 2) :=
+  Matrix.of fun i => GrowthSearchMask.vector (BB784SparseInput.tables.rows i)
+
+def R : Matrix (Fin 784) (Fin 380) (ZMod 2) :=
+  Matrix.of fun i => BitVec_to_vec rightInverseRows[i.val]!
+
+def L : Matrix (Fin 12) (Fin 392) (ZMod 2) :=
+  Matrix.of fun i => BitVec_to_vec relations[i.val]!
+
+def support (i : Fin 392) : Finset (Fin 784) :=
+  (BB784SparseInput.rowBits[i.val]!).toFinset
+
+theorem supp : ∀ (i : Fin 392) (k : Fin 784), k ∉ support i → Z i k = 0 := by
+  native_decide
+
+theorem inverse_check : ∀ (i j : Fin 380),
+    ∑ k ∈ support (selected i), Z (selected i) k * R k j =
+      (1 : Matrix (Fin 380) (Fin 380) (ZMod 2)) i j := by
+  native_decide
+
+theorem inverse : (Z.submatrix selected id) * R = 1 := by
+  ext i j
+  rw [Matrix.mul_apply, ← inverse_check i j]
+  apply Eq.symm
+  refine Finset.sum_subset (Finset.subset_univ _) ?_
+  intro k _ hk
+  rw [supp _ _ hk, zero_mul]
+
+theorem lower : 380 ≤ Z.rank :=
+  (Matrix.rank_ge_of_right_inverse _ _ inverse).trans (Matrix.rank_submatrix_le Z selected id)
+
+theorem relations_check : L * Z = 0 := by native_decide
+theorem minor : L.submatrix id dependent = 1 := by native_decide
+
+theorem upper : Z.rank ≤ 380 := by
+  have h := Matrix.rank_submatrix_le L id dependent
+  rw [minor, Matrix.rank_one, Fintype.card_fin] at h
+  have hu := Matrix.rank_add_rank_le_card_of_mul_eq_zero relations_check
+  rw [Fintype.card_fin] at hu
+  omega
+
+theorem rank_Z : BB784_Z.rank = 380 := by
+  have hz : Z = BB784_Z := BB784SparseInput.rows_eq_Z
+  rw [← hz]
+  exact le_antisymm upper lower
+
+theorem rank_X : BB784_X.rank = 380 := by
+  have hzx : BB784_Z.submatrix BB784_invertRow BB784_swapInvert = BB784_X := by
+    ext i q
+    exact (BB784_X_to_Z_rows i (BB784_swapInvert q)).symm.trans
+      (congrArg (BB784_X i) (BB784_swapInvert_involutive q))
+  have hxz : BB784_X.submatrix BB784_invertRow BB784_swapInvert = BB784_Z := by
+    ext i q
+    exact (BB784_Z_to_X_rows i (BB784_swapInvert q)).symm.trans
+      (congrArg (BB784_Z i) (BB784_swapInvert_involutive q))
+  have h₁ := Matrix.rank_submatrix_le BB784_Z BB784_invertRow BB784_swapInvert
+  have h₂ := Matrix.rank_submatrix_le BB784_X BB784_invertRow BB784_swapInvert
+  rw [hzx] at h₁
+  rw [hxz] at h₂
+  exact (le_antisymm h₁ h₂).trans rank_Z
+
+theorem logical_qubits : 24 = 784 - (BB784_css.H₂.rank + BB784_css.H₁.rank) := by
+  change 24 = 784 - (BB784_Z.rank + BB784_X.rank)
+  rw [rank_Z, rank_X]
+
+theorem dimension : BB784_css.toStabCode.logical_dim = 2 ^ 24 := by
+  rw [StabCode.dim_iff_generators, CSS_pair.toStabCode, cssStabCode_generators]
+  exact logical_qubits
+
+end BB784Rank
+#print axioms BB784Rank.dimension

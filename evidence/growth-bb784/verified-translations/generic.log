@@ -1,0 +1,2 @@
+'SectorPermutation.weight_preserved_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorPermutation.kernel_transport_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]

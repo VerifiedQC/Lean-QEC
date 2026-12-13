@@ -1,0 +1,8 @@
+{
+  "receipt_hashes_checked": true,
+  "identical_input_definitions": 10,
+  "identical_common_dependency_objects": 8549,
+  "count_comparison": "split job counts omit expanded prefix nodes; no exact count equality theorem",
+  "sample_estimate": 605254835,
+  "whole_root_nodes": 537334137
+}

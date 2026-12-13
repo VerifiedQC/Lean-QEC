@@ -1,0 +1,16 @@
+=== GrowthSearchMask.lean ===
+'GrowthSearchMask.decode_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.decode_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.count_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.oddOverlap_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.run_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.eligible_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchMask.rowChoices_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchMaskTests.lean ===
+=== GrowthSearchPacked.lean ===
+'GrowthSearchPacked.search_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchPacked.minimalSearch_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== GrowthSearchPackedTests.lean ===
+(true, 25)
+(false, 3)
+'GrowthSearchPacked.Tests.steane_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]

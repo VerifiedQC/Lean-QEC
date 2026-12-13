@@ -1,0 +1,34 @@
+All four compile commands exited 0 (Lean 4.30.0). Tests emit no output on success.
+
+=== /tmp/qec-cycle-enum.log ===
+../Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchCycleEnumeration.lean:54:0: warning: automatically included section variable(s) unused in theorem `GrowthSearchIncidence.CycleEnumeration.Steps.append_one`:
+  [DecidableEq V]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+../Lean-QEC-growth/LeanQEC/Stabilizer/GrowthSearchCycleEnumeration.lean:79:0: warning: automatically included section variable(s) unused in theorem `GrowthSearchIncidence.CycleEnumeration.prefix_extend`:
+  [DecidableEq V]
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'GrowthSearchIncidence.CycleEnumeration.cycle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== /tmp/qec-cycle-pruning.log ===
+'GrowthSearchIncidence.CycleEnumeration.minimal_cycle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchIncidence.CycleEnumeration.minimal_cycle_mem_sparse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== /tmp/qec-bb-cycle-enum.log ===
+'BB784CycleEnumeration.covers_small_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ BB784Incidence.sparse_geometry._native.native_decide.ax_1_1,
+ BB784SparseInput.rows_eq_Z._native.native_decide.ax_1_1,
+ BB784SparseInput.tables_checked._native.native_decide.ax_1_1]
+
+=== /tmp/qec-cycle-enum-tests.log ===

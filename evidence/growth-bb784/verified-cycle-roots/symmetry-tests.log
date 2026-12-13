@@ -1,0 +1,3 @@
+../Lean-QEC-growth/LeanQEC/Stabilizer/Examples/BB/BB784RootSymmetryTests.lean:13:2: warning: exponent 784 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+../Lean-QEC-growth/LeanQEC/Stabilizer/Examples/BB/BB784RootSymmetryTests.lean:17:2: warning: exponent 784 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+../Lean-QEC-growth/LeanQEC/Stabilizer/Examples/BB/BB784RootSymmetryTests.lean:20:2: warning: exponent 784 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold

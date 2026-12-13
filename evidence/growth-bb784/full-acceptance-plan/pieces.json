@@ -1,0 +1,6741 @@
+{
+  "status": "PROPOSED_NOT_LAUNCHED_OWNER_DECISION_PENDING",
+  "revision": 2,
+  "max_new_concurrent_proof_processes": 4,
+  "piece_count": 285,
+  "pieces": [
+    {
+      "name": "root0-worker-00",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 0",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-01",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 1",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-02",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 2",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-03",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 3",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-04",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 4",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-05",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 5",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-06",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 6",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-07",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 7",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-08",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 8",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-09",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 9",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-10",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 10",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-11",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 11",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-12",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 12",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-13",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 13",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-14",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 14",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-15",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 15",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-16",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 16",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-17",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 17",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-18",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 18",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-19",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 19",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-20",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 20",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-21",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 21",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-22",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 22",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-23",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 23",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-24",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 24",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-25",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 25",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-26",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 26",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-27",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 27",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-28",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 28",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-29",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 29",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-30",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 30",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-31",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 31",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-32",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 32",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-33",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 33",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-34",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 34",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-35",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 35",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-36",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 36",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-37",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 37",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-38",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 38",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-39",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 39",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-40",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 40",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-41",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 41",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-42",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 42",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-43",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 43",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-44",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 44",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-45",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 45",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-46",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 46",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-47",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 47",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-48",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 48",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-49",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 49",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-50",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 50",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-51",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 51",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-52",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 52",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-53",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 53",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-54",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 54",
+      "frontier_count": 200,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9463761.0,
+      "estimated_search_seconds": 1218.192032749,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-55",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 55",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-56",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 56",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-57",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 57",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-58",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 58",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-59",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 59",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-60",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 60",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-61",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 61",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-62",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 62",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root0-worker-63",
+      "filtered_root_positions": [
+        0
+      ],
+      "original_root_indices": [
+        0
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 64,
+      "owner": "index % 64 == 63",
+      "frontier_count": 199,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9416442.195,
+      "estimated_search_seconds": 1212.101072585255,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-00",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 0",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-01",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 1",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-02",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 2",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-03",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 3",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-04",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 4",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-05",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 5",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-06",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 6",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-07",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 7",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-08",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 8",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-09",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 9",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-10",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 10",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-11",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 11",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-12",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 12",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-13",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 13",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-14",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 14",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-15",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 15",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-16",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 16",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-17",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 17",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-18",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 18",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-19",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 19",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-20",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 20",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-21",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 21",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-22",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 22",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-23",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 23",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-24",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 24",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-25",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 25",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-26",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 26",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-27",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 27",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-28",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 28",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-29",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 29",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-30",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 30",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-31",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 31",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-32",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 32",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-33",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 33",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-34",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 34",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-35",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 35",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-36",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 36",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-37",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 37",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-38",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 38",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-39",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 39",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-40",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 40",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-41",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 41",
+      "frontier_count": 308,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9449957.44,
+      "estimated_search_seconds": 1217.78426,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-42",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 42",
+      "frontier_count": 307,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9419275.76,
+      "estimated_search_seconds": 1213.830415,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "root1-worker-43",
+      "filtered_root_positions": [
+        1
+      ],
+      "original_root_indices": [
+        1
+      ],
+      "length": 3,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 6,
+      "workers": 44,
+      "owner": "index % 44 == 43",
+      "frontier_count": 307,
+      "per_frontier_job_cap": 10000000,
+      "native_facts": 1,
+      "estimated_nodes": 9419275.76,
+      "estimated_search_seconds": 1213.830415,
+      "estimate_basis": "deterministic frontier sample mean; not a bound"
+    },
+    {
+      "name": "length5-batch-000",
+      "filtered_root_positions": [
+        2
+      ],
+      "original_root_indices": [
+        8
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-001",
+      "filtered_root_positions": [
+        3
+      ],
+      "original_root_indices": [
+        9
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-002",
+      "filtered_root_positions": [
+        4
+      ],
+      "original_root_indices": [
+        10
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-003",
+      "filtered_root_positions": [
+        5
+      ],
+      "original_root_indices": [
+        11
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-004",
+      "filtered_root_positions": [
+        6
+      ],
+      "original_root_indices": [
+        12
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-005",
+      "filtered_root_positions": [
+        7
+      ],
+      "original_root_indices": [
+        13
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-006",
+      "filtered_root_positions": [
+        8
+      ],
+      "original_root_indices": [
+        14
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-007",
+      "filtered_root_positions": [
+        9
+      ],
+      "original_root_indices": [
+        15
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-008",
+      "filtered_root_positions": [
+        10
+      ],
+      "original_root_indices": [
+        16
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-009",
+      "filtered_root_positions": [
+        11
+      ],
+      "original_root_indices": [
+        17
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-010",
+      "filtered_root_positions": [
+        12
+      ],
+      "original_root_indices": [
+        18
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-011",
+      "filtered_root_positions": [
+        13
+      ],
+      "original_root_indices": [
+        19
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-012",
+      "filtered_root_positions": [
+        14
+      ],
+      "original_root_indices": [
+        20
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-013",
+      "filtered_root_positions": [
+        15
+      ],
+      "original_root_indices": [
+        21
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-014",
+      "filtered_root_positions": [
+        16
+      ],
+      "original_root_indices": [
+        22
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-015",
+      "filtered_root_positions": [
+        17
+      ],
+      "original_root_indices": [
+        23
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-016",
+      "filtered_root_positions": [
+        18
+      ],
+      "original_root_indices": [
+        24
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-017",
+      "filtered_root_positions": [
+        19
+      ],
+      "original_root_indices": [
+        25
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-018",
+      "filtered_root_positions": [
+        20
+      ],
+      "original_root_indices": [
+        26
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-019",
+      "filtered_root_positions": [
+        21
+      ],
+      "original_root_indices": [
+        27
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length5-batch-020",
+      "filtered_root_positions": [
+        22
+      ],
+      "original_root_indices": [
+        28
+      ],
+      "length": 5,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 10899948.0,
+      "estimated_search_seconds": 1277.2350000000001,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-000",
+      "filtered_root_positions": [
+        23,
+        24
+      ],
+      "original_root_indices": [
+        29,
+        30
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-001",
+      "filtered_root_positions": [
+        25,
+        26
+      ],
+      "original_root_indices": [
+        31,
+        32
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-002",
+      "filtered_root_positions": [
+        27,
+        28
+      ],
+      "original_root_indices": [
+        33,
+        34
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-003",
+      "filtered_root_positions": [
+        29,
+        30
+      ],
+      "original_root_indices": [
+        35,
+        36
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-004",
+      "filtered_root_positions": [
+        31,
+        32
+      ],
+      "original_root_indices": [
+        37,
+        38
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-005",
+      "filtered_root_positions": [
+        33,
+        34
+      ],
+      "original_root_indices": [
+        39,
+        40
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-006",
+      "filtered_root_positions": [
+        35,
+        36
+      ],
+      "original_root_indices": [
+        41,
+        42
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-007",
+      "filtered_root_positions": [
+        37,
+        38
+      ],
+      "original_root_indices": [
+        43,
+        44
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-008",
+      "filtered_root_positions": [
+        39,
+        40
+      ],
+      "original_root_indices": [
+        45,
+        46
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-009",
+      "filtered_root_positions": [
+        41,
+        42
+      ],
+      "original_root_indices": [
+        47,
+        48
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-010",
+      "filtered_root_positions": [
+        43,
+        44
+      ],
+      "original_root_indices": [
+        49,
+        50
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-011",
+      "filtered_root_positions": [
+        45,
+        46
+      ],
+      "original_root_indices": [
+        51,
+        52
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-012",
+      "filtered_root_positions": [
+        47,
+        48
+      ],
+      "original_root_indices": [
+        53,
+        54
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-013",
+      "filtered_root_positions": [
+        49,
+        50
+      ],
+      "original_root_indices": [
+        55,
+        56
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-014",
+      "filtered_root_positions": [
+        51,
+        52
+      ],
+      "original_root_indices": [
+        57,
+        58
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-015",
+      "filtered_root_positions": [
+        53,
+        54
+      ],
+      "original_root_indices": [
+        59,
+        60
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-016",
+      "filtered_root_positions": [
+        55,
+        56
+      ],
+      "original_root_indices": [
+        61,
+        62
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-017",
+      "filtered_root_positions": [
+        57,
+        58
+      ],
+      "original_root_indices": [
+        63,
+        64
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-018",
+      "filtered_root_positions": [
+        59,
+        60
+      ],
+      "original_root_indices": [
+        65,
+        66
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-019",
+      "filtered_root_positions": [
+        61,
+        62
+      ],
+      "original_root_indices": [
+        67,
+        68
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-020",
+      "filtered_root_positions": [
+        63,
+        64
+      ],
+      "original_root_indices": [
+        69,
+        70
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-021",
+      "filtered_root_positions": [
+        65,
+        66
+      ],
+      "original_root_indices": [
+        71,
+        72
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-022",
+      "filtered_root_positions": [
+        67,
+        68
+      ],
+      "original_root_indices": [
+        73,
+        74
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-023",
+      "filtered_root_positions": [
+        69,
+        70
+      ],
+      "original_root_indices": [
+        75,
+        76
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-024",
+      "filtered_root_positions": [
+        71,
+        72
+      ],
+      "original_root_indices": [
+        77,
+        78
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-025",
+      "filtered_root_positions": [
+        73,
+        74
+      ],
+      "original_root_indices": [
+        79,
+        80
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-026",
+      "filtered_root_positions": [
+        75,
+        76
+      ],
+      "original_root_indices": [
+        81,
+        82
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-027",
+      "filtered_root_positions": [
+        77,
+        78
+      ],
+      "original_root_indices": [
+        83,
+        84
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-028",
+      "filtered_root_positions": [
+        79,
+        80
+      ],
+      "original_root_indices": [
+        85,
+        86
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-029",
+      "filtered_root_positions": [
+        81,
+        82
+      ],
+      "original_root_indices": [
+        87,
+        88
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-030",
+      "filtered_root_positions": [
+        83,
+        84
+      ],
+      "original_root_indices": [
+        89,
+        90
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-031",
+      "filtered_root_positions": [
+        85,
+        86
+      ],
+      "original_root_indices": [
+        91,
+        92
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-032",
+      "filtered_root_positions": [
+        87,
+        88
+      ],
+      "original_root_indices": [
+        93,
+        94
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-033",
+      "filtered_root_positions": [
+        89,
+        90
+      ],
+      "original_root_indices": [
+        95,
+        96
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-034",
+      "filtered_root_positions": [
+        91,
+        92
+      ],
+      "original_root_indices": [
+        97,
+        98
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-035",
+      "filtered_root_positions": [
+        93,
+        94
+      ],
+      "original_root_indices": [
+        99,
+        100
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-036",
+      "filtered_root_positions": [
+        95,
+        96
+      ],
+      "original_root_indices": [
+        101,
+        102
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-037",
+      "filtered_root_positions": [
+        97,
+        98
+      ],
+      "original_root_indices": [
+        103,
+        104
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-038",
+      "filtered_root_positions": [
+        99,
+        100
+      ],
+      "original_root_indices": [
+        105,
+        106
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-039",
+      "filtered_root_positions": [
+        101,
+        102
+      ],
+      "original_root_indices": [
+        107,
+        108
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-040",
+      "filtered_root_positions": [
+        103,
+        104
+      ],
+      "original_root_indices": [
+        109,
+        110
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-041",
+      "filtered_root_positions": [
+        105,
+        106
+      ],
+      "original_root_indices": [
+        111,
+        112
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-042",
+      "filtered_root_positions": [
+        107,
+        108
+      ],
+      "original_root_indices": [
+        113,
+        114
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-043",
+      "filtered_root_positions": [
+        109,
+        110
+      ],
+      "original_root_indices": [
+        115,
+        116
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-044",
+      "filtered_root_positions": [
+        111,
+        112
+      ],
+      "original_root_indices": [
+        117,
+        118
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-045",
+      "filtered_root_positions": [
+        113,
+        114
+      ],
+      "original_root_indices": [
+        119,
+        120
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-046",
+      "filtered_root_positions": [
+        115,
+        116
+      ],
+      "original_root_indices": [
+        121,
+        122
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-047",
+      "filtered_root_positions": [
+        117,
+        118
+      ],
+      "original_root_indices": [
+        123,
+        124
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-048",
+      "filtered_root_positions": [
+        119,
+        120
+      ],
+      "original_root_indices": [
+        125,
+        126
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-049",
+      "filtered_root_positions": [
+        121,
+        122
+      ],
+      "original_root_indices": [
+        127,
+        128
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-050",
+      "filtered_root_positions": [
+        123,
+        124
+      ],
+      "original_root_indices": [
+        129,
+        130
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-051",
+      "filtered_root_positions": [
+        125,
+        126
+      ],
+      "original_root_indices": [
+        131,
+        132
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-052",
+      "filtered_root_positions": [
+        127,
+        128
+      ],
+      "original_root_indices": [
+        133,
+        134
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-053",
+      "filtered_root_positions": [
+        129,
+        130
+      ],
+      "original_root_indices": [
+        135,
+        136
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-054",
+      "filtered_root_positions": [
+        131,
+        132
+      ],
+      "original_root_indices": [
+        137,
+        138
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-055",
+      "filtered_root_positions": [
+        133,
+        134
+      ],
+      "original_root_indices": [
+        139,
+        140
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length6-batch-056",
+      "filtered_root_positions": [
+        135,
+        136
+      ],
+      "original_root_indices": [
+        141,
+        142
+      ],
+      "length": 6,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 9389307.333333334,
+      "estimated_search_seconds": 1185.4756666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-000",
+      "filtered_root_positions": [
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "original_root_indices": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-001",
+      "filtered_root_positions": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        148
+      ],
+      "original_root_indices": [
+        149,
+        150,
+        151,
+        152,
+        153,
+        154
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-002",
+      "filtered_root_positions": [
+        149,
+        150,
+        151,
+        152,
+        153,
+        154
+      ],
+      "original_root_indices": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-003",
+      "filtered_root_positions": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "original_root_indices": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-004",
+      "filtered_root_positions": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ],
+      "original_root_indices": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-005",
+      "filtered_root_positions": [
+        167,
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "original_root_indices": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-006",
+      "filtered_root_positions": [
+        173,
+        174,
+        175,
+        176,
+        177,
+        178
+      ],
+      "original_root_indices": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-007",
+      "filtered_root_positions": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184
+      ],
+      "original_root_indices": [
+        185,
+        186,
+        187,
+        188,
+        189,
+        190
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-008",
+      "filtered_root_positions": [
+        185,
+        186,
+        187,
+        188,
+        189,
+        190
+      ],
+      "original_root_indices": [
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-009",
+      "filtered_root_positions": [
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "original_root_indices": [
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-010",
+      "filtered_root_positions": [
+        197,
+        198,
+        199,
+        200,
+        201,
+        202
+      ],
+      "original_root_indices": [
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-011",
+      "filtered_root_positions": [
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ],
+      "original_root_indices": [
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-012",
+      "filtered_root_positions": [
+        209,
+        210,
+        211,
+        212,
+        213,
+        214
+      ],
+      "original_root_indices": [
+        215,
+        216,
+        217,
+        218,
+        219,
+        220
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-013",
+      "filtered_root_positions": [
+        215,
+        216,
+        217,
+        218,
+        219,
+        220
+      ],
+      "original_root_indices": [
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-014",
+      "filtered_root_positions": [
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "original_root_indices": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-015",
+      "filtered_root_positions": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232
+      ],
+      "original_root_indices": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-016",
+      "filtered_root_positions": [
+        233,
+        234,
+        235,
+        236,
+        237,
+        238
+      ],
+      "original_root_indices": [
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-017",
+      "filtered_root_positions": [
+        239,
+        240,
+        241,
+        242,
+        243,
+        244
+      ],
+      "original_root_indices": [
+        245,
+        246,
+        247,
+        248,
+        249,
+        250
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-018",
+      "filtered_root_positions": [
+        245,
+        246,
+        247,
+        248,
+        249,
+        250
+      ],
+      "original_root_indices": [
+        251,
+        252,
+        253,
+        254,
+        255,
+        256
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-019",
+      "filtered_root_positions": [
+        251,
+        252,
+        253,
+        254,
+        255,
+        256
+      ],
+      "original_root_indices": [
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-020",
+      "filtered_root_positions": [
+        257,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "original_root_indices": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-021",
+      "filtered_root_positions": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "original_root_indices": [
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-022",
+      "filtered_root_positions": [
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "original_root_indices": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-023",
+      "filtered_root_positions": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "original_root_indices": [
+        281,
+        282,
+        283,
+        284,
+        285,
+        286
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-024",
+      "filtered_root_positions": [
+        281,
+        282,
+        283,
+        284,
+        285,
+        286
+      ],
+      "original_root_indices": [
+        287,
+        288,
+        289,
+        290,
+        291,
+        292
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-025",
+      "filtered_root_positions": [
+        287,
+        288,
+        289,
+        290,
+        291,
+        292
+      ],
+      "original_root_indices": [
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-026",
+      "filtered_root_positions": [
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "original_root_indices": [
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-027",
+      "filtered_root_positions": [
+        299,
+        300,
+        301,
+        302,
+        303,
+        304
+      ],
+      "original_root_indices": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-028",
+      "filtered_root_positions": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "original_root_indices": [
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-029",
+      "filtered_root_positions": [
+        311,
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "original_root_indices": [
+        317,
+        318,
+        319,
+        320,
+        321,
+        322
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-030",
+      "filtered_root_positions": [
+        317,
+        318,
+        319,
+        320,
+        321,
+        322
+      ],
+      "original_root_indices": [
+        323,
+        324,
+        325,
+        326,
+        327,
+        328
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-031",
+      "filtered_root_positions": [
+        323,
+        324,
+        325,
+        326,
+        327,
+        328
+      ],
+      "original_root_indices": [
+        329,
+        330,
+        331,
+        332,
+        333,
+        334
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-032",
+      "filtered_root_positions": [
+        329,
+        330,
+        331,
+        332,
+        333,
+        334
+      ],
+      "original_root_indices": [
+        335,
+        336,
+        337,
+        338,
+        339,
+        340
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-033",
+      "filtered_root_positions": [
+        335,
+        336,
+        337,
+        338,
+        339,
+        340
+      ],
+      "original_root_indices": [
+        341,
+        342,
+        343,
+        344,
+        345,
+        346
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-034",
+      "filtered_root_positions": [
+        341,
+        342,
+        343,
+        344,
+        345,
+        346
+      ],
+      "original_root_indices": [
+        347,
+        348,
+        349,
+        350,
+        351,
+        352
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-035",
+      "filtered_root_positions": [
+        347,
+        348,
+        349,
+        350,
+        351,
+        352
+      ],
+      "original_root_indices": [
+        353,
+        354,
+        355,
+        356,
+        357,
+        358
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-036",
+      "filtered_root_positions": [
+        353,
+        354,
+        355,
+        356,
+        357,
+        358
+      ],
+      "original_root_indices": [
+        359,
+        360,
+        361,
+        362,
+        363,
+        364
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-037",
+      "filtered_root_positions": [
+        359,
+        360,
+        361,
+        362,
+        363,
+        364
+      ],
+      "original_root_indices": [
+        365,
+        366,
+        367,
+        368,
+        369,
+        370
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-038",
+      "filtered_root_positions": [
+        365,
+        366,
+        367,
+        368,
+        369,
+        370
+      ],
+      "original_root_indices": [
+        371,
+        372,
+        373,
+        374,
+        375,
+        376
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-039",
+      "filtered_root_positions": [
+        371,
+        372,
+        373,
+        374,
+        375,
+        376
+      ],
+      "original_root_indices": [
+        377,
+        378,
+        379,
+        380,
+        381,
+        382
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-040",
+      "filtered_root_positions": [
+        377,
+        378,
+        379,
+        380,
+        381,
+        382
+      ],
+      "original_root_indices": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-041",
+      "filtered_root_positions": [
+        383,
+        384,
+        385,
+        386,
+        387,
+        388
+      ],
+      "original_root_indices": [
+        389,
+        390,
+        391,
+        392,
+        393,
+        394
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-042",
+      "filtered_root_positions": [
+        389,
+        390,
+        391,
+        392,
+        393,
+        394
+      ],
+      "original_root_indices": [
+        395,
+        396,
+        397,
+        398,
+        399,
+        400
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-043",
+      "filtered_root_positions": [
+        395,
+        396,
+        397,
+        398,
+        399,
+        400
+      ],
+      "original_root_indices": [
+        401,
+        402,
+        403,
+        404,
+        405,
+        406
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-044",
+      "filtered_root_positions": [
+        401,
+        402,
+        403,
+        404,
+        405,
+        406
+      ],
+      "original_root_indices": [
+        407,
+        408,
+        409,
+        410,
+        411,
+        412
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-045",
+      "filtered_root_positions": [
+        407,
+        408,
+        409,
+        410,
+        411,
+        412
+      ],
+      "original_root_indices": [
+        413,
+        414,
+        415,
+        416,
+        417,
+        418
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-046",
+      "filtered_root_positions": [
+        413,
+        414,
+        415,
+        416,
+        417,
+        418
+      ],
+      "original_root_indices": [
+        419,
+        420,
+        421,
+        422,
+        423,
+        424
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-047",
+      "filtered_root_positions": [
+        419,
+        420,
+        421,
+        422,
+        423,
+        424
+      ],
+      "original_root_indices": [
+        425,
+        426,
+        427,
+        428,
+        429,
+        430
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-048",
+      "filtered_root_positions": [
+        425,
+        426,
+        427,
+        428,
+        429,
+        430
+      ],
+      "original_root_indices": [
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-049",
+      "filtered_root_positions": [
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ],
+      "original_root_indices": [
+        437,
+        438,
+        439,
+        440,
+        441,
+        442
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-050",
+      "filtered_root_positions": [
+        437,
+        438,
+        439,
+        440,
+        441,
+        442
+      ],
+      "original_root_indices": [
+        443,
+        444,
+        445,
+        446,
+        447,
+        448
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-051",
+      "filtered_root_positions": [
+        443,
+        444,
+        445,
+        446,
+        447,
+        448
+      ],
+      "original_root_indices": [
+        449,
+        450,
+        451,
+        452,
+        453,
+        454
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-052",
+      "filtered_root_positions": [
+        449,
+        450,
+        451,
+        452,
+        453,
+        454
+      ],
+      "original_root_indices": [
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-053",
+      "filtered_root_positions": [
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ],
+      "original_root_indices": [
+        461,
+        462,
+        463,
+        464,
+        465,
+        466
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-054",
+      "filtered_root_positions": [
+        461,
+        462,
+        463,
+        464,
+        465,
+        466
+      ],
+      "original_root_indices": [
+        467,
+        468,
+        469,
+        470,
+        471,
+        472
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-055",
+      "filtered_root_positions": [
+        467,
+        468,
+        469,
+        470,
+        471,
+        472
+      ],
+      "original_root_indices": [
+        473,
+        474,
+        475,
+        476,
+        477,
+        478
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-056",
+      "filtered_root_positions": [
+        473,
+        474,
+        475,
+        476,
+        477,
+        478
+      ],
+      "original_root_indices": [
+        479,
+        480,
+        481,
+        482,
+        483,
+        484
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-057",
+      "filtered_root_positions": [
+        479,
+        480,
+        481,
+        482,
+        483,
+        484
+      ],
+      "original_root_indices": [
+        485,
+        486,
+        487,
+        488,
+        489,
+        490
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-058",
+      "filtered_root_positions": [
+        485,
+        486,
+        487,
+        488,
+        489,
+        490
+      ],
+      "original_root_indices": [
+        491,
+        492,
+        493,
+        494,
+        495,
+        496
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-059",
+      "filtered_root_positions": [
+        491,
+        492,
+        493,
+        494,
+        495,
+        496
+      ],
+      "original_root_indices": [
+        497,
+        498,
+        499,
+        500,
+        501,
+        502
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-060",
+      "filtered_root_positions": [
+        497,
+        498,
+        499,
+        500,
+        501,
+        502
+      ],
+      "original_root_indices": [
+        503,
+        504,
+        505,
+        506,
+        507,
+        508
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-061",
+      "filtered_root_positions": [
+        503,
+        504,
+        505,
+        506,
+        507,
+        508
+      ],
+      "original_root_indices": [
+        509,
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-062",
+      "filtered_root_positions": [
+        509,
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "original_root_indices": [
+        515,
+        516,
+        517,
+        518,
+        519,
+        520
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-063",
+      "filtered_root_positions": [
+        515,
+        516,
+        517,
+        518,
+        519,
+        520
+      ],
+      "original_root_indices": [
+        521,
+        522,
+        523,
+        524,
+        525,
+        526
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-064",
+      "filtered_root_positions": [
+        521,
+        522,
+        523,
+        524,
+        525,
+        526
+      ],
+      "original_root_indices": [
+        527,
+        528,
+        529,
+        530,
+        531,
+        532
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-065",
+      "filtered_root_positions": [
+        527,
+        528,
+        529,
+        530,
+        531,
+        532
+      ],
+      "original_root_indices": [
+        533,
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-066",
+      "filtered_root_positions": [
+        533,
+        534,
+        535,
+        536,
+        537,
+        538
+      ],
+      "original_root_indices": [
+        539,
+        540,
+        541,
+        542,
+        543,
+        544
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-067",
+      "filtered_root_positions": [
+        539,
+        540,
+        541,
+        542,
+        543,
+        544
+      ],
+      "original_root_indices": [
+        545,
+        546,
+        547,
+        548,
+        549,
+        550
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-068",
+      "filtered_root_positions": [
+        545,
+        546,
+        547,
+        548,
+        549,
+        550
+      ],
+      "original_root_indices": [
+        551,
+        552,
+        553,
+        554,
+        555,
+        556
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-069",
+      "filtered_root_positions": [
+        551,
+        552,
+        553,
+        554,
+        555,
+        556
+      ],
+      "original_root_indices": [
+        557,
+        558,
+        559,
+        560,
+        561,
+        562
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-070",
+      "filtered_root_positions": [
+        557,
+        558,
+        559,
+        560,
+        561,
+        562
+      ],
+      "original_root_indices": [
+        563,
+        564,
+        565,
+        566,
+        567,
+        568
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-071",
+      "filtered_root_positions": [
+        563,
+        564,
+        565,
+        566,
+        567,
+        568
+      ],
+      "original_root_indices": [
+        569,
+        570,
+        571,
+        572,
+        573,
+        574
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-072",
+      "filtered_root_positions": [
+        569,
+        570,
+        571,
+        572,
+        573,
+        574
+      ],
+      "original_root_indices": [
+        575,
+        576,
+        577,
+        578,
+        579,
+        580
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-073",
+      "filtered_root_positions": [
+        575,
+        576,
+        577,
+        578,
+        579,
+        580
+      ],
+      "original_root_indices": [
+        581,
+        582,
+        583,
+        584,
+        585,
+        586
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-074",
+      "filtered_root_positions": [
+        581,
+        582,
+        583,
+        584,
+        585,
+        586
+      ],
+      "original_root_indices": [
+        587,
+        588,
+        589,
+        590,
+        591,
+        592
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-075",
+      "filtered_root_positions": [
+        587,
+        588,
+        589,
+        590,
+        591,
+        592
+      ],
+      "original_root_indices": [
+        593,
+        594,
+        595,
+        596,
+        597,
+        598
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-076",
+      "filtered_root_positions": [
+        593,
+        594,
+        595,
+        596,
+        597,
+        598
+      ],
+      "original_root_indices": [
+        599,
+        600,
+        601,
+        602,
+        603,
+        604
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-077",
+      "filtered_root_positions": [
+        599,
+        600,
+        601,
+        602,
+        603,
+        604
+      ],
+      "original_root_indices": [
+        605,
+        606,
+        607,
+        608,
+        609,
+        610
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-078",
+      "filtered_root_positions": [
+        605,
+        606,
+        607,
+        608,
+        609,
+        610
+      ],
+      "original_root_indices": [
+        611,
+        612,
+        613,
+        614,
+        615,
+        616
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-079",
+      "filtered_root_positions": [
+        611,
+        612,
+        613,
+        614,
+        615,
+        616
+      ],
+      "original_root_indices": [
+        617,
+        618,
+        619,
+        620,
+        621,
+        622
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-080",
+      "filtered_root_positions": [
+        617,
+        618,
+        619,
+        620,
+        621,
+        622
+      ],
+      "original_root_indices": [
+        623,
+        624,
+        625,
+        626,
+        627,
+        628
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-081",
+      "filtered_root_positions": [
+        623,
+        624,
+        625,
+        626,
+        627,
+        628
+      ],
+      "original_root_indices": [
+        629,
+        630,
+        631,
+        632,
+        633,
+        634
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-082",
+      "filtered_root_positions": [
+        629,
+        630,
+        631,
+        632,
+        633,
+        634
+      ],
+      "original_root_indices": [
+        635,
+        636,
+        637,
+        638,
+        639,
+        640
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-083",
+      "filtered_root_positions": [
+        635,
+        636,
+        637,
+        638,
+        639,
+        640
+      ],
+      "original_root_indices": [
+        641,
+        642,
+        643,
+        644,
+        645,
+        646
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-084",
+      "filtered_root_positions": [
+        641,
+        642,
+        643,
+        644,
+        645,
+        646
+      ],
+      "original_root_indices": [
+        647,
+        648,
+        649,
+        650,
+        651,
+        652
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-085",
+      "filtered_root_positions": [
+        647,
+        648,
+        649,
+        650,
+        651,
+        652
+      ],
+      "original_root_indices": [
+        653,
+        654,
+        655,
+        656,
+        657,
+        658
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-086",
+      "filtered_root_positions": [
+        653,
+        654,
+        655,
+        656,
+        657,
+        658
+      ],
+      "original_root_indices": [
+        659,
+        660,
+        661,
+        662,
+        663,
+        664
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-087",
+      "filtered_root_positions": [
+        659,
+        660,
+        661,
+        662,
+        663,
+        664
+      ],
+      "original_root_indices": [
+        665,
+        666,
+        667,
+        668,
+        669,
+        670
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-088",
+      "filtered_root_positions": [
+        665,
+        666,
+        667,
+        668,
+        669,
+        670
+      ],
+      "original_root_indices": [
+        671,
+        672,
+        673,
+        674,
+        675,
+        676
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-089",
+      "filtered_root_positions": [
+        671,
+        672,
+        673,
+        674,
+        675,
+        676
+      ],
+      "original_root_indices": [
+        677,
+        678,
+        679,
+        680,
+        681,
+        682
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-090",
+      "filtered_root_positions": [
+        677,
+        678,
+        679,
+        680,
+        681,
+        682
+      ],
+      "original_root_indices": [
+        683,
+        684,
+        685,
+        686,
+        687,
+        688
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-091",
+      "filtered_root_positions": [
+        683,
+        684,
+        685,
+        686,
+        687,
+        688
+      ],
+      "original_root_indices": [
+        689,
+        690,
+        691,
+        692,
+        693,
+        694
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-092",
+      "filtered_root_positions": [
+        689,
+        690,
+        691,
+        692,
+        693,
+        694
+      ],
+      "original_root_indices": [
+        695,
+        696,
+        697,
+        698,
+        699,
+        700
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-093",
+      "filtered_root_positions": [
+        695,
+        696,
+        697,
+        698,
+        699,
+        700
+      ],
+      "original_root_indices": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-094",
+      "filtered_root_positions": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706
+      ],
+      "original_root_indices": [
+        707,
+        708,
+        709,
+        710,
+        711,
+        712
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-095",
+      "filtered_root_positions": [
+        707,
+        708,
+        709,
+        710,
+        711,
+        712
+      ],
+      "original_root_indices": [
+        713,
+        714,
+        715,
+        716,
+        717,
+        718
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-096",
+      "filtered_root_positions": [
+        713,
+        714,
+        715,
+        716,
+        717,
+        718
+      ],
+      "original_root_indices": [
+        719,
+        720,
+        721,
+        722,
+        723,
+        724
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-097",
+      "filtered_root_positions": [
+        719,
+        720,
+        721,
+        722,
+        723,
+        724
+      ],
+      "original_root_indices": [
+        725,
+        726,
+        727,
+        728,
+        729,
+        730
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 8839729.0,
+      "estimated_search_seconds": 1121.621,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    },
+    {
+      "name": "length7-batch-098",
+      "filtered_root_positions": [
+        725,
+        726,
+        727,
+        728,
+        729
+      ],
+      "original_root_indices": [
+        731,
+        732,
+        733,
+        734,
+        735
+      ],
+      "length": 7,
+      "fuel": 23,
+      "budget": 22,
+      "depth": 0,
+      "workers": 1,
+      "per_root_cap": 50000000,
+      "native_facts": 1,
+      "estimated_nodes": 7366440.833333334,
+      "estimated_search_seconds": 934.6841666666667,
+      "estimate_basis": "length-stratum sample mean; unsampled-root costs unknown"
+    }
+  ]
+}

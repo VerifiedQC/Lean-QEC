@@ -1,0 +1,8 @@
+'GrowthSearchSparse.choices_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.prune_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.minimalSearch_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.minimalSearch_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthSearchSparse.checkedSearch_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GrowthSearchSparsePolicyTests.lean: PASS (exit 0)
+Kernel decide: malformed roots, zero-syndrome behavior, and all 2048 support/forbidden/syndrome/budget/fuel combinations for the 3-bit test tables.
