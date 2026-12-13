@@ -1,7 +1,7 @@
 import LeanQEC.Stabilizer.Examples.BB.BB784MatchedRoots
 
-/-! Root coverage is now discharged. Acceptance of all 730 filtered roots
-remains the explicit premise; this is not a BB784 distance proof yet. -/
+/-! This module proves root coverage. BB784Distance.lean applies distance_eq_24
+with BB784Proof.accepted from BB784Acceptance.lean for all 730 filtered roots. -/
 namespace BB784MatchedCertificate
 open GrowthSearchSparse
 

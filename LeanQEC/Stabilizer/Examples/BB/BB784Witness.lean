@@ -2,9 +2,9 @@ import LeanQEC.Stabilizer.BB
 import LeanQEC.Stabilizer.DistanceCertificate
 import LeanQEC.ComputerAlgebra.BitVecCorrectness
 
-/-! BB784 from Bravyi et al.: l=28, m=14,
+/-! BB784 from Bravyi et al., l=28, m=14,
 A=x^26+y^6+y^8, B=y^7+x^9+x^20.
-Only the witnessed upper bound is claimed here, not exact distance.
+The weight-24 witness gives the upper bound. BB784Distance.lean proves exact distance.
 -/
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
