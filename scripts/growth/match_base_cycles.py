@@ -6,7 +6,7 @@ parser.add_argument('directory',type=pathlib.Path,help='directory containing enu
 P=parser.parse_args().directory.resolve()
 R=pathlib.Path(__file__).resolve().parents[2]
 raw=json.loads((R/'evidence/growth-bb784/native-bb784/cycle-export/cycles.json').read_text())
-source=(R/'LeanQEC/Stabilizer/Examples/BB/BB784CycleRoots.lean').read_text()
+source=(R/'LeanQEC/Stabilizer/Examples/BB/BB784Data.lean').read_text()
 masks=[int(x) for x in re.findall(r'⟨(\d+),0,\d+⟩',source)]
 assert masks==[sum(1<<b for b in a) for a in raw]
 t=time.monotonic(); lookup={}

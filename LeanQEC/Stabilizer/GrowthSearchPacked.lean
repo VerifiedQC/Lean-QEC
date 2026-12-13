@@ -134,11 +134,6 @@ lemma vector_zero_iff (bits : BitVec n) : (∀ q, vector bits q = 0) ↔ bits = 
   · rintro rfl
     simp [vector]
 
-def reduce : List (Fin n × BitVec n) → BitVec n → Bool
-  | [], bits => decide (bits = 0)
-  | (pivot, row) :: rest, bits =>
-    reduce rest (if bits.getLsbD pivot.val then bits ^^^ row else bits)
-
 def reducerVectors (basis : List (Fin n × BitVec n)) :
     List (GrowthSearchTriviality.ReducerRow n) :=
   basis.map (fun b => (b.1, vector b.2))

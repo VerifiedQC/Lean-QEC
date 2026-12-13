@@ -1,6 +1,6 @@
 """Generate untrusted XOR witnesses for the existing BB784 reducer rows."""
 from pathlib import Path
-from evaluate_sparse import generate
+from prepare_bb784_input import write_data
 
 ROOT = Path(__file__).resolve().parents[2]
 MATRIX = ROOT / 'evidence/growth-bb784/native-bb784/matrix.txt'
@@ -28,9 +28,9 @@ for pivot, (row, witness) in sorted(reduced.items(), reverse=True):
         check ^= stabs[i]
     assert check == row
     entries.append(f'⟨{pivot},{row},[' + ','.join(map(str, indices)) + ']⟩')
-source, _ = generate(MATRIX, 23)
-basis_line = next(line for line in source.splitlines() if line.startswith('def basis :'))
-output = '''import LeanQEC.Stabilizer.Examples.BB.BB784SparseInput
+write_data()
+output = '''import LeanQEC.Stabilizer.Examples.BB.BB784Data
+import LeanQEC.Stabilizer.Examples.BB.BB784SparseInput
 import LeanQEC.Stabilizer.GrowthSearchReducerCertificate
 
 /-! Explicit XOR witnesses for each row of the diagnostic reducer. The generator
@@ -42,7 +42,6 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 '''
 output += 'def entries : List (Entry 784 392) := [' + ','.join(entries) + ']\n'
-output += basis_line + '\n'
 output += '''
 theorem basis_eq_entries : basis = GrowthSearchReducerCertificate.basis entries := by
   rfl

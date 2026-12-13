@@ -4,11 +4,6 @@ namespace GrowthSearchSparse
 open GrowthSearchMask
 variable {n r t : ℕ}
 
-def branches (d : Tables n r t) (s : RuntimeState n r t) :
-    List (Fin n) → List (RuntimeState n r t)
-  | [] => []
-  | q :: qs => extend d q s :: branches d (banRuntime q s) qs
-
 /-- Cached branches have exactly the same supports, forbidden bits and order as
 packed branches. This includes cumulative forbidding between siblings. -/
 theorem branches_refines (d : Tables n r t) (s : RuntimeState n r t)

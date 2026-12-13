@@ -39,12 +39,6 @@ lemma overlap_addBit (bits stab : BitVec n) (q : Fin n)
     have hb : stab.getLsbD q.val = false := Bool.eq_false_iff.mpr (by simpa only [mem_decode] using hs)
     simp only [hb, Bool.false_eq_true, if_false, Nat.add_zero]
 
-structure State (n t : ℕ) where
-  chosen : BitVec n
-  forbidden : BitVec n
-  size : ℕ
-  overlaps : Fin t → ℕ
-
 def State.toPacked (s : State n t) : PackedNode n := ⟨s.chosen, s.forbidden⟩
 
 /-- Stored counts agree with the chosen support, which already satisfies every
@@ -53,11 +47,6 @@ def Valid (stabs : Fin t → BitVec n) (s : State n t) : Prop :=
   s.size = count s.chosen ∧
   (∀ i, s.overlaps i = count (s.chosen &&& stabs i)) ∧
   (∀ i, 2 * s.overlaps i ≤ count (stabs i))
-
-def eligible (weights : Fin t → ℕ) (incident : Fin n → List (Fin t))
-    (s : State n t) (q : Fin n) : Bool :=
-  decide (s.chosen.getLsbD q.val = false ∧ s.forbidden.getLsbD q.val = false) &&
-    (incident q).all (fun i => decide (2 * (s.overlaps i + 1) ≤ weights i))
 
 /-- Sparse incident lists must contain exactly the stabilizers touching the bit.
 Duplicate indices merely repeat a test; they do not affect soundness/equivalence. -/
@@ -87,15 +76,6 @@ theorem eligible_refines (stabs : Fin t → BitVec n) (weights : Fin t → ℕ)
     have h := hfull i (by simp)
     rw [overlap_addBit s.chosen (stabs i) q hq] at h
     simpa only [hb, if_true, ← hs.2.1 i, ← hw i] using h
-
-/-- Counts are updated without scanning a mask; evaluating one overlap counter
-uses the corresponding stabilizer's single incidence bit. -/
-def add (stabs : Fin t → BitVec n) (q : Fin n) (s : State n t) : State n t :=
-  ⟨addBit q s.chosen, s.forbidden, s.size + 1,
-   fun i => s.overlaps i + if (stabs i).getLsbD q.val then 1 else 0⟩
-
-def ban (q : Fin n) (s : State n t) : State n t :=
-  { s with forbidden := addBit q s.forbidden }
 
 theorem ban_valid (stabs : Fin t → BitVec n) (q : Fin n) (s : State n t)
     (hs : Valid stabs s) : Valid stabs (ban q s) := hs
@@ -144,23 +124,10 @@ lemma oddOverlap_addBit (row bits : BitVec n) (q : Fin n)
     overlap_addBit bits row q hq]
   exact parity_increment _ _
 
-/-- Runtime syndrome cache, separated from the overlap state to keep both
-invariants and their static data dependencies explicit. -/
-structure RuntimeState (n r t : ℕ) where
-  overlap : State n t
-  syndrome : BitVec r
-
 def RuntimeValid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
     (s : RuntimeState n r t) : Prop :=
   Valid stabs s.overlap ∧ ∀ i,
     s.syndrome.getLsbD i.val = oddOverlap (rows i) s.overlap.chosen
-
-def addRuntime {r : ℕ} (stabs : Fin t → BitVec n) (columns : Fin n → BitVec r)
-    (q : Fin n) (s : RuntimeState n r t) : RuntimeState n r t :=
-  ⟨add stabs q s.overlap, s.syndrome ^^^ columns q⟩
-
-def banRuntime {r : ℕ} (q : Fin n) (s : RuntimeState n r t) : RuntimeState n r t :=
-  { s with overlap := ban q s.overlap }
 
 theorem banRuntime_valid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t → BitVec n)
     (q : Fin n) (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) :
@@ -188,9 +155,6 @@ theorem addRuntime_valid {r : ℕ} (rows : Fin r → BitVec n) (stabs : Fin t �
     oddOverlap (rows i) (addBit q s.overlap.chosen)
   rw [BitVec.getLsbD_xor, hs.2 i, hcolumns q i, oddOverlap_addBit (rows i) _ q hq]
 
-def unsatisfiedCached {r : ℕ} (s : RuntimeState n r t) : List (Fin r) :=
-  (List.finRange r).filter (fun i => s.syndrome.getLsbD i.val)
-
 lemma unsatisfiedCached_refines {r : ℕ} (rows : Fin r → BitVec n)
     (stabs : Fin t → BitVec n) (s : RuntimeState n r t) (hs : RuntimeValid rows stabs s) :
     unsatisfiedCached s = GrowthSearchPacked.unsatisfied rows s.overlap.toPacked := by
@@ -198,10 +162,6 @@ lemma unsatisfiedCached_refines {r : ℕ} (rows : Fin r → BitVec n)
   apply List.filter_congr
   intro i _
   exact hs.2 i
-
-def coverageCached {r : ℕ} (checkIncident : Fin n → List (Fin r))
-    (s : RuntimeState n r t) (q : Fin n) : ℕ :=
-  ((checkIncident q).filter (fun i => s.syndrome.getLsbD i.val)).length
 
 /-- Coverage counts inspect a column's sparse support, not all check rows. -/
 lemma coverageCached_refines {r : ℕ} (rows : Fin r → BitVec n)

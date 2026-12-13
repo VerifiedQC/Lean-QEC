@@ -1,7 +1,7 @@
 Run from this directory with Python 3:
 
     bb=../../../LeanQEC/Stabilizer/Examples/BB
-    python3 gen.py "$bb/BB784SparseInput.lean"
+    python3 gen.py "$bb/BB784Data.lean"
     cmp BB784Dimension.lean "$bb/BB784Dimension.lean"
 
 The generator eliminates rows over GF(2). Lean checks the certificates on

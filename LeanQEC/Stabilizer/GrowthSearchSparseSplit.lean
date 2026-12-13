@@ -4,22 +4,6 @@ namespace GrowthSearchSparse
 open GrowthSearchMask
 variable {n r t : ℕ}
 
-/-- A subtask retains its remaining recursion fuel and the complete cached state,
-including the cumulative forbidden bits assigned by `branches`. -/
-abbrev SearchJob (n r t : ℕ) := ℕ × RuntimeState n r t
-
-/-- Expand at most `depth` levels. Terminal nodes remain explicit jobs: in
-particular a non-excluding halt must never disappear from the frontier. -/
-def splitJobs (d : Tables n r t) (basis : List (Fin n × BitVec n)) (budget : ℕ) :
-    ℕ → SearchJob n r t → List (SearchJob n r t)
-  | 0, job => [job]
-  | _depth + 1, (0, s) => [(0, s)]
-  | depth + 1, (fuel + 1, s) =>
-    let info := analyze d basis budget s
-    if info.1 || info.2.1 then [(fuel + 1, s)]
-    else (branches d s info.2.2).flatMap
-      (fun child => splitJobs d basis budget depth (fuel, child))
-
 /-- Splitting preserves exactly the exclusion Boolean, independent of runtime
 validity assumptions. It does not equate counts from parallel executions. -/
 theorem splitJobs_refines (d : Tables n r t) (basis : List (Fin n × BitVec n))

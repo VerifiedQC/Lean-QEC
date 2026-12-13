@@ -4,11 +4,6 @@ namespace GrowthSearchSparse
 open GrowthSearchMask
 variable {n r t : ℕ}
 
-structure Root (n r : ℕ) where
-  chosen : BitVec n
-  forbidden : BitVec n
-  syndrome : BitVec r
-
 def Root.toNode (a : Root n r) : GrowthSearchChecker.Node (Fin n) :=
   (⟨a.chosen, a.forbidden⟩ : PackedNode n).toNode
 

@@ -6,6 +6,7 @@ untrusted. Lean checks all syndromes and filters half-overlap-invalid roots.
 import hashlib
 import json
 from pathlib import Path
+from prepare_bb784_input import write_data
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'evidence/growth-bb784/native-bb784'
@@ -25,7 +26,10 @@ for index, qs in enumerate(cycles):
     entries.append(f'⟨{chosen},0,{syndrome}⟩')
     (kept if all(2 * len(set(qs) & s) <= len(s) for s in stabs) else removed).append(index)
 assert len(cycles) == 736 and len(kept) == 730
-output = '''import LeanQEC.Stabilizer.Examples.BB.BB784SparseInput
+raw = write_data()
+assert raw == ',\n'.join(entries)
+output = '''import LeanQEC.Stabilizer.Examples.BB.BB784Data
+import LeanQEC.Stabilizer.Examples.BB.BB784SparseInput
 import LeanQEC.Stabilizer.GrowthSearchRootFilter
 
 /-! Untrusted archived cycle representatives, with checked syndromes and a proved
@@ -34,9 +38,6 @@ namespace BB784CycleRoots
 open GrowthSearchSparse GrowthSearchMask
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-'''
-output += 'def raw : List (Root 784 392) := [\n' + ',\n'.join(entries) + ']\n'
-output += '''
 def valid (a : Root 784 392) : Bool :=
   rootCheck BB784SparseInput.tables a.chosen a.forbidden a.syndrome
 

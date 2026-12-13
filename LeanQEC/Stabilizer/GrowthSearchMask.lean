@@ -1,3 +1,4 @@
+import LeanQEC.Stabilizer.GrowthSearchKernel
 import LeanQEC.Stabilizer.GrowthSearchChecker
 
 /-! Verified bit-mask operations and counted transitions for the packed reference
@@ -32,24 +33,16 @@ theorem decode_xor (a b : BitVec n) :
   simp only [mem_decode, BitVec.getLsbD_xor, Finset.mem_union, Finset.mem_sdiff]
   cases ha : a.getLsbD q.val <;> cases hb : b.getLsbD q.val <;> decide
 
-/-- A single bit, indexed in the finite coordinate type. -/
-def singleton (q : Fin n) : BitVec n := BitVec.ofNat n (2 ^ q.val)
-
 theorem decode_singleton (q : Fin n) : decode (singleton q) = {q} := by
   ext i
   simp only [mem_decode, singleton, BitVec.getLsbD_ofNat, Nat.testBit_two_pow, Finset.mem_singleton]
   simp [i.isLt, Fin.ext_iff, eq_comm]
-
-def addBit (q : Fin n) (bits : BitVec n) : BitVec n := bits ||| singleton q
 
 theorem decode_insert (q : Fin n) (bits : BitVec n) :
     decode (addBit q bits) = insert q (decode bits) := by
   rw [addBit, decode_or, decode_singleton]
   ext i
   simp
-
-/-- Natural-valued count avoids the modular result type of BitVec.cpop. -/
-def count (bits : BitVec n) : ℕ := bits.cpopNatRec n 0
 
 lemma cpopNatRec_eq (bits : BitVec n) (k acc : ℕ) :
     bits.cpopNatRec k acc = acc + ∑ i ∈ Finset.range k, (bits.getLsbD i).toNat := by

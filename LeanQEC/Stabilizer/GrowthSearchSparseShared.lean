@@ -4,21 +4,6 @@ namespace GrowthSearchSparse
 open GrowthSearchMask
 variable {n r t : ℕ}
 
-/-- One cached unsatisfied-row list per visited node, used by all three policies. -/
-def analyze (d : Tables n r t) (basis : List (Fin n × BitVec n))
-    (budget : ℕ) (s : RuntimeState n r t) : Bool × Bool × List (Fin n) :=
-  let u := unsatisfiedCached s
-  let candidates := u.flatMap d.rowBits
-  let cover := (candidates.filter (eligible d.weights d.stabIncident s.overlap)).foldr
-    (fun q k => max (coverageCached d.checkIncident s q) k) 0
-  let pruned := decide (budget < s.overlap.size ∨
-      (budget - s.overlap.size) * cover < u.length) ||
-    (decide (0 < s.overlap.size) && GrowthSearchPacked.reduce basis s.overlap.chosen)
-  let next := match u.head? with
-    | none => []
-    | some i => (d.rowBits i).filter (eligible d.weights d.stabIncident s.overlap)
-  (pruned, u.head?.isNone, next)
-
 lemma analyze_eq (d : Tables n r t) (basis : List (Fin n × BitVec n))
     (budget : ℕ) (s : RuntimeState n r t) :
     analyze d basis budget s =
