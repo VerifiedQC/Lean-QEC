@@ -1,5 +1,6 @@
 """Compile BB784 proof modules independently; no receipt supplies a Lean proof."""
 import argparse
+from audit_bb784_run import manifest
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -26,6 +27,12 @@ def main():
     args = ap.parse_args()
     args.receipts.mkdir(exist_ok=True, parents=True)
     os.environ["LEAN_NUM_THREADS"] = "1"
+    if args.dynlib:
+        inputs = manifest(args.lib, args.dynlib)
+        snapshot = args.receipts/"inputs.json"
+        if snapshot.exists() and json.loads(snapshot.read_text()) != inputs:
+            raise SystemExit("Search inputs changed. Use a fresh results directory.")
+        snapshot.write_text(json.dumps(inputs, indent=2)+"\n")
     common = dict(toolchain=subprocess.check_output([args.lean,"--version"], text=True).strip(),
                   dynlib=sha(args.dynlib) if args.dynlib else None,
                   plan=sha(args.lib/bb/"BB784Leaf.olean"))

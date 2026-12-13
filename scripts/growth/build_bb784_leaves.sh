@@ -6,7 +6,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 cache=${1:-"$root/.lake/bb784"}
 mkdir -p "$cache/lib"
 cache=$(cd "$cache" && pwd)
-export LEAN_PATH="$cache/lib:${LEAN_PATH:-}"
+export LEAN_PATH="$cache/lib"
 prefix=$(lean --print-prefix)
 bb=LeanQEC/Stabilizer/Examples/BB
 mkdir -p "$cache/lib/$bb"
@@ -22,5 +22,5 @@ case $(uname -s) in
   Linux) ext=so ;;
   *) echo "Unsupported shared library platform" >&2; exit 1 ;;
 esac
-"$prefix/bin/leanc" -shared -o "$cache/slim.$ext" "${objs[@]}" -lLake
+(cd "$cache" && "$prefix/bin/leanc" -shared -o "slim.$ext" "${objs[@]}" -lLake)
 "$prefix/bin/lean" --load-dynlib="$cache/slim.$ext" "$root/$bb/BB784LeafTests.lean"

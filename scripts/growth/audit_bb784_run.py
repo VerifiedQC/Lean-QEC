@@ -13,7 +13,31 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def audit(lib, receipts, dynlib):
+modules = [Path("LeanQEC/Stabilizer/GrowthSearchKernel"), bb/"BB784Data", bb/"BB784Leaf"]
+
+
+def manifest(lib, dynlib):
+    """Bind actual input bytes. Both builds use the same checked-out Lean sources."""
+    hashes = {}
+    for mod in modules:
+        hashes[str(mod)] = dict(source=sha((root/mod).with_suffix(".lean")),
+                                olean=sha((lib/mod).with_suffix(".olean")),
+                                c=sha(dynlib.parent/(mod.name+".c")),
+                                object=sha(dynlib.parent/(mod.name+".o")))
+    return dict(modules=hashes, dynlib=sha(dynlib))
+
+
+def audit(lib, receipts, dynlib, independent):
+    if independent.resolve() == dynlib.parent.resolve():
+        raise ValueError("second build must have its own directory")
+    inputs_now = manifest(lib, dynlib)
+    rebuilt = manifest(independent/"lib", independent/dynlib.name)
+    if inputs_now != rebuilt:
+        raise ValueError("assembly inputs differ from independent Lean/C rebuild")
+    snapshot = receipts/"inputs.json"
+    if json.loads(snapshot.read_text()) != inputs_now:
+        raise ValueError("assembly inputs differ from search inputs")
+
     library = sha(dynlib)
     leaf = sha(lib/bb/"BB784Leaf.olean")
     missing = []
@@ -47,12 +71,12 @@ def audit(lib, receipts, dynlib):
     if len(toolchains) > 1:
         raise ValueError("mixed Lean versions")
     return dict(verified=len(results), missing=missing, toolchains=sorted(toolchains),
-                library=library, leaf=leaf, results=results)
+                library=library, leaf=leaf, modules=inputs_now["modules"], results=results)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ["lib", "receipts", "dynlib"]:
+    for arg in ["lib", "receipts", "dynlib", "independent"]:
         parser.add_argument("--"+arg, type=Path, required=True)
     result = audit(**vars(parser.parse_args()))
     print(json.dumps(result, indent=2))

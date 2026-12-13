@@ -1,0 +1,23 @@
+{
+  "modules": {
+    "LeanQEC/Stabilizer/GrowthSearchKernel": {
+      "source": "003a151b59205fdec049696da7e73cbfc7339d38b0c344aaf3391ab33f1458a7",
+      "olean": "94c93b6e5016e426f05786426ddb1001ac48b86da22d982637f33dcee7caab3e",
+      "c": "f55fa38726713a1b330d2072e59f29b590e2fb77b02c80dc5d53d4be4cfd7c58",
+      "object": "59a6c95a5758ea5c58818519913a19033c679a8deafdf87123929384e404a4b6"
+    },
+    "LeanQEC/Stabilizer/Examples/BB/BB784Data": {
+      "source": "69d1989ae5578b65e734081ccc0350e8f82db3924c9bfab8e2528d84cc8e6f04",
+      "olean": "42e3ea1560a3c12d555eb07134371c47ff49328a5522810e76a92d37c5e92fe4",
+      "c": "1dcb8b6b7b63af20819dec8721a1eda381ba7213baf99b34f7921e8bae55ecd9",
+      "object": "cb6bac56f4d31d7596ea56ac19b150db77c6c9980dc808d993fa493898433335"
+    },
+    "LeanQEC/Stabilizer/Examples/BB/BB784Leaf": {
+      "source": "1ab57963be037e90a4153b24138d4aa53e8b2ff71c88073685e6bf3cc0c984c1",
+      "olean": "17557e414716ee5d6ccf70c895d9e3c3dbd73c02080a68ba8b2e8420e6d76baa",
+      "c": "ce2bceb5ad662b40a8097fd51b57c24cf34bb89272164a2f9fa0b945b7052687",
+      "object": "1f720517d21277b99f13310c2fd4854b76451338b2aaa2ee76c494a42ea628c7"
+    }
+  },
+  "dynlib": "9a22f1928019549db571646f4cbdabe0fe34037321a4f67609012b15200c09d9"
+}
