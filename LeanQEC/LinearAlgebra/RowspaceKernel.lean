@@ -268,3 +268,12 @@ lemma Matrix.rank_le_of_submatrix_independent
       use Matrix.of (fun i j => if j = inds i then 1 else 0);
       ext i j; simp +decide [ Matrix.mul_apply ] ;
     exact h_submatrix_rank.elim fun P hP => hP ▸ Matrix.rank_mul_le_right _ _
+
+/-- A matrix with an identity minor has rank at least its number of rows. -/
+lemma Matrix.rank_le_of_submatrix_eq_one
+  {R : Type*} [CommRing R] [Nontrivial R] {k : ℕ} {n : Type*} [Fintype n]
+  (M : Matrix (Fin k) n R)
+  (cols : Fin k → n)
+  (h_id : M.submatrix id cols = 1) :
+  k ≤ M.rank := by
+    simpa [h_id] using M.rank_submatrix_le id cols

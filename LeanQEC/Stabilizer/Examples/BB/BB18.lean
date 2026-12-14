@@ -64,32 +64,20 @@ lemma BB18_Z_rank : 7 ≤ BB18_Z_mat.rank := by
       bne_self_eq_false, add_zero, Bool.not_and, Bool.not_or, Bool.not_not, Bool.and_eq_true,
       Bool.not_eq_eq_eq_not, Bool.not_true, bne_iff_ne, ne_eq]
   bv_decide
-set_option maxHeartbeats 0 in
-lemma BB18_X_ker_rank : 11 ≤ BB18_X_ker_mat.rank := by
-  apply Matrix.rank_le_of_submatrix_independent _ id (strictMono_id)
-  rw [Matrix.submatrix_id_id]
-  rw [linear_indep_SAT_correct, BB18_X_ker_mat_correct, BB18_X_ker]
-  simp only [linear_indep_SAT, nonzero, nonzero_aux, Nat.add_one_sub_one, Nat.lt_add_one,
-      getElem!_pos, Nat.one_lt_ofNat, Nat.ofNat_pos, Bool.decide_or, Bool.decide_eq_true,
-      Bool.or_eq_true, all_dot_zero, all_dot_zero_aux, dot_col_zero, dot_col_aux, Nat.reduceMul,
-      BitVec.ofNat_eq_ofNat, Nat.reduceAdd, BitVec.reduceGetElem, Bool.and_true, one_mul,
-      Nat.reduceLT, zero_mul, zero_add, Bool.and_false, Bool.false_bne, Bool.bne_false,
-      bne_self_eq_false, add_zero, Bool.not_and, Bool.not_or, Bool.not_not, Bool.and_eq_true,
-      Bool.not_eq_eq_eq_not, Bool.not_true, bne_iff_ne, ne_eq]
-  sorry
-set_option maxHeartbeats 0 in
-lemma BB18_Z_ker_rank : 11 ≤ BB18_Z_ker_mat.rank := by
-  apply Matrix.rank_le_of_submatrix_independent _ id (strictMono_id)
-  rw [Matrix.submatrix_id_id]
-  rw [linear_indep_SAT_correct, BB18_Z_ker_mat_correct, BB18_Z_ker]
-  simp only [linear_indep_SAT, nonzero, nonzero_aux, Nat.add_one_sub_one, Nat.lt_add_one,
-      getElem!_pos, Nat.one_lt_ofNat, Nat.ofNat_pos, Bool.decide_or, Bool.decide_eq_true,
-      Bool.or_eq_true, all_dot_zero, all_dot_zero_aux, dot_col_zero, dot_col_aux, Nat.reduceMul,
-      BitVec.ofNat_eq_ofNat, Nat.reduceAdd, BitVec.reduceGetElem, Bool.and_true, one_mul,
-      Nat.reduceLT, zero_mul, zero_add, Bool.and_false, Bool.false_bne, Bool.bne_false,
-      bne_self_eq_false, add_zero, Bool.not_and, Bool.not_or, Bool.not_not, Bool.and_eq_true,
-      Bool.not_eq_eq_eq_not, Bool.not_true, bne_iff_ne, ne_eq]
-  sorry
+/-- Columns 7, ..., 17 of the packed kernel basis form an identity minor:
+row `i` has a one in column `i + 7` and zeros in the other ten columns. -/
+def BB18_ker_identity_cols : Fin 11 → Fin 18 := fun i => ⟨i.val + 7, by omega⟩
+lemma BB18_X_ker_submat_eq_one :
+    BB18_X_ker_mat.submatrix id BB18_ker_identity_cols = 1 := by
+  decide
+lemma BB18_X_ker_rank : 11 ≤ BB18_X_ker_mat.rank :=
+  Matrix.rank_le_of_submatrix_eq_one _ BB18_ker_identity_cols BB18_X_ker_submat_eq_one
+-- `BB18_Z_ker` is the same packed constant as `BB18_X_ker`.
+lemma BB18_Z_ker_submat_eq_one :
+    BB18_Z_ker_mat.submatrix id BB18_ker_identity_cols = 1 :=
+  BB18_X_ker_submat_eq_one
+lemma BB18_Z_ker_rank : 11 ≤ BB18_Z_ker_mat.rank :=
+  Matrix.rank_le_of_submatrix_eq_one _ BB18_ker_identity_cols BB18_Z_ker_submat_eq_one
 set_option exponentiation.threshold 10000
 set_option maxHeartbeats 0
 lemma BB18_XZ_orth : BB18_X_mat.mutually_orth_rows BB18_Z_mat := by
